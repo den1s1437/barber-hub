@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хаб барбершопа</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+:root{color-scheme:light;--bg:#eef0f4;--side:#ffffff;--pane:#ffffff;--pane2:#f4f6fa;--line:#e3e6ee;--ink:#0f1222;--soft:#5d6377;--blue:#2f6bff;--blue-bg:#e9f0ff;--teal:#12a150;--yel:#e8950c;--red:#e0413a;--sh:0 1px 2px rgba(15,18,34,.06),0 1px 1px rgba(15,18,34,.03)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:700;margin-bottom:6px}
+h3{font-size:16px;font-weight:600;margin:0 0 12px}
+a{color:var(--blue)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.num,b{font-variant-numeric:tabular-nums}
+
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--side) 240px,var(--bg) 240px)}
+.side{background:var(--side);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px}
+.brand svg{flex:none}
+.brand b{font-weight:700;font-size:16px;display:block}
+.brand span{font-size:13px;color:var(--soft)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav p{margin:14px 12px 4px;font-size:12px;font-weight:600;color:var(--soft)}
+.nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:500;font-size:14px;min-height:40px}
+.nav a:hover{background:var(--pane2)}
+.nav a[aria-current=page]{background:var(--blue-bg);color:var(--blue);font-weight:600}
+.nav a i{font-style:normal;font-size:11px;font-weight:600;color:var(--soft);background:var(--pane2);border-radius:99px;padding:2px 8px}
+.side .note{margin-top:auto;font-size:12px;color:var(--soft);padding:12px;background:var(--pane2);border-radius:12px}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr);background:var(--bg)}
+.side{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px;gap:8px;border-right:0;border-bottom:1px solid var(--line)}
+.brand span,.side .note,.nav p{display:none}
+.nav{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none}
+.nav a{flex:none;min-height:38px;padding:8px 14px;border-radius:99px;background:var(--pane2)}
+.nav a[aria-current=page]{background:var(--blue);color:#fff}
+.nav a i{display:none}
+}
+
+.main{padding:28px 32px 56px;max-width:1200px;width:100%}
+@media(max-width:600px){.main{padding:18px 14px 40px}h1{font-size:26px}}
+.page[hidden]{display:none}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px;color:var(--soft);font-size:13px;font-weight:500}
+.ins{font-size:17px;line-height:1.45;font-weight:600;margin:10px 0 0;max-width:70ch}
+.lead{font-size:15px;line-height:1.55;color:var(--soft);max-width:72ch;margin:8px 0 24px}
+.lead b{color:var(--ink);white-space:nowrap}
+.card,.kpi{background:var(--pane);border-radius:16px;padding:20px;box-shadow:var(--sh);min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.kpi span{display:block;color:var(--soft);font-size:13px;font-weight:500}
+.kpi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi em{font-style:normal;font-weight:600;font-size:13px}
+.up{color:var(--teal)}.dn{color:var(--red)}
+.muted{color:var(--soft);font-size:13px}
+section.blk{margin-top:32px}
+section.blk>h2{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+th{color:var(--soft);font-weight:500;font-size:12px;vertical-align:bottom}
+th,td:first-child,td.l,td.adv{white-space:normal}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+td:first-child{font-weight:500}
+td .s{display:block;color:var(--soft);font-size:12px;font-weight:400}
+.btn{border:1px solid var(--line);background:var(--pane);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:#c9cedb}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.sm{min-height:34px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(110px,30%) minmax(0,1fr) 150px;gap:12px;align-items:center;font-size:14px}
+.bar .lb{line-height:1.3}
+.bar .lb .s{display:block;color:var(--soft);font-size:12px}
+.bar .t{background:var(--pane2);border-radius:99px;height:10px;overflow:hidden}
+.bar .f{height:100%;border-radius:99px;background:var(--blue)}
+.bar .v{text-align:right;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.stk .r{grid-template-columns:1fr;gap:6px}.bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bar .t{grid-column:1/3;grid-row:2}}
+.pie{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.pie svg{flex:none;width:180px;height:180px}
+.pie ul{list-style:none;margin:0;padding:0;flex:1 1 220px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.pie li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:0 10px;align-items:baseline}
+.pie li i{width:10px;height:10px;border-radius:50%;align-self:center}
+.pie li b{font-weight:600}
+.pie li span{grid-column:2/4;color:var(--soft);font-size:12px}
+.find{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.find b{white-space:nowrap;font-weight:700}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pane2);color:var(--soft);white-space:nowrap}
+.chip.risk{background:#fff3dc;color:#8a5600}.chip.ret{background:#e3f4ea;color:#0b6b35}.chip.new{background:var(--blue-bg);color:#1e4fd6}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;padding:10px 18px;border-radius:99px;z-index:20}
+.loading{padding:60px 0;color:var(--soft)}
+footer.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+.more{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;text-decoration:none}
+.more:hover{text-decoration:underline}
+
+.todo ul,.free ul{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child,.free li:last-child{border-bottom:0}
+.todo .s{color:var(--soft);font-size:13px;display:block}
+.free li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.free li span:first-child{font-weight:500}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.flow .k{color:var(--soft);font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center}
+.flow .k::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.flow .card:nth-child(2) .k::before{background:var(--yel)}.flow .card:nth-child(3) .k::before{background:var(--blue)}
+.flow .big{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.flow p{margin:0;font-size:14px;color:var(--soft)}
+.stk{display:flex;flex-direction:column;gap:14px}
+.stk .r{display:grid;grid-template-columns:minmax(120px,24%) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;font-weight:500}
+.stk .r span{display:block;color:var(--soft);font-size:12px;font-weight:400}
+.stk .t{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--pane2)}
+.stk .t div{display:flex;align-items:center;padding:0 8px;font-size:12px;white-space:nowrap;overflow:hidden;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.hist{position:relative;display:flex;align-items:flex-end;gap:3px;height:170px}
+.hist div{flex:1;background:#d9dee9;border-radius:4px 4px 0 0;position:relative}
+.hist div.on{background:var(--blue)}
+.hist div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;font-size:12px;white-space:nowrap;margin-bottom:4px;z-index:2}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:8px}
+.calc .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:14px 0 18px}
+.calc label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.calc select,.calc input[type=range]{width:100%}
+select{background:var(--pane);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;font-size:15px}
+input[type=range]{accent-color:var(--blue);min-height:44px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.res div{background:var(--pane2);border-radius:12px;padding:12px}
+.res b{display:block;font-size:20px;font-weight:700}
+.res .net{background:var(--blue-bg)}
+
+.lad{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:6px;min-width:780px}
+.lad .h{padding:8px 10px;border-radius:10px;font-size:12px;line-height:1.3;color:var(--soft)}
+.lad .h b{display:block;font-size:14px;color:var(--ink)}
+.lad .g{padding:10px 8px 10px 0;font-size:14px;font-weight:500;line-height:1.3}
+.lad .g span{display:block;color:var(--soft);font-size:12px;font-weight:400}
+.lad .x{padding:9px 10px;border-radius:10px;font-size:13px;line-height:1.35}
+.lad .x b{display:block;font-size:14px}
+.lad .x span{display:block}
+.lad .x small{display:block;color:var(--soft);font-size:12px}
+.z0{background:#f2f4f8}.z1{background:#e6f5ec}.z2{background:#c8ebd5}.z3{background:#fdf0d5}.z4{background:#fde4e2}
+.newrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:600px;margin-top:12px}
+.acts td{font-size:14px}
+.acts td.l{max-width:30ch}
+
+.heat{display:grid;grid-template-columns:36px repeat(11,minmax(0,1fr));gap:4px;min-width:640px;font-size:12px}
+.heat .hh{color:var(--soft);text-align:center;font-weight:500}
+.heat .wd{color:var(--soft);display:flex;align-items:center;font-weight:500}
+.heat .c{height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-weight:600}
+.heat .c.low{box-shadow:inset 0 0 0 2px var(--yel)}
+
+.cardapp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:16px;align-items:start}
+@media(max-width:820px){.cardapp{grid-template-columns:1fr}}
+.appts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.appts button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;text-align:left;align-items:center;min-height:56px;padding:8px 12px;background:var(--pane2);border:1px solid transparent;border-radius:12px;cursor:pointer}
+.appts button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-bg)}
+.appts .tm{font-weight:700;font-variant-numeric:tabular-nums}
+.appts .s{display:block;color:var(--soft);font-size:13px}
+.tg{background:#17212b;border-radius:20px;padding:14px}
+.tg .hd{font-size:13px;color:#8fa3b8;margin-bottom:8px}
+.tg .bub{background:#182533;color:#e9eef3;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;line-height:1.45;white-space:pre-line}
+.tg .kb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:6px}
+.tg .kb button{background:#182533;border:0;border-radius:8px;padding:9px 4px;color:#6ab3f3;font-weight:600;font-size:13px;cursor:pointer;min-height:40px}
+.tg .kb button[aria-pressed=true]{background:#2b5278;color:#fff}
+
+.chb{display:flex;flex-direction:column;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.chb:last-child{border-bottom:0;padding-bottom:0}
+.chb .chn{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.chb .chn span{color:var(--soft);font-weight:500;font-size:13px}
+.chb .bar{grid-template-columns:110px minmax(0,1fr) 110px}
+.chb .bar .lb{color:var(--soft);font-size:13px}
+td.pos{color:var(--teal);font-weight:600}td.warn{color:var(--yel);font-weight:600}td.neg{color:var(--red);font-weight:600}
+td.adv{text-align:left;min-width:24ch}
+
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media(max-width:900px){.sum{grid-template-columns:1fr}}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.blk2{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.blk2:has(input:checked){border-color:var(--blue);background:#f6f9ff}
+.blk2 input{width:18px;height:18px;accent-color:var(--blue);margin-top:2px}
+.blk2 b{display:block;font-weight:600}.blk2 span{display:block;color:var(--soft);font-size:13px}
+.blk2.off{opacity:.55;cursor:default}
+.grp{font-weight:600;margin:20px 0 8px;color:var(--soft);font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.opts label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.opts select{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.st{font-size:13px;color:var(--soft);margin:0}.st.ok{color:var(--teal)}.st.err{color:var(--red)}
+.phone{position:sticky;top:16px;border:8px solid #1d2433;border-radius:34px;overflow:hidden;background:#0e1621}
+.phone .ph{background:#17212b;padding:12px 16px;display:flex;gap:10px;align-items:center;color:#e9eef3}
+.phone .ava{width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:700;color:#fff}
+.phone .ph b{display:block;font-size:15px}.phone .ph span{font-size:12px;color:#8fa3b8}
+.phone .chat{padding:16px 12px;min-height:520px}
+.phone .bub{background:#182533;color:#e9eef3;border-radius:14px 14px 14px 4px;padding:10px 12px 6px;font-size:14px;line-height:1.45}
+.phone .bub p{margin:0 0 9px}.phone .bub .t{font-weight:700}
+.phone .bub .up{color:#5fd38d}.phone .bub .dn{color:#ff8a80}
+.phone .bub .tm{text-align:right;font-size:11px;color:#8fa3b8}
+.phone .kb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+.phone .kb span{background:#182533;border-radius:8px;text-align:center;padding:8px;font-size:13px;font-weight:600;color:#6ab3f3}
+.phone .empty{color:#8fa3b8;text-align:center;padding:40px 10px}
+
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px}
+.soon .card{display:flex;flex-direction:column;gap:10px}
+.soon ol{margin:0;padding-inline-start:20px;font-size:14px}
+.soon li{margin-bottom:4px}
+.soon .when{color:var(--blue);font-weight:600;font-size:13px;margin:0}
+.soon .muted{margin:0}
+
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+.st3{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.st3 h3{margin:0;font-size:14px}
+.st3 dl{margin:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 10px;font-size:14px}
+.st3 dt{font-weight:600;font-size:12px;padding-top:2px}
+.st3 dd{margin:0}
+.st3 .d{color:var(--teal)}.st3 .n{color:var(--blue)}.st3 .w{color:var(--yel)}
+.soon .when{margin-top:auto}
+.alt{background:var(--pane);border-radius:16px;padding:16px 20px;box-shadow:var(--sh);margin-bottom:16px;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.alt b{font-weight:600}
+.ib-split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.ib-split{grid-template-columns:1fr}}
+.ib-list{display:flex;flex-direction:column;gap:4px;max-height:560px;overflow:auto}
+.ib-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:var(--pane2);cursor:pointer}
+.ib-list button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-bg)}
+.ib-list b{font-weight:600}.ib-list .s{grid-column:1/3;color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib-list .tm{color:var(--soft);font-size:12px}
+.chatv{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto;padding:4px}
+.chatv .m{max-width:80%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-line}
+.chatv .in{align-self:flex-start;background:var(--pane2);border-bottom-left-radius:4px}
+.chatv .out{align-self:flex-end;background:var(--blue-bg);border-bottom-right-radius:4px}
+.chatv .admin{align-self:center;background:#fff3dc;color:#5c3b00;font-size:13px;max-width:92%}
+.chatv .tm{display:block;font-size:11px;color:var(--soft);margin-top:4px}
+.chatv .kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chatv .kb span{font-size:12px;border:1px solid #c9d6ff;border-radius:99px;padding:2px 8px;color:var(--blue);background:#fff}
+.tpls{display:flex;flex-direction:column;gap:12px}
+.tpls label{display:block;font-size:13px;font-weight:600}
+.tpls label span{font-weight:400;color:var(--soft)}
+.tpls textarea{width:100%;min-height:64px;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+.tpls .row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.ib-off{padding:28px;text-align:center;color:var(--soft)}
+[hidden]{display:none!important}
+.rp-ta{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;line-height:1.5;resize:vertical;background:var(--pane)}
+.rp-chips .btn{background:var(--blue-bg);border-color:transparent;color:#1e4fd6}
+.rp-cards .blk2{grid-template-columns:22px minmax(0,1fr)}
+.rp-cards .blk2 input{accent-color:var(--blue)}
+.rp-row{display:flex;gap:10px;margin-top:6px}.rp-in{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit}
+.rp-chat{display:flex;flex-direction:column;gap:6px;min-height:460px}
+.rp-chat .bub{align-self:flex-start;max-width:90%}
+.rp-me{align-self:flex-end;background:#2b5278;color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:14px;max-width:80%}
+.rp-kb{display:grid;gap:4px;max-width:90%;width:90%}
+.rp-kb span{background:#22303f;border-radius:8px;text-align:center;padding:8px 6px;font-size:13px;font-weight:600;color:#6ab3f3}
+.lock{max-width:520px}.lock p{margin:0 0 10px}.lockwrap:empty{display:none}.lockwrap{margin-top:16px}
+</style>
+</head>
+<body>
+
+<div class="app">
+<aside class="side">
+<div class="brand">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="10" y="2" width="14" height="30" rx="7" fill="#eef1ff"/><clipPath id="pole"><rect x="10" y="2" width="14" height="30" rx="7"/></clipPath><g clip-path="url(#pole)"><path d="M4 10 L30 -2 V4 L4 16Z M4 22 L30 10 V16 L4 28Z M4 34 L30 22 V28 L4 40Z" fill="#e8452c"/><path d="M4 16 L30 4 V10 L4 22Z M4 28 L30 16 V22 L4 34Z" fill="#3b4fd8"/></g></svg>
+<div><b>Хаб барбершопа</b><span>Тестовый салон</span></div>
+</div>
+<nav class="nav" aria-label="Разделы">
+<a href="#today">Сегодня</a>
+<p>Гости</p>
+<a href="#loss">Потери</a>
+<a href="#return">Возврат по ритму</a>
+<a href="#hours">Пустые часы</a>
+<a href="#card">Карточка гостя</a>
+<p>Деньги</p>
+<a href="#channels">Каналы рекламы</a>
+<a href="#expenses">Расходы</a>
+<a href="#masters">Мастера</a>
+<p>Каналы связи</p>
+<a href="#inbox">Входящие <i>тест</i></a>
+<a href="#summary">Утренняя сводка</a>
+<a href="#soon">Бот, соцсети, тесты <i>скоро</i></a>
+</nav>
+<p class="note"><a href="#" id="logout" hidden>Выйти</a> Все гости, мастера и цифры выдуманы: это синтетическая база тестового салона. Настоящий Altegio подключим после токена.</p>
+</aside>
+
+<main class="main" id="main">
+<p class="loading" id="loading">Загружаю данные салона…</p>
+
+<!-- ============ СЕГОДНЯ ============ -->
+<section class="page" id="p-today" hidden>
+<div class="top"><span id="t-date"></span><span>данные Altegio за вчера, тестовый салон</span></div>
+<h1 id="t-title">Сегодня</h1>
+<p class="lead" id="t-lead"></p>
+<div class="kpis" id="t-kpis"></div>
+<div class="grid2">
+<div class="card todo"><h3>Кому написать сегодня</h3><p class="muted" style="margin:-4px 0 6px">Под риском, с согласием на сообщения, сверху — у кого больше денег под угрозой.</p><ul id="t-todo"></ul><a class="more" href="#return">Весь список →</a></div>
+<div class="card free"><h3>Свободно сегодня</h3><p class="muted" style="margin:-4px 0 6px" id="t-load"></p><ul id="t-free"></ul><a class="more" href="#hours">Пустые часы и кого позвать →</a></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Деньги за 12 месяцев</h3><ul class="find" id="t-money"></ul><a class="more" href="#channels">Каналы и расходы →</a></div>
+<div class="card"><h3>Потери гостей</h3><ul class="find" id="t-loss"></ul><a class="more" href="#loss">Подробно →</a></div>
+</div>
+</section>
+
+<!-- ============ ПОТЕРИ ============ -->
+<section class="page" id="p-loss" hidden>
+<div class="top"><span>Гости</span></div>
+<h1>Потери</h1><p class="ins" id="l-title"></p>
+<p class="lead" id="l-lead"></p>
+<div class="flow" id="l-flow"></div>
+<div class="card" style="margin-top:16px"><h3>Ценность гостей в год по стадиям: что вернётся само и что уйдёт</h3><div class="stk" id="l-stk"></div>
+<div class="legend"><span><i style="background:#cfdcff"></i>вернутся сами</span><span><i style="background:var(--blue)"></i>уйдут — можно написать</span><span><i style="background:var(--red)"></i>уйдут — нет согласия</span></div></div>
+<section class="blk">
+<h2>Паузы между визитами</h2><p class="lead" id="l-ivh" style="margin-top:0"></p>
+<div class="grid2" style="margin-top:0">
+<div class="card"><h3>Сколько дней между визитами, все паузы</h3><div class="hist" id="l-hist" role="img" aria-label="Распределение пауз между визитами по неделям"></div><div class="axis"><span>0 дн.</span><span>8 недель</span><span>18 недель и больше</span></div></div>
+<div class="card"><h3>Постоянные гости по личному ритму</h3><div class="bars" id="l-rh"></div></div>
+</div>
+</section>
+<section class="blk card calc">
+<h3>Черновая модель: сколько стоит и приносит возврат, в месяц</h3>
+<p class="muted" style="margin:0">Много допущений. В рабочей версии это считает движок по тесту против контрольной группы.</p>
+<div class="ctl">
+<div><label for="c-up">Прирост возврата против контроля: <b id="c-upv"></b></label><input id="c-up" type="range" min="0" max="20" step="1" value="10"></div>
+<div><label for="c-offer">Предложение в сообщении</label><select id="c-offer"><option value="none">Без предложения, напоминание</option><option value="bonus" selected>Уход в подарок</option><option value="disc">Скидка 15% на визит</option></select></div>
+<div><label for="c-ch">Кто отправляет</label><select id="c-ch"><option value="admin" selected>Администратор вручную</option><option value="api">WhatsApp API</option></select></div>
+</div>
+<div class="res" id="c-res"></div>
+<p class="muted" id="c-note" style="margin:14px 0 0"></p>
+</section>
+</section>
+
+<!-- ============ ВОЗВРАТ ============ -->
+<section class="page" id="p-return" hidden>
+<div class="top"><span>Гости</span></div>
+<h1>Возврат по ритму</h1><p class="ins">Когда писать гостю, зависит от его привычного ритма</p>
+<p class="lead">Строка — гости с одинаковым привычным ритмом, столбец — стадия: сколько дней гость уже не приходил. В клетке — эти дни, какая доля таких гостей возвращается сама за 90 дней и сколько гостей там сейчас. Писать — в двух зелёных колонках: гость ещё возвращается, и сообщение может подтолкнуть.</p>
+<div class="card scroll"><div class="lad" id="r-lad" role="img" aria-label="Стадии гостя по группам ритма"></div><p class="muted" style="margin:10px 0 0">«Мало данных» — меньше 20 случаев в клетке.</p></div>
+<div class="card scroll" style="margin-top:16px"><h3>Новички после первого визита: писать на 25–35-й день</h3><p class="muted" style="margin:0" id="r-newlead"></p><div class="newrow" id="r-new"></div></div>
+<section class="blk">
+<h2>Где гости сейчас</h2>
+<div class="card scroll"><table class="stack"><thead><tr><th>Стадия</th><th>Гостей</th><th>С согласием на сообщения</th><th>Ценность в год</th></tr></thead><tbody id="r-stages"></tbody></table></div>
+</section>
+<section class="blk" id="to-write">
+<h2>Кому написать</h2>
+<p class="muted">Сверху — у кого больше всего денег под угрозой. Текст собран из мастера и паузы гостя: скопируйте и отправьте из WhatsApp салона.</p>
+<div class="seg" id="r-seg" style="margin:12px 0 14px"></div>
+<div class="card scroll"><table class="acts stack"><thead><tr><th>Гость</th><th class="l">Мастер</th><th>Без визита</th><th>Сам вернётся</th><th>Под угрозой в год</th><th class="l">Что предложить</th><th></th></tr></thead><tbody id="r-acts"></tbody></table>
+<p style="margin:12px 0 0"><button type="button" class="btn sm" id="r-more">Показать ещё</button> <span class="muted" id="r-count"></span></p></div>
+</section>
+</section>
+
+<!-- ============ ПУСТЫЕ ЧАСЫ ============ -->
+<section class="page" id="p-hours" hidden>
+<div class="top"><span>Гости</span></div>
+<h1>Пустые часы</h1><p class="ins" id="h-title"></p>
+<p class="lead">Какая доля рабочих минут мастеров занята записями за 8 недель до среды, 9 декабря. Жёлтая рамка — меньше 60% занято: в эти часы зовём гостей по ритму и ставим акции на будни.</p>
+<div class="card scroll"><div class="heat" id="h-heat" role="img" aria-label="Загрузка по дням недели и часам"></div></div>
+<div class="grid2">
+<div class="card"><h3>Загрузка мастеров за 4 недели</h3><div class="bars" id="h-ml"></div></div>
+<div class="card scroll"><h3>Свободные окна в среду, 9 декабря, и кого позвать</h3><table class="stack"><thead><tr><th>Мастер</th><th>Окно</th><th class="l">Кого позвать</th><th>Под угрозой в год</th></tr></thead><tbody id="h-win"></tbody></table><a class="more" href="#return">Весь список «кому написать» →</a></div>
+</div>
+</section>
+
+<!-- ============ КАРТОЧКА ГОСТЯ ============ -->
+<section class="page" id="p-card" hidden>
+<div class="top"><span>Гости</span></div>
+<h1>Карточка гостя</h1><p class="ins">Мастер знает гостя ещё до кресла</p>
+<p class="lead">За час до визита мастер получает в Telegram карточку: какой это визит, обычный ритм, что берёт и одну-две подсказки. Пример — записи в среду, 9 декабря.</p>
+<div class="cardapp">
+<div class="card"><label for="k-master" class="muted">Мастер</label><select id="k-master" style="width:100%;margin-top:6px"></select><div class="appts" id="k-list"></div></div>
+<div class="card"><div class="tg"><div class="hd">Бот хаба → мастеру, за час до визита</div><div class="bub" id="k-view"></div><div class="kb" id="k-kb"><button type="button" aria-pressed="false">Прочитал</button><button type="button" aria-pressed="false">Предложил</button><button type="button" aria-pressed="false">Купил</button></div></div><p class="muted" style="margin:10px 0 0">По кнопкам считаем результат: открыл ли мастер карточку, предложил ли и купил ли гость.</p></div>
+</div>
+</section>
+
+<!-- ============ КАНАЛЫ ============ -->
+<section class="page" id="p-channels" hidden>
+<div class="top"><span>Деньги</span></div>
+<h1>Каналы рекламы</h1><p class="ins" id="ch-title"></p>
+<p class="lead" id="ch-lead"></p>
+<div class="grid2" style="margin-top:0">
+<div class="card"><h3>Цена нового гостя против его маржи за полгода</h3><div class="bars" id="ch-bars" style="gap:14px"></div><div class="legend"><span><i style="background:#b8c0d6"></i>цена нового гостя</span><span><i style="background:var(--blue)"></i>маржа гостя за 180 дней</span></div></div>
+<div class="card"><h3>Откуда новые гости</h3><div class="pie" id="ch-pie"></div><p class="muted" style="margin:10px 0 0">Справа — доля среди новых гостей, под названием — доля в расходах на рекламу.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Выводы и что делаем</h3><ul class="find" id="ch-find"></ul></div>
+<div class="card scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Канал</th><th>Новых гостей</th><th>Расходы</th><th>Выручка с гостей</th><th>Расходы к выручке</th><th>Итог канала</th><th>Окупается</th><th class="l">Что делаем</th></tr></thead><tbody id="ch-rows"></tbody></table>
+<p class="muted" style="margin:12px 0 0" id="ch-note"></p></div>
+</section>
+
+<!-- ============ РАСХОДЫ ============ -->
+<section class="page" id="p-expenses" hidden>
+<div class="top"><span>Деньги</span></div>
+<h1>Расходы</h1><p class="ins" id="e-title"></p>
+<p class="lead" id="e-lead"></p>
+<div class="grid2" style="margin-top:0">
+<div class="card"><h3>Куда уходит выручка за 12 месяцев</h3><div class="pie" id="e-pie"></div></div>
+<div class="card scroll"><h3>Где можно найти деньги, в месяц</h3><table class="stack"><thead><tr><th>Рычаг</th><th>Маржа в месяц</th><th class="l">Как</th></tr></thead><tbody id="e-lev"></tbody></table><p class="muted" style="margin:10px 0 0">Доля пустого времени, которую реально заполнить (10%), и доля переносимого бюджета (20%) — наши допущения.</p></div>
+</div>
+<div class="card scroll" style="margin-top:16px"><h3>По месяцам</h3><table class="stack"><thead><tr><th>Месяц</th><th>Выручка</th><th>Расходы</th><th>ФОТ</th><th>Реклама</th><th>Остаётся</th></tr></thead><tbody id="e-months"></tbody></table></div>
+</section>
+
+<!-- ============ МАСТЕРА ============ -->
+<section class="page" id="p-masters" hidden>
+<div class="top"><span>Деньги</span></div>
+<h1>Мастера</h1><p class="ins" id="m-title"></p>
+<p class="lead" id="m-lead"></p>
+<div class="grid2" style="margin-top:0">
+<div class="card"><h3>Чья маржа: доля каждого мастера</h3><div class="pie" id="m-pie"></div></div>
+<div class="card"><h3>Выводы и что делаем</h3><ul class="find" id="m-find"></ul></div>
+</div>
+<div class="card scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Мастер</th><th>Смен</th><th>Выручка</th><th>Маржа</th><th>Маржа за смену</th><th>Загрузка</th><th>Пустое время в марже</th><th class="l">Что делаем</th></tr></thead><tbody id="m-rows"></tbody></table></div>
+</section>
+
+<!-- ============ СВОДКА ============ -->
+<section class="page" id="p-summary" hidden>
+<div class="top"><span>Каналы связи</span></div>
+<h1>Утренняя сводка</h1><p class="ins">Директор сам выбирает, что ему присылать в Telegram</p>
+<p class="lead">Отметьте блоки — справа сразу видно, каким придёт сообщение в Telegram. «Сохранить» и «Отправить тест» работают по-настоящему: настройки уходят в Supabase, тест приходит от бота Barber_hub.</p>
+<div class="sum">
+<div>
+<div class="seg" id="s-pre" role="group" aria-label="Готовые наборы"><button type="button" class="btn sm" data-p="min">Коротко</button><button type="button" class="btn sm" data-p="owner">Владельцу</button><button type="button" class="btn sm" data-p="all">Всё</button></div>
+<p class="grp">Деньги</p>
+<div class="blocks">
+<label class="blk2"><input type="checkbox" data-b="rev" checked><div><b>Выручка вчера</b><span>Сумма за день и сравнение с тем же днём недели.</span></div></label>
+<label class="blk2"><input type="checkbox" data-b="visits" checked><div><b>Визиты и средний чек</b><span>Сколько пришло, чек, доля визитов с допродажей.</span></div></label>
+<label class="blk2"><input type="checkbox" data-b="noshow" checked><div><b>Неявки и отмены</b><span>Сколько и сколько денег не дошло до кассы.</span></div></label>
+<label class="blk2"><input type="checkbox" data-b="goods"><div><b>Товары</b><span>Продажи косметики за день.</span></div></label>
+</div>
+<p class="grp">Команда</p>
+<div class="blocks">
+<label class="blk2"><input type="checkbox" data-b="masters" checked><div><b>Мастера</b><span>Загрузка и выручка каждого, кто работал.</span></div></label>
+<label class="blk2"><input type="checkbox" data-b="today" checked><div><b>Сегодня</b><span>Записей, загрузка, у кого больше всего окон.</span></div></label>
+</div>
+<p class="grp">Гости</p>
+<div class="blocks">
+<label class="blk2"><input type="checkbox" data-b="new" checked><div><b>Новые гости</b><span>Сколько новых и откуда пришли.</span></div></label>
+<label class="blk2"><input type="checkbox" data-b="guests" checked><div><b>Возврат гостей</b><span>Кто вернулся после паузы и сколько под риском.</span></div></label>
+<label class="blk2 off"><input type="checkbox" disabled><div><b>Реклама — скоро</b><span>Записи и тенге по каждому каналу.</span></div></label>
+</div>
+<p class="grp">Как присылать</p>
+<div class="opts">
+<div><label for="o-day">Пример за день</label><select id="o-day"></select></div>
+<div><label for="o-time">Время</label><select id="o-time"><option>08:00</option><option selected>08:30</option><option>09:00</option></select></div>
+<div><label for="o-days">Дни</label><select id="o-days"><option value="all" selected>Каждый день</option><option value="wd">По будням</option></select></div>
+<div><label for="o-cmp">Сравнивать с</label><select id="o-cmp"><option value="week" selected>Тем же днём неделю назад</option><option value="avg4">Средним за 4 таких дня</option></select></div>
+<div><label for="o-detail">Подробность</label><select id="o-detail"><option value="short">Коротко</option><option value="full" selected>Подробно</option></select></div>
+</div>
+<div id="s-lock" class="lockwrap"></div>
+<div class="actions"><button type="button" class="btn pri" id="b-save">Сохранить</button><button type="button" class="btn" id="b-test">Отправить тест в Telegram</button><p class="st" id="st" aria-live="polite">Подключаюсь к Supabase…</p></div>
+</div>
+<aside aria-label="Превью сообщения"><div class="phone"><div class="ph"><div class="ava">ХБ</div><div><b>Хаб барбершопа</b><span>бот</span></div></div><div class="chat" id="s-msg" aria-live="polite"></div></div><p class="muted" id="s-meta" style="text-align:center"></p></aside>
+</div>
+</section>
+
+<!-- ============ ВХОДЯЩИЕ ============ -->
+<section class="page" id="p-inbox" hidden>
+<div class="top"><span>Каналы связи</span></div>
+<h1>Входящие</h1>
+<p class="ins">Бот отвечает гостям, записывает, переносит и отменяет, а сложное передаёт администратору</p>
+<p class="lead">Сейчас бот работает в Telegram-боте хаба вместо WhatsApp салона: напишите ему как гость, например «можно к Арману завтра после шести, стрижка с бородой». Расписание тестовое, записи от бота попадают в него по-настоящему. Понимание текста — по правилам; модель подключается одной настройкой.</p>
+<div id="ib-off" class="card" hidden></div>
+<div id="ib-on" hidden>
+<div class="kpis" id="ib-kpis"></div>
+<div class="grid2">
+<div class="card scroll"><h3>Нужен ответ администратора</h3><table class="stack"><thead><tr><th>Гость</th><th class="l">Причина и сообщение</th><th>Когда</th><th></th></tr></thead><tbody id="ib-hand"></tbody></table></div>
+<div class="card scroll"><h3>Записи от бота</h3><table class="stack"><thead><tr><th>Гость</th><th class="l">Услуга и мастер</th><th>Время</th><th>Статус</th></tr></thead><tbody id="ib-book"></tbody></table></div>
+</div>
+<section class="blk"><h2>Диалоги</h2>
+<div class="ib-split"><div class="card"><div class="ib-list" id="ib-list"></div></div><div class="card"><div class="chatv" id="ib-chat" aria-live="polite"></div></div></div>
+</section>
+<section class="blk" id="replies"><h2>Ответы бота</h2>
+<p class="muted">Выберите ситуацию и тон — справа сразу видно, каким сообщение придёт гостю. Время, цену и мастера бот подставит сам.</p>
+<div class="sum rp">
+<div>
+<div class="seg" id="rp-groups" role="group" aria-label="Ситуации"></div>
+<div class="blocks rp-cards" id="rp-cards" style="margin-top:12px"></div>
+<div class="card" style="margin-top:16px">
+<p class="grp" style="margin-top:0">Тон ответа</p>
+<div class="seg" id="rp-tones" role="group" aria-label="Тон"></div>
+<p class="grp">Текст сообщения <span class="chip" id="rp-dirty" hidden>не сохранено</span></p>
+<textarea id="rp-text" class="rp-ta" aria-label="Текст сообщения"></textarea>
+<p class="grp" style="margin-top:12px">Вставить в текст</p>
+<div class="seg rp-chips" id="rp-chips"></div>
+<p class="st err" id="rp-warn" style="margin-top:10px" hidden></p>
+<div class="actions"><button type="button" class="btn pri" id="rp-save">Сохранить</button><button type="button" class="btn" id="rp-undo">Вернуть как было</button><p class="st" id="rp-st" aria-live="polite"></p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<p class="grp" style="margin-top:0">Данные салона</p>
+<label class="muted" for="rp-addr">Адрес — бот вставляет его вместо [Адрес]</label>
+<div class="rp-row"><input id="rp-addr" class="rp-in"><button type="button" class="btn" id="rp-addr-save">Сохранить</button></div>
+<p class="st" id="rp-addr-st"></p>
+</div>
+</div>
+<aside aria-label="Превью ответа"><div class="phone"><div class="ph"><div class="ava" id="rp-ava">CB</div><div><b id="rp-who">City Barber</b><span id="rp-whos">бот записи</span></div></div><div class="chat rp-chat" id="rp-prev" aria-live="polite"></div></div><p class="muted" id="rp-meta" style="text-align:center"></p></aside>
+</div>
+</section>
+<p style="margin-top:16px"><button type="button" class="btn" id="ib-refresh">Обновить</button> <span class="st" id="ib-st"></span></p>
+</div>
+</section>
+
+<!-- ============ СКОРО ============ -->
+<section class="page" id="p-soon" hidden>
+<div class="top"><span>Каналы связи</span></div>
+<h1>Что ещё строим</h1>
+<p class="lead">Эти три блока разобраны, но ещё не собраны. В каждой карточке — как блок будет работать и на чём мы остановились. Обновлено 18 декабря.</p>
+<div class="alt"><span class="chip risk">Altegio</span><span><b>Ключи получили 18 декабря, но ещё не проверили.</b> Это ключи приложения для нового API v3, неизвестно, к какой точке они подключены и какие права у них есть. Отсюда до Altegio не достучаться: нужно, чтобы владелец ответил на вопросы или чтобы мы проверили ключи одной командой. Пока работаем на синтетике.</span></div>
+<div class="soon">
+<div class="card"><h2>Бот входящих</h2><p class="muted" style="margin:0">Боль 02: заявки в WhatsApp и директе теряются, пока администратор занят.</p><ol><li>Гость пишет в WhatsApp или директ.</li><li>Бот понимает: записаться, перенести, отменить, цена, вопрос.</li><li>Берёт окна из Altegio, предлагает 2–3, создаёт запись.</li><li>Непонятное и жалобы — администратору в Telegram.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба на тестовом расписании: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. Диалоги, записи и тексты ответов — на странице <a href="#inbox">«Входящие»</a>.</dd><dt class="n">Дальше</dt><dd>Погонять на живых фразах и поправить правила. По желанию подключить модель для свободного текста.</dd><dt class="w">Ждёт</dt><dd>Проверку Meta для WhatsApp и живое расписание из Altegio.</dd></dl></div><p class="when">Собран, в тесте с 18 декабря</p></div>
+<div class="card"><h2>Соцсети и ролики</h2><p class="muted" style="margin:0">Боль 01: Instagram ведётся урывками, роликов мало.</p><ol><li>Мастер снимает по чек-листу и шлёт видео боту.</li><li>Ролик собирается по шаблону бренда в Creatomate.</li><li>Владелец жмёт «Опубликовать» в Telegram.</li><li>Ролик выходит в Instagram и Threads по расписанию.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба на тестовом расписании: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. Диалоги, записи и тексты ответов — на странице <a href="#inbox">«Входящие»</a>.</dd><dt class="n">Дальше</dt><dd>Погонять на живых фразах и поправить правила. По желанию подключить модель для свободного текста.</dd><dt class="w">Ждёт</dt><dd>Проверку Meta для WhatsApp и живое расписание из Altegio.</dd></dl></div><p class="when">6–7 рабочих дней на сборку</p></div>
+<div class="card"><h2>A/B-тесты</h2><p class="muted" style="margin:0">Боль 08: непонятно, работают ли сообщения и скидки.</p><ol><li>Гости делятся на тест и контроль.</li><li>Тесту — сообщение или оффер, контролю — ничего.</li><li>Через 14–30 дней сравниваем возврат и деньги.</li><li>В отчёте — эффект в тенге и стоит ли продолжать.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба на тестовом расписании: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. Диалоги, записи и тексты ответов — на странице <a href="#inbox">«Входящие»</a>.</dd><dt class="n">Дальше</dt><dd>Погонять на живых фразах и поправить правила. По желанию подключить модель для свободного текста.</dd><dt class="w">Ждёт</dt><dd>Проверку Meta для WhatsApp и живое расписание из Altegio.</dd></dl></div><p class="when">Нужен до первых сообщений гостям</p></div>
+</div>
+</section>
+
+<footer class="foot">Хаб барбершопа · тестовый салон на синтетических данных в форме выгрузки Altegio, 14 июня 2025 — 13 декабря 2026.</footer>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- API Supabase (сайт) ----------
+const SB_URL='https://ibfmopvsgyknlysypuaf.supabase.co',SB_KEY='sb_publishable_EfvqwT9OcPbbNPuoeCSHjA_OkwEg9UM';
+const getCode=()=>{try{return localStorage.getItem('hub_code')||''}catch(e){return ''}};
+const setCode=v=>{try{v?localStorage.setItem('hub_code',v):localStorage.removeItem('hub_code')}catch(e){}};
+async function api(fn,args={}){
+  const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'content-type':'application/json',apikey:SB_KEY},body:JSON.stringify({p_code:getCode(),...args})});
+  const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+  if(!r.ok){const e=new Error((j&&j.message)||('HTTP '+r.status));e.code=/forbidden/.test(t)?'forbidden':'http';throw e}
+  return j}
+// Форма входа по коду: рисуется в el, после входа вызывает onOk
+function lock(el,onOk,why){
+  el.innerHTML=`<form class="lock"><p><b>Нужен код доступа</b><br><span class="muted">${why}</span></p><div class="rp-row"><input class="rp-in" type="password" autocomplete="current-password" placeholder="Код доступа" aria-label="Код доступа"><button class="btn pri" type="submit">Войти</button></div><p class="st"></p></form>`;
+  const f=el.querySelector('form');
+  f.onsubmit=async e=>{e.preventDefault();const v=f.querySelector('input').value.trim(),s=f.querySelector('.st');if(!v)return;s.textContent='Проверяю…';s.className='st';
+    try{const ok=await api('hub_check',{p_code:v});if(ok){setCode(v);el.innerHTML='';onOk()}else{s.textContent='Код не подошёл';s.className='st err'}}catch(x){s.textContent='Нет связи с базой';s.className='st err'}}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const n=v=>nf.format(Math.round(+v));
+const tg=v=>n(v)+' ₸';
+const tys=v=>n(+v/1000)+' тыс. ₸';
+const mln=v=>(+v/1e6).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+' млн ₸';
+const pct=v=>Math.round(+v*100)+'%';
+const plural=(k,a,b,c)=>{k=Math.abs(Math.round(k));const m10=k%10,m100=k%100;return m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<10||m100>=20)?b:c};
+const MONG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const DOW=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const dlong=s=>{const d=pd(s);return DOW[d.getDay()]+', '+d.getDate()+' '+MONG[d.getMonth()]};
+const mon=s=>{const [y,m]=String(s).split('-').map(Number);return MON[m-1]+' '+String(y).slice(2)};
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),1800)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Текст скопирован')}catch(e){toast('Не удалось скопировать')}};
+const BLUE='#2f6bff',TEAL='#12a150',YEL='#e8950c',RED='#e0413a';
+const PAL=['#2f6bff','#12a150','#e8950c','#e0413a','#8aa9ff','#6cc596','#f4c062','#f2928c','#9aa1b5'];
+
+function donut(el,rows,center){
+  const tot=rows.reduce((a,r)=>a+Math.max(r.value,0),0)||1;let a0=-Math.PI/2;
+  const R=96,r0=58,pt=(r,a)=>[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)];
+  const paths=rows.filter(r=>r.value>0).map(r=>{const a1=a0+r.value/tot*Math.PI*2-0.012;const big=a1-a0>Math.PI?1:0;
+    const [x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);
+    const d=`M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${big} 0 ${x3} ${y3}Z`;a0=a1+0.012;
+    return `<path d="${d}" fill="${r.color}"><title>${esc(r.label)}: ${esc(r.legend)}</title></path>`}).join('');
+  el.innerHTML=`<svg viewBox="-100 -100 200 200" role="img" aria-label="${esc(center.aria)}">${paths}<text y="-2" text-anchor="middle" style="font:700 19px Inter,sans-serif;fill:var(--ink)">${esc(center.big)}</text><text y="18" text-anchor="middle" style="font-size:11px;fill:var(--soft)">${esc(center.small)}</text></svg><ul>${rows.map(r=>`<li><i style="background:${r.color}"></i>${esc(r.label)}<b>${esc(r.legend)}</b>${r.sub?`<span>${esc(r.sub)}</span>`:''}</li>`).join('')}</ul>`;
+}
+const barRow=(label,sub,v,max,txt,color)=>`<div class="bar"><div class="lb">${esc(label)}${sub?`<span class="s">${esc(sub)}</span>`:''}</div><div class="t"><div class="f" style="width:${Math.max(0,v/max*100)}%;background:${color||BLUE}"></div></div><span class="v">${esc(txt)}</span></div>`;
+
+let D=null;
+const done={};
+
+// ================= СЕГОДНЯ =================
+function rToday(){
+  const day=D.days[D.days.length-1], prev=day.revenue_prev_week;
+  $('t-date').textContent=dlong(day.today);
+  $('t-title').textContent='Сегодня, '+pd(day.today).getDate()+' '+MONG[pd(day.today).getMonth()];
+  const dd=(day.revenue-prev)/prev;
+  const todo=D.actions.filter(a=>a.stage==='Под риском'&&+a.consent===1).slice(0,6);
+  $('t-lead').innerHTML=`Вчера выручка <b>${tg(day.revenue)}</b> — ${dd>=0?'на '+pct(dd)+' больше':'на '+pct(-dd)+' меньше'}, чем неделю назад. Сегодня <b>${n(day.today_records)} ${plural(day.today_records,'запись','записи','записей')}</b>, загрузка <b>${pct(day.today_load)}</b>. Написать стоит <b>${todo.length} ${plural(todo.length,'гостю','гостям','гостям')}</b> под риском.`;
+  const k=(v,l,d)=>`<div class="kpi"><b>${v}</b><span>${l}</span>${d||''}</div>`;
+  const dl=(a,b)=>{if(!b)return'';const x=(a-b)/b;return ` <em class="${x>=0?'up':'dn'}">${x>=0?'+':'−'}${Math.abs(Math.round(x*100))}%</em>`};
+  $('t-kpis').innerHTML=k(tg(day.revenue),'выручка вчера'+dl(day.revenue,prev))+k(n(day.visits),'визитов вчера'+dl(day.visits,day.visits_prev_week))+k(tg(day.avg_check),'средний чек'+dl(day.avg_check,day.avg_check_prev_week))+k(n(day.today_records),'записей сегодня, загрузка '+pct(day.today_load));
+  $('t-todo').innerHTML=todo.map((a,i)=>`<li><div><b>${esc(a.guest)}</b><span class="s">${esc(a.master)} · без визита ${n(a.days_since)} дн., обычно раз в ${n(a.rhythm_days)} · под угрозой ${tg(a.money_at_risk)} в год</span></div><button type="button" class="btn sm" data-copy="${i}">Текст</button></li>`).join('');
+  $('t-todo').onclick=e=>{const b=e.target.closest('[data-copy]');if(b)copy(todo[+b.dataset.copy].message)};
+  $('t-load').textContent=`${day.today_masters} ${plural(day.today_masters,'мастер','мастера','мастеров')} на смене, свободные получасы:`;
+  $('t-free').innerHTML=day.today_free.map(f=>`<li><span>${esc(f.name)}</span><span class="num">${(f.free_slots/2).toLocaleString('ru-RU')} ч, первое окно ${esc(f.first)}</span></li>`).join('');
+  const ms=D.money_summary[0], ch=paidChannels();
+  const best=ch.slice().sort((a,b)=>b.roi_180-a.roi_180)[0], worst=ch.slice().sort((a,b)=>a.roi_180-b.roi_180)[0];
+  $('t-money').innerHTML=`<li>Салону остаётся <b>${pct(ms.profit_share)}</b> выручки, <b>${mln(ms.profit_month)}</b> в месяц.</li><li>Новый гость стоит в среднем <b>${tg(ms.cac_all)}</b>, реклама — <b>${pct(ms.ads_share)}</b> выручки.</li><li>Лучше всех окупается ${esc(best.channel)}, хуже всех — ${esc(worst.channel)}.</li>`;
+  const lost=D.lost[0], sleep=D.lost[1], mn=moneyNow();
+  $('t-loss').innerHTML=`<li>За год ушли <b>${n(lost.guests)}</b> постоянных гостей — <b>${mln(lost.spent_last_year)}</b> выручки.</li><li>Ещё <b>${n(mn.guests)}</b> просрочили, под риском или спят; без действий уйдёт <b>${mln(mn.leave)}</b> в год.</li><li>За <b>${mln(mn.leave_consent)}</b> из них можно бороться уже сегодня: у гостей есть согласие на сообщения.</li>`;
+}
+
+// ================= ПОТЕРИ =================
+function moneyNow(){const s=f=>D.money_stages.reduce((a,r)=>a+ +r[f],0);return {guests:s('guests'),value:s('value_year'),leave:s('leave_value'),leave_consent:s('leave_value_consent'),per10:Math.round(s('value_consent')*0.1)}}
+function rLoss(){
+  const S=D.summary[0], ls=D.lost.filter(r=>!String(r.group).startsWith('Новички'));
+  const lg=ls.reduce((a,r)=>a+r.guests,0), lm=ls.reduce((a,r)=>a+r.spent_last_year,0), share=lm/(S.revenue_month*12);
+  $('l-title').textContent=`За год ушли или уснули ${n(lg)} постоянных гостей — ${mln(lm)}`;
+  $('l-lead').innerHTML=`Столько они потратили за свой последний год с салоном — это <b>${pct(share)}</b> годовой выручки. Ниже — сколько уйдёт, если ничего не делать, и за какую часть можно бороться уже сегодня.`;
+  const mn=moneyNow(), L=D.lost[0];
+  $('l-flow').innerHTML=`<div class="card"><span class="k">1. Уже потеряли за год</span><span class="big">${mln(L.spent_last_year)}</span><p>${n(L.guests)} постоянных гостей ушли насовсем: пауза больше 6 ритмов. Сами почти не возвращаются, бюджет на них не тратим.</p></div><div class="card"><span class="k">2. Уйдёт за год, если ничего не делать</span><span class="big">${mln(mn.leave)}</span><p>Сейчас ${n(mn.guests)} гостей просрочили, под риском или спят. Вместе они приносят ${mln(mn.value)} в год, часть вернётся сама.</p></div><div class="card"><span class="k">3. За эти деньги можно бороться</span><span class="big">${mln(mn.leave_consent)}</span><p>Уходит с гостями, которым можно написать сегодня: есть согласие. Каждые +10 п.п. возврата — около ${mln(mn.per10)} в год.</p></div>`;
+  const max=Math.max(...D.money_stages.map(r=>+r.value_year));
+  $('l-stk').innerHTML=D.money_stages.map(r=>{const v=+r.value_year,parts=[['#cfdcff',+r.keep_value,'#1e2a55'],[BLUE,+r.leave_value_consent,'#fff'],[RED,+r.leave_value-+r.leave_value_consent,'#fff']];
+    return `<div class="r"><div>${esc(r.stage)}<span>${n(r.guests)} гостей · ${mln(v)} в год</span></div><div class="t" style="width:${v/max*100}%">${parts.map(([c,x,tc])=>`<div style="background:${c};color:${tc};width:${x/v*100}%">${esc(mln(x))}</div>`).join('')}</div></div>`}).join('');
+  $('l-ivh').textContent=`Обычная пауза между визитами — ${n(S.iv_median)} дней, у постоянного гостя ритм в среднем ${n(S.rhythm_median)} дней`;
+  const hm=Math.max(...D.intervals.map(r=>+r.n))||1;
+  $('l-hist').innerHTML=D.intervals.map(r=>`<div class="${+r.from_day>=21&&+r.from_day<49?'on':''}" style="height:${+r.n/hm*100}%" data-t="${esc(r.bin)} дн.: ${esc(n(r.n))} пауз"></div>`).join('');
+  const rm=Math.max(...D.rhythm_groups.map(r=>+r.guests));
+  $('l-rh').innerHTML=D.rhythm_groups.map(r=>barRow(r.group,'',+r.guests,rm,n(r.guests)+' гостей')).join('');
+  const calc=()=>{const R=D.return_inputs[0],up=+$('c-up').value/100,offer=$('c-offer').value,ch=$('c-ch').value;
+    const targets=R.risk_flow_month*R.consent_share,extra=targets*up,gain=extra*R.ret_value_180d;
+    const per=ch==='api'?36:25*1.5,msg=targets*2*per,ret=targets*Math.min(1,R.base_p+up);
+    const pr=offer==='bonus'?1500:offer==='disc'?0.15*R.avg_check:0,off=ret*pr,wasted=targets*R.base_p*pr,net=gain-msg-off;
+    $('c-upv').textContent='+'+Math.round(up*100)+' п.п.';
+    const c=[['Пишем гостям',n(targets)+' в мес.'],['Вернутся сверх контроля',n(extra)+' гостей'],['Принесут за полгода',tg(gain)],['Сообщения',tg(msg)],['Предложение',tg(off)],['Итог за месяц',tg(net),1],['Итог за год',mln(net*12),1]];
+    $('c-res').innerHTML=c.map(([l,v,x])=>`<div class="${x?'net':''}"><b class="${x?(net>=0?'up':'dn'):''}">${esc(v)}</b><span class="muted">${l}</span></div>`).join('');
+    $('c-note').textContent=offer==='none'?'Без предложения стоят только сообщения — самый дешёвый вариант, его стоит проверить первым.':`Из ${tg(off)} на предложение ${tg(wasted)} уходит гостям, которые вернулись бы и сами: таких ${pct(R.base_p)}. Поэтому выгоду считаем только против контрольной группы.`};
+  for(const id of ['c-up','c-offer','c-ch'])$(id).addEventListener('input',calc);
+  calc();
+}
+
+// ================= ВОЗВРАТ =================
+const ZH=[['В ритме','ничего не делаем'],['Просрочили','напомнить'],['Под риском','написать с предложением'],['Спят','реактивация с бонусом'],['Ушли','не тратим бюджет']];
+function rReturn(){
+  const dr=(a,b)=>b==null?'больше '+a+' дн.':(+a===0?'до '+b+' дн.':a+'–'+b+' дн.');
+  let h='<div class="g"></div>'+ZH.map(([z,a],i)=>`<div class="h z${i}"><b>${z}</b>${a}</div>`).join('');
+  const groups=[...new Set(D.rhythm_ladder.map(r=>r.group))];
+  for(const g of groups){const rows=D.rhythm_ladder.filter(r=>r.group===g).sort((a,b)=>a.z-b.z);
+    h+=`<div class="g">${esc(g)}<span>ритм ~${n(rows[0].rhythm_days)} дн.</span></div>`+rows.map(r=>`<div class="x z${r.z}"><b>${esc(dr(r.from_days,r.to_days))}</b><span>${r.p_return_90d==null?'мало данных':'сами вернутся '+pct(r.p_return_90d)}</span><small>сейчас ${n(r.guests_now)}</small></div>`).join('')}
+  $('r-lad').innerHTML=h;
+  $('r-newlead').textContent=`Сколько новичков возвращается за 90 дней, если с первого визита прошло столько дней. Второй раз приходят ${pct(D.summary[0].second_visit)} новичков.`;
+  $('r-new').innerHTML=D.new_curve.map((r,i)=>`<div class="x z${i<2?2:i<4?3:4}" style="padding:9px 10px;border-radius:6px;font-size:13px"><b style="display:block">${esc(r.days_since_first)}</b>вернутся ${pct(r.p_return_90d)}</div>`).join('');
+  $('r-stages').innerHTML=D.stages.map(r=>`<tr><td>${esc(r.stage)}</td><td>${n(r.guests)}</td><td>${n(r.consent)}</td><td>${+r.value_year?tg(r.value_year):'—'}</td></tr>`).join('');
+  let stage='Под риском',only=true,shown=25;
+  const cnt=s=>(D.money_stages.find(r=>r.stage===s)||{}).guests;
+  $('r-seg').innerHTML=['Просрочили','Под риском','Спят'].map(s=>`<button type="button" class="btn sm" data-s="${s}" aria-pressed="${s===stage}">${s} · ${n(cnt(s))}</button>`).join('')+`<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="r-cons" checked style="width:20px;height:20px;accent-color:var(--blue)"> только с согласием</label>`;
+  const draw=()=>{const rows=D.actions.filter(r=>r.stage===stage&&(!only||+r.consent===1));
+    $('r-acts').innerHTML=rows.slice(0,shown).map(r=>`<tr><td>${esc(r.guest)}<span class="s">был: ${esc(r.last_service)}</span></td><td class="l">${esc(r.master)}</td><td>${n(r.days_since)} дн.<span class="s">ритм ${n(r.rhythm_days)} дн.</span></td><td>${pct(r.p_return)}</td><td>${tg(r.money_at_risk)}</td><td class="l">${esc(r.offer)}${r.idea?`<span class="s">${esc(r.idea)}</span>`:''}</td><td>${+r.consent===1?`<button type="button" class="btn sm" data-id="${r.id}">Скопировать текст</button>`:'<span class="s">нет согласия</span>'}</td></tr>`).join('');
+    $('r-count').textContent=`Показано ${Math.min(shown,rows.length)} из ${rows.length}`;$('r-more').hidden=shown>=rows.length};
+  $('r-seg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;stage=b.dataset.s;shown=25;for(const x of $('r-seg').querySelectorAll('[data-s]'))x.setAttribute('aria-pressed',String(x===b));draw()};
+  $('r-cons').onchange=e=>{only=e.target.checked;shown=25;draw()};
+  $('r-more').onclick=()=>{shown+=25;draw()};
+  $('r-acts').onclick=e=>{const b=e.target.closest('[data-id]');if(b){const r=D.actions.find(x=>String(x.id)===b.dataset.id);if(r)copy(r.message)}};
+  draw();
+}
+
+// ================= ПУСТЫЕ ЧАСЫ =================
+function rHours(){
+  const lowCnt=D.heatmap.filter(r=>r.load!=null&&+r.load<0.6).length;
+  $('h-title').textContent=`${lowCnt} ${plural(lowCnt,'час','часа','часов')} в неделю загружены меньше чем на 60%`;
+  const by=new Map(D.heatmap.map(r=>[r.wd+'_'+r.h,r]));const WD=['пн','вт','ср','чт','пт','сб','вс'];
+  const col=v=>v<0.6?'#fff3dc':v<0.75?'#dbe6ff':v<0.9?'#8aa9ff':'#2f6bff';
+  let h='<div class="hh"></div>'+Array.from({length:11},(_,i)=>`<div class="hh">${10+i}</div>`).join('');
+  for(let w=0;w<7;w++){h+=`<div class="wd">${WD[w]}</div>`;for(let i=0;i<11;i++){const r=by.get(w+'_'+i),v=r&&r.load!=null?+r.load:null;
+    h+=v==null?'<div class="c">—</div>':`<div class="c${v<0.6?' low':''}" style="background:${col(v)};color:${v>=0.9?'#fff':v<0.6?'#8a5600':'#10204d'}" title="${WD[w]} ${10+i}:00 — ${pct(v)}">${pct(v)}</div>`}}
+  $('h-heat').innerHTML=h;
+  $('h-ml').innerHTML=D.masters_load.map(r=>barRow(r.master,r.grade+' · '+tg(r.revenue_per_shift)+' за смену',+r.load,1,pct(r.load),+r.load<0.8?YEL:BLUE)).join('');
+  $('h-win').innerHTML=D.windows.map(r=>`<tr><td>${esc(r.master)}</td><td>${esc(r.start)}–${esc(r.end)}<span class="s">${(r.minutes/60).toLocaleString('ru-RU')} ч</span></td><td class="l">${esc(r.invite)}</td><td>${+r.invite_money?tg(r.invite_money):'—'}</td></tr>`).join('');
+}
+
+// ================= КАРТОЧКА =================
+function rCard(){
+  const ms=[...new Set(D.cards.map(r=>r.master))];
+  const cnt=m=>D.cards.filter(r=>r.master===m).length;
+  let cur=ms.slice().sort((a,b)=>cnt(b)-cnt(a))[0],id=null;
+  $('k-master').innerHTML=ms.map(m=>`<option value="${esc(m)}">${esc(m)} · ${cnt(m)} ${plural(cnt(m),'запись','записи','записей')}</option>`).join('');
+  $('k-master').value=cur;
+  const draw=()=>{const list=D.cards.filter(r=>r.master===cur);if(!list.some(r=>r.id===id))id=(list.find(r=>+r.ideas>0)||list[0]).id;
+    $('k-list').innerHTML=list.map(r=>{const cl=r.stage==='Вернулся после паузы'?'ret':r.stage==='Новичок'?'new':/риск|Просроч|Спят/.test(r.stage)?'risk':'';
+      return `<button type="button" data-id="${r.id}" aria-pressed="${r.id===id}"><span class="tm">${esc(r.time)}</span><span>${esc(r.guest)}<span class="s">${esc(r.service)}${+r.visit_no>1?' · '+r.visit_no+'-й визит':''}</span></span><span class="chip ${cl}">${esc(r.stage)}</span></button>`}).join('');
+    $('k-view').textContent=(list.find(r=>r.id===id)||{}).text||'—';
+    for(const b of $('k-kb').children)b.setAttribute('aria-pressed','false')};
+  $('k-master').onchange=e=>{cur=e.target.value;id=null;draw()};
+  $('k-list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){id=+b.dataset.id;draw()}};
+  $('k-kb').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
+  draw();
+}
+
+// ================= КАНАЛЫ =================
+const CHS=['Реклама Instagram','Реклама «в WhatsApp»','2ГИС','Блогеры','Рекомендация друга','С улицы','Без источника'];
+const chCol=c=>c==='Без источника'?'#b8c0d6':PAL[CHS.indexOf(c)%PAL.length];
+const paidChannels=()=>D.channels.filter(r=>+r.cac>0&&r.roi_180!=null);
+const isFast=r=>r.payback_days!=null&&+r.payback_days===0;
+const payback=r=>!(+r.cac>0)?'без расходов':r.payback_days==null?'не за полгода':+r.payback_days===0?'с первого визита':'за '+r.payback_days+' дн.';
+const chAdvice=r=>r.channel==='Без источника'?'Отмечать источник при каждой записи':!(+r.cac>0)?'Бесплатный: вывеска, фото зала в 2ГИС и картах':+r.roi_180<1?'Остановить или платить только за результат':(isFast(r)||+r.roi_180>=3)?'Масштабировать: первые деньги сюда':+r.roi_180>=2?'Растить бюджет постепенно, следить за ценой гостя':'Оптимизировать: креативы, часть бюджета в дешёвый канал';
+function rChannels(){
+  const ms=D.money_summary[0], paid=paidChannels().sort((a,b)=>b.roi_180-a.roi_180);
+  const best=paid[0],worst=paid[paid.length-1];
+  $('ch-title').textContent=`${best.channel} окупается в ${(+best.roi_180).toLocaleString('ru-RU',{maximumFractionDigits:1})} раза, ${worst.channel} — не окупаются за полгода`;
+  $('ch-lead').innerHTML=`Новый гость стоит в среднем <b>${tg(ms.cac_all)}</b>, реклама — <b>${tys(ms.ads_month)}</b> в месяц. Окупаемость считаем по марже, а не по выручке: с визита за <b>${tg(ms.check_visit)}</b> салону после мастера и материалов остаётся <b>${tg(ms.margin_visit)}</b>.`;
+  const max=Math.max(...paid.map(r=>Math.max(+r.cac,+r.margin_180)));
+  const rx=r=>(+r.roi_180).toLocaleString('ru-RU',{maximumFractionDigits:1});
+  $('ch-bars').innerHTML=paid.map(r=>`<div class="chb"><div class="chn">${esc(r.channel)}<span>окупается в ${rx(r)} раза</span></div>${barRow('цена гостя','',+r.cac,max,tg(r.cac),'#b8c0d6')}${barRow('маржа 180 дн.','',+r.margin_180,max,tg(r.margin_180),+r.roi_180<1.2?RED:BLUE)}</div>`).join('');
+  const g=D.channels.reduce((a,r)=>a+ +r.new_guests,0),s=D.channels.reduce((a,r)=>a+ +r.spend,0);
+  donut($('ch-pie'),D.channels.map(r=>({label:r.channel,value:+r.new_guests,color:chCol(r.channel),legend:pct(r.new_guests/g),sub:+r.spend?pct(r.spend/s)+' расходов':'без расходов'})),{big:n(g),small:'новых гостей',aria:'Доли каналов среди новых гостей'});
+  const out=[];
+  for(const r of paid.filter(x=>+x.roi_180<1))out.push(`${esc(r.channel)} не окупаются за полгода: гость стоит <b>${tg(r.cac)}</b>, а приносит <b>${tg(r.margin_180)}</b> маржи. Платить только за результат — промокод на первый визит — или остановить.`);
+  const fast=paid.filter(isFast);
+  if(fast.length)out.push(`${fast.map(x=>esc(x.channel)).join(' и ')} окупаются с первого визита, и гости из них чаще возвращаются: ${fast.map(x=>`<b>${pct(x.second_visit)}</b>`).join(' и ')} приходят второй раз. Сюда первые деньги: бонус другу за рекомендацию, приоритет и фото в 2ГИС.`);
+  const big=paid.slice().sort((a,b)=>b.spend-a.spend)[0];
+  const cheap=paid.filter(x=>x!==big&&+x.roi_180>=1&&!isFast(x)&&+x.cac<+big.cac).sort((a,b)=>a.cac-b.cac)[0];
+  if(big&&+big.payback_days>0)out.push(`${esc(big.channel)} — самый большой расход, <b>${tys(big.spend)}</b>, а окупается только за ${big.payback_days} дн.${cheap?` Менять креативы и переносить часть бюджета в канал ${esc(cheap.channel)}: там гость стоит <b>${tg(cheap.cac)}</b> вместо <b>${tg(big.cac)}</b>.`:''}`);
+  out.push(`У <b>${pct(ms.unknown_share)}</b> новичков источник не отмечен, и цена гостя в платных каналах из-за этого завышена. Первое действие — администратор отмечает источник при каждой записи.`);
+  $('ch-find').innerHTML=out.map(x=>`<li>${x}</li>`).join('');
+  $('ch-rows').innerHTML=D.channels.map(r=>{const cl=+r.net<0?'neg':(+r.spend>0&&+r.net<+r.spend*0.5?'warn':'pos');
+    return `<tr><td>${esc(r.channel)}</td><td>${n(r.new_guests)}</td><td>${+r.spend?tg(r.spend):'—'}</td><td>${tg(r.revenue_total)}</td><td>${r.drr==null?'—':pct(r.drr)}</td><td class="${cl}">${+r.net>0?'+':''}${tg(r.net)}</td><td>${payback(r)}</td><td class="adv">${chAdvice(r)}</td></tr>`}).join('');
+  $('ch-note').textContent=`Выручка с гостей — всё, что новички канала принесли с первого визита по 13 декабря. «Расходы к выручке» — сколько тенге рекламы на каждые 100 тенге этой выручки. «Итог канала» — маржа с этих гостей минус расходы на канал. У гостей последних месяцев история короче, поэтому итог у недавних кампаний пока занижен. У ${pct(ms.unknown_share)} новичков источник не отмечен.`;
+}
+
+// ================= РАСХОДЫ =================
+function expTotal(){
+  const rev=D.pnl_months.reduce((a,r)=>a+ +r.revenue,0),m=new Map();
+  for(const r of D.expense_items)m.set(r.article,(m.get(r.article)||0)+ +r.amount);
+  const rows=[...m].map(([article,amount])=>({article,amount,share:amount/rev})).sort((a,b)=>b.amount-a.amount);
+  const profit=rev-rows.reduce((a,r)=>a+r.amount,0);rows.push({article:'Остаётся салону',amount:profit,share:profit/rev});return {rev,rows};
+}
+function rExpenses(){
+  const {rev,rows}=expTotal(),sh=a=>(rows.find(r=>r.article===a)||{}).share;
+  $('e-title').textContent=`Из выручки ${pct(sh('ФОТ мастеров'))} уходит мастерам, салону остаётся ${pct(sh('Остаётся салону'))}`;
+  $('e-lead').innerHTML=`Аренда — <b>${pct(sh('Аренда'))}</b>, реклама — <b>${pct(sh('Реклама'))}</b>. Аренду и ФОТ быстро не сдвинуть, поэтому главные деньги — в загрузке мастеров и в том, за какие каналы мы платим.`;
+  const big=rows.filter(r=>r.share>=0.02||r.article==='Остаётся салону'),small=rows.filter(r=>!(r.share>=0.02||r.article==='Остаётся салону'));
+  const pie=big.slice();if(small.length)pie.splice(pie.length-1,0,{article:'Прочие постоянные',amount:small.reduce((a,r)=>a+r.amount,0),share:small.reduce((a,r)=>a+r.share,0)});
+  donut($('e-pie'),pie.map((r,i)=>({label:r.article,value:Math.max(r.amount,0),color:r.article==='Остаётся салону'?TEAL:r.article==='Прочие постоянные'?'#b8c0d6':[BLUE,'#8aa9ff',YEL,RED,'#4d5b8a','#f2928c','#c9d3f5'][i%7],legend:pct(r.share),sub:mln(r.amount)})),{big:mln(rev).replace(' ₸',''),small:'выручка за год',aria:'Куда уходит выручка'});
+  const ms=D.money_summary[0],inP=new Set(D.pnl_months.map(r=>r.month)),paid=paidChannels();
+  const lev=[{l:'Заполнить 10% пустого времени мастеров',a:ms.empty_cost_3m/3*0.1,h:'Гости по ритму в окна из «Пустых часов», акции на будние дни'}];
+  const bad=paid.filter(r=>+r.roi_180<1).map(r=>r.channel);
+  if(bad.length)lev.push({l:'Не платить за каналы, которые не окупаются за полгода',a:D.channel_months.filter(r=>inP.has(r.month)&&bad.includes(r.channel)).reduce((x,r)=>x+ +r.spend,0)/12,h:bad.join(', ')+': только оплата за результат, например промокод на первый визит'});
+  const bg=paid.slice().sort((a,b)=>b.spend-a.spend)[0],ch=paid.filter(r=>r!==bg&&!isFast(r)&&+r.cac<+bg.cac).sort((a,b)=>a.cac-b.cac)[0];
+  if(bg&&ch){const B=D.channel_months.filter(r=>inP.has(r.month)&&r.channel===bg.channel).reduce((x,r)=>x+ +r.spend,0)/12*0.2;lev.push({l:`Перенести 20% бюджета с канала ${bg.channel} на ${ch.channel}`,a:(B/ch.cac-B/bg.cac)*ch.margin_180,h:'Та же сумма даёт больше гостей, если цена гостя не вырастет. Проверить на месяце теста'})}
+  lev.push({l:'ФОТ мастеров',a:null,h:'Самая большая статья. Рычаг — шкала: процент растёт, когда мастер выполняет план'},{l:'Товары и уход',a:null,h:'Продаются мало. Подсказка мастеру в карточке гостя: кому что предложить'});
+  $('e-lev').innerHTML=lev.map(r=>`<tr><td>${esc(r.l)}</td><td class="num"><b>${r.a==null?'—':'+'+tys(r.a)}</b></td><td class="l">${esc(r.h)}</td></tr>`).join('');
+  $('e-months').innerHTML=D.pnl_months.map(r=>`<tr><td>${mon(r.month)}</td>${['revenue','expenses','fot','ads','profit'].map(f=>`<td>${mln(r[f])}</td>`).join('')}</tr>`).join('');
+}
+
+// ================= МАСТЕРА =================
+function rMasters(){
+  const ms=D.masters_money,tm=ms.reduce((a,r)=>a+ +r.margin,0),tsh=ms.reduce((a,r)=>a+ +r.shifts,0),avg=ms.reduce((a,r)=>a+ +r.load,0)/ms.length;
+  const byE=ms.slice().sort((a,b)=>b.empty_cost-a.empty_cost),low=ms.slice().sort((a,b)=>a.load-b.load)[0];
+  const hi=ms.slice().sort((a,b)=>b.margin_shift-a.margin_shift)[0],lo=ms.slice().sort((a,b)=>a.margin_shift-b.margin_shift)[0];
+  const empty=D.money_summary[0].empty_cost_3m;
+  $('m-title').textContent=`Пустое время мастеров за 3 месяца — ${mln(empty)} маржи`;
+  $('m-lead').innerHTML=`Столько салон заработал бы, если бы заполнил всё свободное время по средней марже мастера за минуту. Маржа — выручка мастера минус его процент, материалы и себестоимость товаров. Последние 3 полных месяца.`;
+  donut($('m-pie'),ms.map((r,i)=>({label:r.master,value:+r.margin,color:PAL[i%PAL.length],legend:pct(r.margin/tm),sub:pct(r.shifts/tsh)+' смен'})),{big:mln(tm).replace(' ₸',''),small:'маржа за 3 мес.',aria:'Доля мастеров в марже'});
+  $('m-find').innerHTML=[`Дороже всего простаивают ${esc(byE[0].master)} и ${esc(byE[1].master)}: их пустое время — <b>${tys(byE[0].empty_cost)}</b> и <b>${tys(byE[1].empty_cost)}</b> маржи за 3 месяца. Их окна заполнять гостями по ритму первыми.`,`Самая низкая загрузка — ${esc(low.master)}, <b>${pct(low.load)}</b>. Отдавать ему новичков из онлайн-записи и гостей из «кому написать».`,`Маржа за смену: ${esc(hi.master)} — <b>${tg(hi.margin_shift)}</b>, ${esc(lo.master)} — <b>${tg(lo.margin_shift)}</b>. Часть разрыва — прайс по грейду, остальное закрывает чек: уход и товары через подсказки в карточке гостя.`].map(x=>`<li>${x}</li>`).join('');
+  const top=byE.slice(0,2).map(r=>r.master);
+  const adv=r=>+r.load<avg-0.03?'Загрузка ниже салона: отдавать ему новичков и гостей из «кому написать»':top.includes(r.master)?'Самое дорогое пустое время: его окна заполнять первыми':+r.load>avg+0.02?'Почти полный: поднять цену или отдать часть потока младшим':r.grade==='Junior'?'Растить чек: уход и товары через карточку гостя':'Держать: загрузка и маржа на уровне салона';
+  $('m-rows').innerHTML=ms.map(r=>`<tr><td>${esc(r.master)}<span class="s">${esc(r.grade)}</span></td><td>${n(r.shifts)}</td><td>${tys(r.revenue)}</td><td>${tys(r.margin)}</td><td>${tg(r.margin_shift)}</td><td>${pct(r.load)}</td><td>${tys(r.empty_cost)}</td><td class="adv">${esc(adv(r))}</td></tr>`).join('');
+}
+
+// ================= СВОДКА =================
+let authed=false;
+function rSummary(){
+  const PRE={min:['rev','visits','today'],owner:['rev','visits','noshow','masters','today','new','guests'],all:['rev','visits','noshow','goods','masters','today','new','guests']};
+  const ORDER=PRE.all;
+  $('o-day').innerHTML=D.days.map((d,i)=>`<option value="${i}">${esc(dlong(d.yesterday))}</option>`).join('');$('o-day').value=String(D.days.length-1);
+  const dat=['воскресенью','понедельнику','вторнику','среде','четвергу','пятнице','субботе'],fem=[3,5,6];
+  const delta=(a,b)=>{if(!b)return'';const d=(a-b)/b;return `<span class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${Math.abs(Math.round(d*100))}%</span>`};
+  const B={
+   rev:(D1,o)=>{const w=pd(D1.yesterday).getDay(),pr=fem.includes(w)?'прошлой':'прошлому',base=o.cmp==='week'?D1.revenue_prev_week:D1.revenue_avg4,lbl=o.cmp==='week'?`к ${pr} ${dat[w]}`:'к среднему за 4 таких дня';return `<p><span class="t">Выручка: ${tg(D1.revenue)}</span> ${delta(D1.revenue,base)} ${lbl}${o.full?`<br>Неделю назад ${tg(D1.revenue_prev_week)}, в среднем ${tg(D1.revenue_avg4)}`:''}</p>`},
+   visits:(D1,o)=>`<p><span class="t">Визиты: ${D1.visits}</span> (неделю назад ${D1.visits_prev_week})<br>Средний чек ${tg(D1.avg_check)} ${delta(D1.avg_check,D1.avg_check_prev_week)}${o.full?`<br>С допродажей ${pct(D1.upsell_share)} визитов`:''}</p>`,
+   noshow:(D1,o)=>D1.noshow+D1.cancel?`<p><span class="t">Неявки и отмены: ${D1.noshow} и ${D1.cancel}</span><br>Не дошло до кассы ~${tg(D1.noshow_lost+D1.cancel_lost)}${o.full?'<br>Администратор предложит перезапись сегодня':''}</p>`:'<p><span class="t">Неявок и отмен не было</span></p>',
+   goods:(D1,o)=>D1.goods_units?`<p><span class="t">Товары: ${D1.goods_units} шт. на ${tg(D1.goods_rev)}</span>${o.full&&D1.goods_top?'<br>Чаще всего: '+esc(D1.goods_top):''}</p>`:'<p><span class="t">Товары вчера не продавали</span></p>',
+   masters:(D1,o)=>{const m=D1.masters;if(!o.full){const lw=m.slice().sort((a,b)=>a.load-b.load)[0];return `<p><span class="t">Мастера</span><br>Лучший день: ${esc(m[0].name)} — ${tg(m[0].rev)}<br>Меньше всех загружен: ${esc(lw.name)} — ${pct(lw.load)}</p>`}return `<p><span class="t">Мастера</span><br>${m.map(x=>`${esc(x.name)} — ${pct(x.load)}, ${x.visits} ${plural(x.visits,'визит','визита','визитов')}, ${tg(x.rev)}`).join('<br>')}</p>`},
+   today:(D1,o)=>{const f=D1.today_free.filter(x=>x.free_slots>=2);return `<p><span class="t">Сегодня: ${D1.today_records} ${plural(D1.today_records,'запись','записи','записей')}</span>, загрузка ${pct(D1.today_load)}${f.length?`<br>Свободнее всего: ${f.slice(0,o.full?3:1).map(x=>`${esc(x.name)} (${(x.free_slots/2).toLocaleString('ru-RU')} ч, с ${esc(x.first)})`).join(', ')}`:''}</p>`},
+   new:(D1,o)=>{const s=Object.entries(D1.new_sources||{});return `<p><span class="t">Новых гостей: ${D1.new_guests}</span>${o.full&&s.length?'<br>'+s.map(([k,v])=>esc(k)+' — '+v).join(', '):''}</p>`},
+   guests:(D1,o)=>`<p><span class="t">Вернулись после паузы: ${D1.returned}</span><br>Под риском ${D1.risk_guests} ${plural(D1.risk_guests,'гость','гостя','гостей')}${o.full?`, с согласием ${D1.risk_consent} — список в кабинете`:''}</p>`};
+  const render=()=>{const on=[...document.querySelectorAll('[data-b]:checked')].map(i=>i.dataset.b);const D1=D.days[+$('o-day').value];
+    const o={cmp:$('o-cmp').value,full:$('o-detail').value==='full',time:$('o-time').value};
+    const parts=ORDER.filter(k=>on.includes(k)).map(k=>B[k](D1,o));
+    $('s-msg').innerHTML=parts.length?`<div class="bub"><p class="t">Сводка за ${esc(dlong(D1.yesterday))}</p>${parts.join('')}<div class="tm">${esc(o.time)}</div></div><div class="kb"><span>Подробнее в кабинете</span><span>Кому написать</span></div>`:'<div class="empty">Отметьте хотя бы один блок.</div>';
+    $('s-meta').textContent=parts.length?`${on.length} ${plural(on.length,'блок','блока','блоков')} · приходит в ${o.time} ${$('o-days').value==='wd'?'по будням':'каждый день'}`:'';
+    for(const b of $('s-pre').children){const p=PRE[b.dataset.p];b.setAttribute('aria-pressed',String(p.length===on.length&&p.every(k=>on.includes(k))))}};
+  const mark=()=>{if(authed)st('Есть несохранённые изменения.')};
+  for(const i of document.querySelectorAll('#p-summary [data-b], #p-summary select'))i.addEventListener('change',()=>{render();if(i.id!=='o-day')mark()});
+  $('s-pre').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRE[b.dataset.p];for(const i of document.querySelectorAll('[data-b]'))i.checked=p.includes(i.dataset.b);render();mark()};
+  render();
+  const OK=ORDER;
+  const st=(t,c)=>{$('st').textContent=t;$('st').className='st'+(c?' '+c:'')};
+  const busy=v=>{$('b-save').disabled=v||!authed;$('b-test').disabled=v||!authed};
+  const err=e=>e&&e.code==='forbidden'?'код доступа устарел, войдите заново':'ошибка: '+((e&&e.message)||'неизвестно');
+  const save=async()=>{const blocks=[...document.querySelectorAll('[data-b]:checked')].map(i=>i.dataset.b).filter(b=>OK.includes(b));
+    const time=$('o-time').value,days=$('o-days').value,cmp=$('o-cmp').value,detail=$('o-detail').value;
+    if(!blocks.length){st('Отметьте хотя бы один блок.','err');return null}
+    await api('hub_settings_save',{p_blocks:blocks,p_detail:detail,p_cmp:cmp,p_time:time,p_days:days});return {time,days}};
+  $('b-save').onclick=async()=>{busy(true);st('Сохраняю…');try{const c=await save();if(c)st(`Сохранено. Сводка придёт в ${c.time} ${c.days==='wd'?'по будням':'каждый день'}.`,'ok')}catch(e){st('Не сохранилось — '+err(e),'err')}busy(false)};
+  $('b-test').onclick=async()=>{busy(true);st('Сохраняю и отправляю…');try{const c=await save();if(c){await api('hub_test_send');st('Тест отправлен — сводка придёт в Telegram через пару секунд.','ok')}}catch(e){st('Тест не ушёл — '+err(e),'err')}busy(false)};
+  busy(true);
+  const loadSettings=async()=>{authed=true;busy(false);
+    try{const x=await api('hub_settings_get');
+      if(x){const bl=Array.isArray(x.blocks)?x.blocks:[];for(const i of document.querySelectorAll('[data-b]'))i.checked=bl.includes(i.dataset.b);
+        const set=(id,v)=>{const el=$(id);if([...el.options].some(o=>o.value===v))el.value=v};set('o-detail',x.detail);set('o-cmp',x.cmp);set('o-time',String(x.send_time||'').slice(0,5));set('o-days',x.send_days);render();st('Загружены сохранённые настройки.','ok')}
+      else st('Настроек ещё нет — выберите блоки и сохраните.')}catch(e){if(e.code==='forbidden'){setCode('');authed=false;busy(true);lock($('s-lock'),loadSettings,'Чтобы сохранять настройки и отправлять тест.')}else st('Не удалось прочитать настройки — '+err(e),'err')}};
+  if(getCode())loadSettings();else{st('');lock($('s-lock'),loadSettings,'Чтобы сохранять настройки и отправлять тест. Превью работает и без него.')}
+}
+
+
+// ================= ВХОДЯЩИЕ =================
+const tfmt=ts=>{try{return new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Almaty',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}catch(e){return String(ts).slice(0,16)}};
+const lfmt=s=>{const d=pd(String(s).slice(0,10));return ['вс','пн','вт','ср','чт','пт','сб'][d.getDay()]+', '+d.getDate()+' '+MONG[d.getMonth()]+' в '+String(s).slice(11,16)};
+const CH={telegram:'Telegram',test:'тест',whatsapp:'WhatsApp'};
+let ibChat=null;
+async function rInbox(){
+  if(!getCode()){$('ib-off').hidden=false;lock($('ib-off'),()=>{$('ib-off').hidden=true;rInbox()},'Здесь переписка с гостями, поэтому раздел закрыт кодом.');return}
+  $('ib-on').hidden=false;
+  $('ib-refresh').onclick=()=>loadInbox();
+  await loadInbox();
+}
+async function loadInbox(){
+  $('ib-st').textContent='Загружаю…';
+  try{
+    const all=await api('hub_inbox');const k=all.kpi,hs=all.handoffs,bs=all.bookings,ds=all.dialogs;
+    const kp=(v,l,sub)=>`<div class="kpi"><span>${l}</span><b>${v}</b>${sub?`<span>${sub}</span>`:''}</div>`;
+    $('ib-kpis').innerHTML=kp(n(k.chats),'диалогов за 7 дней')+kp(n(k.booked),'активных записей от бота','на '+tg(k.booked_sum))+kp(n(k.open_h),'ждут администратора')+kp(+k.chats?pct(k.no_h/k.chats):'—','решены без администратора');
+    $('ib-hand').innerHTML=hs.length?hs.map(h=>`<tr><td>${esc(h.guest_name||'Гость')}<span class="s">${esc(h.chat_id)}</span></td><td class="l"><span class="chip ${h.reason==='жалоба'?'risk':''}">${esc(h.reason)}</span><span class="s">«${esc(h.text)}»</span></td><td>${esc(tfmt(h.created_at))}</td><td>${h.status==='open'?`<button type="button" class="btn sm" data-h="${+h.id}">Решено</button>`:'<span class="s">решено</span>'}</td></tr>`).join(''):'<tr><td colspan="4" class="muted">Пока ничего</td></tr>';
+    const SS={booked:'<span class="chip ret">записан</span>',moved:'<span class="chip">перенесена</span>',cancelled:'<span class="chip">отменена</span>'};
+    $('ib-book').innerHTML=bs.length?bs.map(b=>`<tr><td>${esc(b.guest_name||'Гость')}<span class="s">${esc(CH[b.channel]||b.channel||'')}</span></td><td class="l">${esc(b.service)}<span class="s">${esc(b.master)} · ${tg(b.price)}</span></td><td>${esc(lfmt(b.starts_at))}</td><td>${SS[b.status]||esc(b.status)}</td></tr>`).join(''):'<tr><td colspan="4" class="muted">Пока ничего</td></tr>';
+    if(!ibChat&&ds.length)ibChat=ds[0].chat_id;
+    $('ib-list').innerHTML=ds.length?ds.map(d=>`<button type="button" data-c="${esc(d.chat_id)}" aria-pressed="${d.chat_id===ibChat}"><b>${esc(d.guest||'Гость')}</b><span class="tm">${esc(tfmt(d.last_at))}</span><span class="s">${esc(CH[d.channel]||d.channel)} · ${esc(d.last_in||'')}</span></button>`).join(''):'<p class="muted">Напишите боту хаба в Telegram — диалог появится здесь.</p>';
+    $('ib-list').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;ibChat=b.dataset.c;for(const x of $('ib-list').children)x.setAttribute('aria-pressed',String(x===b));loadChat()};
+    $('ib-hand').onclick=async e=>{const b=e.target.closest('[data-h]');if(!b)return;b.disabled=true;await api('hub_handoff_done',{p_id:+b.dataset.h});loadInbox()};
+    await loadChat();
+    await loadTpl();
+    $('ib-st').textContent='Обновлено '+new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date());$('ib-st').className='st';
+  }catch(e){if(e.code==='forbidden'){setCode('');$('ib-on').hidden=true;return rInbox()}$('ib-st').textContent='Не удалось загрузить: '+((e&&e.message)||'ошибка');$('ib-st').className='st err'}
+}
+async function loadChat(){
+  if(!ibChat||!/^[\w-]+$/.test(ibChat)){$('ib-chat').innerHTML='';return}
+  const ms=await api('hub_chat',{p_chat:ibChat});
+  $('ib-chat').innerHTML=ms.map(m=>{const b=Array.isArray(m.b)?m.b:[];const t=String(m.text).startsWith('[кнопка]')?'Нажал кнопку':m.text;
+    return `<div class="m ${m.dir}">${esc(t)}${b.length?`<span class="kb">${b.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`:''}<span class="tm">${esc(tfmt(m.created_at))}</span></div>`}).join('');
+  $('ib-chat').scrollTop=$('ib-chat').scrollHeight;
+}
+// ---------- Ответы бота: редактор по сценариям ----------
+const RP_LBL={service:'Услуга',master:'Мастер',when:'Дата и время',price:'Цена',address:'Адрес',name_comma:', Имя',master_part:', мастер',list:'Прайс',action:'отменить/перенести',guest:'Гость',old_when:'Было',reason:'Причина',text:'Сообщение гостя'};
+const RP_REV=Object.fromEntries(Object.entries(RP_LBL).map(([k,v])=>[v,k]));
+const toUser=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>RP_LBL[k]?`[${RP_LBL[k]}]`:m);
+const toDb=t=>String(t).replace(/\[([^\]]+)\]/g,(m,l)=>RP_REV[l]?`{${RP_REV[l]}}`:m);
+const RP_SAMPLE={service:'Стрижка + борода',master:'Арман',when:'завтра, сб, 19 декабря в 18:30',price:'16 000 ₸',name_comma:', Данияр',master_part:', мастер Арман',guest:'Данияр',old_when:'сб, 19 декабря в 18:30',reason:'жалоба',text:'Вчера постригли ужасно',action:'отменить',
+  list:'Стрижка (60 мин): 7 500 / 9 500 / 12 000 ₸\nСтрижка + борода (90 мин): 11 000 / 13 000 / 16 000 ₸\nМоделирование бороды (30 мин): 5 000 / 6 000 / 7 500 ₸'};
+const MENU_B=[['Записаться','Перенести'],['Отменить','Цены'],['Адрес и часы','Администратор']];
+const SLOT_B=[['завтра · 18:30 · Арман · 16 000 ₸'],['завтра · 19:30 · Санжар · 13 000 ₸'],['вс 20 дек · 12:00 · Даулет · 16 000 ₸'],['Позже','Другой день'],['Другой мастер','Меню']];
+// Сценарии: что делает гость перед ответом, какие кнопки придут, какие вставки нужны, варианты тона
+const RP=[
+ {g:'Приветствие',k:'greet',t:'Первое сообщение',d:'Гость написал впервые',me:'Привет',kb:MENU_B,after:'\n\nЧто сделать?',need:[],tones:{
+   'Дружелюбно':'Здравствуйте[, Имя]! Это City Barber. Помогу записаться, перенести или отменить визит и подскажу цены.',
+   'Коротко':'Здравствуйте[, Имя]! Это City Barber.',
+   'Официально':'Добрый день[, Имя]! Вас приветствует барбершоп City Barber. Я помогу записаться на услугу, перенести или отменить визит и отвечу на вопросы о ценах.'}},
+ {g:'Приветствие',k:'unknown',t:'Бот не понял',d:'Вопрос вне сценариев',me:'А кофе у вас бесплатный?',kb:MENU_B,need:[],tones:{
+   'Дружелюбно':'Я пока не понял вопрос. Выберите, что сделать, или напишите «администратор».',
+   'Коротко':'Не понял вас. Выберите вариант ниже.',
+   'Официально':'К сожалению, я не смог распознать ваш вопрос. Пожалуйста, выберите действие ниже или напишите «администратор» — с вами свяжется сотрудник салона.'}},
+ {g:'Приветствие',k:'thanks',t:'Ответ на «спасибо»',d:'Гость благодарит',me:'Спасибо!',need:[],tones:{
+   'Дружелюбно':'Пожалуйста! Хорошего дня.','Коротко':'Всегда рады!','Официально':'Благодарим вас за обращение в City Barber. Хорошего дня!'}},
+ {g:'Запись',k:'ask_service',t:'Выбор услуги',d:'Гость хочет записаться',me:'Хочу записаться',kb:[['Стрижка · от 7 500 ₸'],['Стрижка + борода · от 11 000 ₸'],['Полный фарш · от 15 500 ₸'],['Моделирование бороды · от 5 000 ₸'],['Детская стрижка · от 6 000 ₸'],['Меню']],need:[],tones:{
+   'Дружелюбно':'На какую услугу записать?','Коротко':'Какая услуга?','Официально':'Пожалуйста, выберите услугу, на которую хотите записаться.'}},
+ {g:'Запись',k:'ask_master',t:'Выбор мастера',d:'Услуга выбрана, мастер нет',me:'[кнопка] Стрижка',kb:[['Любой — ближайшее время'],['Арман · Old Barber','Даулет · Old Barber'],['Ерлан · Barber','Тимур · Barber'],['Меню']],need:[],tones:{
+   'Дружелюбно':'К кому записать? Можно выбрать мастера или взять ближайшее время у любого.','Коротко':'К какому мастеру?','Официально':'Пожалуйста, выберите мастера или ближайшее свободное время у любого специалиста.'}},
+ {g:'Запись',k:'offer_slots',t:'Свободное время',d:'Бот нашёл окна',me:'Можно к Арману завтра после шести?',kb:SLOT_B,need:['service'],tones:{
+   'Дружелюбно':'[Услуга][, мастер]. Ближайшее свободное время:','Коротко':'Свободно:','Официально':'[Услуга][, мастер]. Доступное время для записи:'}},
+ {g:'Запись',k:'no_slots',t:'Нет окон в нужное время',d:'Бот предлагает ближайшие',me:'Можно к Арману завтра после шести?',kb:SLOT_B,need:[],tones:{
+   'Дружелюбно':'[Услуга][, мастер]: в это время свободных окон нет. Вот ближайшие:','Коротко':'В это время занято. Есть так:','Официально':'К сожалению, на выбранное время свободных окон нет. Предлагаем ближайшие варианты:'}},
+ {g:'Запись',k:'confirm',t:'Подтверждение записи',d:'Гость выбрал время',me:'[кнопка] завтра · 18:30',kb:[['Да, записать'],['Другое время','Меню']],need:['service','master','when','price'],tones:{
+   'Дружелюбно':'Проверьте, пожалуйста:\n[Услуга] — [Мастер]\n[Дата и время]\nСтоимость: [Цена]\n\nЗаписываю?',
+   'Коротко':'[Услуга] — [Мастер], [Дата и время], [Цена]. Записываю?',
+   'Официально':'Пожалуйста, проверьте данные записи:\nУслуга: [Услуга]\nМастер: [Мастер]\nДата и время: [Дата и время]\nСтоимость: [Цена]\n\nПодтвердить запись?'}},
+ {g:'Запись',k:'booked',t:'Записали',d:'Запись создана',me:'[кнопка] Да, записать',need:['service','master','when'],tones:{
+   'Дружелюбно':'Готово, вы записаны!\n[Услуга] — [Мастер]\n[Дата и время]\nСтоимость: [Цена]\n\nАдрес: [Адрес]\nЕсли планы изменятся, напишите «перенести» или «отменить».',
+   'Коротко':'Записали: [Услуга] — [Мастер], [Дата и время]. Ждём вас! Адрес: [Адрес]',
+   'Официально':'Ваша запись подтверждена.\nУслуга: [Услуга]\nМастер: [Мастер]\nДата и время: [Дата и время]\nСтоимость: [Цена]\nАдрес: [Адрес]\n\nЕсли планы изменятся, напишите «перенести» или «отменить». Будем рады видеть вас!'}},
+ {g:'Запись',k:'taken',t:'Время успели занять',d:'Окно ушло, пока гость думал',me:'[кнопка] Да, записать',kb:SLOT_B,need:[],tones:{
+   'Дружелюбно':'Это время только что заняли. Вот другие варианты:','Коротко':'Уже заняли. Вот что есть:','Официально':'К сожалению, выбранное время уже занято. Пожалуйста, выберите другой вариант:'}},
+ {g:'Запись',k:'no_slots_at_all',t:'Окон нет совсем',d:'Ничего на 2 недели',me:'Хочу полный фарш к Арману',need:[],tones:{
+   'Дружелюбно':'К сожалению, в ближайшие две недели свободных окон нет. Передам администратору, он подберёт время.','Коротко':'Свободного времени нет — администратор подберёт и напишет.','Официально':'К сожалению, в ближайшие две недели свободного времени нет. Ваш запрос передан администратору, он свяжется с вами и предложит варианты.'}},
+ {g:'Перенос и отмена',k:'cancel_ask',t:'Подтверждение отмены',d:'Гость просит отменить',me:'Не смогу прийти',kb:[['Да, отменить','Перенести'],['Меню']],need:['when'],tones:{
+   'Дружелюбно':'Отменить запись?\n[Услуга] — [Мастер]\n[Дата и время]','Коротко':'Отменить [Дата и время]?','Официально':'Вы хотите отменить запись?\nУслуга: [Услуга]\nМастер: [Мастер]\nДата и время: [Дата и время]'}},
+ {g:'Перенос и отмена',k:'cancelled',t:'Отменили',d:'Запись отменена',me:'[кнопка] Да, отменить',kb:[['Записаться на другое время']],need:[],tones:{
+   'Дружелюбно':'Запись отменена. Будем рады видеть вас в другой раз!','Коротко':'Отменили.','Официально':'Ваша запись отменена. Будем рады видеть вас в City Barber в другой раз.'}},
+ {g:'Перенос и отмена',k:'moved',t:'Перенесли',d:'Запись перенесена',me:'[кнопка] Да, перенести',need:['when'],tones:{
+   'Дружелюбно':'Перенесли!\n[Услуга] — [Мастер]\n[Дата и время]\nСтоимость: [Цена]','Коротко':'Перенесли на [Дата и время], мастер [Мастер].','Официально':'Ваша запись перенесена.\nУслуга: [Услуга]\nМастер: [Мастер]\nНовое время: [Дата и время]\nСтоимость: [Цена]'}},
+ {g:'Перенос и отмена',k:'no_bookings',t:'Записей нет',d:'Нечего отменять',me:'Хочу перенести запись',kb:[['Записаться'],['Меню']],need:[],tones:{
+   'Дружелюбно':'У вас нет предстоящих записей. Записать?','Коротко':'Записей не нашли. Записать?','Официально':'У вас нет предстоящих записей. Хотите записаться?'}},
+ {g:'Перенос и отмена',k:'pick_booking',t:'Выбор записи',d:'Записей несколько',me:'Отмените запись',kb:[['сб 19 дек · 18:30 · Стрижка · Арман'],['вс 27 дек · 12:00 · Борода · Арман'],['Меню']],need:[],tones:{
+   'Дружелюбно':'Какую запись [отменить/перенести]?','Коротко':'Какую?','Официально':'Пожалуйста, выберите запись, которую хотите [отменить/перенести].'}},
+ {g:'Справка',k:'prices',t:'Цены',d:'Гость спросил прайс',me:'Сколько у вас стоит?',kb:[['Записаться'],['Меню']],need:['list'],tones:{
+   'Дружелюбно':'Цены зависят от уровня мастера:\n[Прайс]\n\nJunior — молодые мастера, Barber — основной состав, Old Barber — старшие мастера.','Коротко':'Junior / Barber / Old Barber:\n[Прайс]','Официально':'Стоимость услуг зависит от категории мастера (Junior / Barber / Old Barber):\n[Прайс]'}},
+ {g:'Справка',k:'address',t:'Адрес и часы',d:'Гость спросил, где вы',me:'Где вы находитесь?',kb:[['Записаться'],['Меню']],need:['address'],tones:{
+   'Дружелюбно':'Мы находимся: [Адрес].\nРаботаем каждый день с 10:00 до 21:00.','Коротко':'[Адрес], каждый день 10:00–21:00.','Официально':'Адрес салона: [Адрес].\nЧасы работы: ежедневно с 10:00 до 21:00.'}},
+ {g:'Администратор',k:'handoff',t:'Передали администратору',d:'Гость просит человека',me:'Позовите администратора',need:[],tones:{
+   'Дружелюбно':'Передал ваш вопрос администратору — он ответит здесь в рабочее время, обычно в течение 15 минут.','Коротко':'Передал администратору, скоро ответит.','Официально':'Ваше обращение передано администратору. Он ответит в рабочее время, как правило, в течение 15 минут.'}},
+ {g:'Администратор',k:'complaint',t:'Жалоба',d:'Гость недоволен',me:'Вчера постригли ужасно',need:[],tones:{
+   'Дружелюбно':'Нам очень жаль, что так вышло. Передал сообщение администратору, он свяжется с вами в ближайшее время.','Коротко':'Простите за это. Администратор свяжется с вами.','Официально':'Приносим извинения за доставленные неудобства. Ваше обращение передано администратору, он свяжется с вами в ближайшее время.'}},
+ {g:'Администратор',k:'admin_new',t:'Уведомление: новая запись',d:'Приходит администратору',admin:true,need:['guest','when'],tones:{
+   'Подробно':'[Администратору] Новая запись от бота\n[Гость]: [Услуга] — [Мастер]\n[Дата и время], [Цена]','Коротко':'Новая запись: [Гость], [Услуга], [Мастер], [Дата и время]'}},
+ {g:'Администратор',k:'admin_move',t:'Уведомление: перенос',d:'Приходит администратору',admin:true,need:['guest','when'],tones:{
+   'Подробно':'[Администратору] Гость перенёс запись\n[Гость]: [Услуга] — [Мастер]\nБыло: [Было]\nСтало: [Дата и время]','Коротко':'Перенос: [Гость], [Было] → [Дата и время]'}},
+ {g:'Администратор',k:'admin_cancel',t:'Уведомление: отмена',d:'Приходит администратору',admin:true,need:['guest','when'],tones:{
+   'Подробно':'[Администратору] Гость отменил запись\n[Гость]: [Услуга] — [Мастер]\n[Дата и время]','Коротко':'Отмена: [Гость], [Дата и время]'}},
+ {g:'Администратор',k:'admin_handoff',t:'Уведомление: нужен ответ',d:'Приходит администратору',admin:true,need:['guest','text'],tones:{
+   'Подробно':'[Администратору] Нужен ответ\n[Гость], причина: [Причина]\nСообщение: «[Сообщение гостя]»','Коротко':'Ответьте гостю [Гость] ([Причина]): «[Сообщение гостя]»'}},
+];
+const RPG=[...new Set(RP.map(r=>r.g))];
+let RPS={saved:{},draft:{},g:RPG[0],k:RP[0].k,addr:''};
+const rpItem=()=>RP.find(r=>r.k===RPS.k);
+function rpRender(){
+  const it=rpItem(),cur=RPS.draft[it.k]??RPS.saved[it.k]??'';
+  $('rp-groups').innerHTML=RPG.map(g=>`<button type="button" class="btn sm" data-g="${esc(g)}" aria-pressed="${g===RPS.g}">${esc(g)}</button>`).join('');
+  $('rp-cards').innerHTML=RP.filter(r=>r.g===RPS.g).map(r=>`<label class="blk2"><input type="radio" name="rp" value="${r.k}" ${r.k===it.k?'checked':''}><div><b>${esc(r.t)}${(RPS.draft[r.k]!=null&&RPS.draft[r.k]!==RPS.saved[r.k])?' ·':''}</b><span>${esc(r.d)}</span></div></label>`).join('');
+  const tones=Object.entries(it.tones);
+  $('rp-tones').innerHTML=tones.map(([n,t])=>`<button type="button" class="btn sm" data-tone="${esc(n)}" aria-pressed="${t===cur}">${esc(n)}</button>`).join('')+(tones.some(([,t])=>t===cur)?'':'<span class="chip">свой текст</span>');
+  if($('rp-text').value!==cur)$('rp-text').value=cur;
+  const keys=new Set([...(cur.match(/\[([^\]]+)\]/g)||[]),...Object.values(it.tones).join(' ').match(/\[([^\]]+)\]/g)||[]].map(x=>x.slice(1,-1)).filter(l=>RP_REV[l]));
+  $('rp-chips').innerHTML=[...keys].map(l=>`<button type="button" class="btn sm" data-ins="${esc(l)}">+ ${esc(l.replace(/^, /,''))}</button>`).join('')||'<span class="muted">В этом сообщении нечего подставлять</span>';
+  const miss=it.need.filter(k=>!cur.includes(`[${RP_LBL[k]}]`));
+  $('rp-warn').hidden=!miss.length;$('rp-warn').textContent=miss.length?`Без ${miss.map(k=>'['+RP_LBL[k]+']').join(', ')} гость не увидит важное. Сохранить можно, но лучше добавить.`:'';
+  $('rp-dirty').hidden=!(RPS.draft[it.k]!=null&&RPS.draft[it.k]!==RPS.saved[it.k]);
+  // превью
+  const fill=t=>toDb(t).replace(/\{(\w+)\}/g,(m,k)=>k==='address'?(RPS.addr||'адрес салона'):(RP_SAMPLE[k]??''));
+  const body=fill(cur)+(it.after||'');
+  const kb=(it.kb||[]).map(row=>`<div class="rp-kb" style="grid-template-columns:repeat(${row.length},1fr)">${row.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`).join('');
+  $('rp-who').textContent=it.admin?'Хаб барбершопа':'City Barber';$('rp-whos').textContent=it.admin?'чат администратора':'бот записи';$('rp-ava').textContent=it.admin?'ХБ':'CB';
+  $('rp-prev').innerHTML=(it.me?`<div class="rp-me">${esc(it.me.startsWith('[кнопка]')?'Нажал «'+it.me.slice(9)+'»':it.me)}</div>`:'')+(body.trim()?`<div class="bub">${esc(body).replace(/\n/g,'<br>')}<div class="tm">13:45</div></div>${kb}`:'<div class="empty">Пустое сообщение бот не отправит.</div>');
+  $('rp-meta').textContent=it.admin?'Так увидит администратор':'Так увидит гость · пример с подставленными данными';
+}
+async function loadTpl(){
+  if($('rp-cards').dataset.ok)return;
+  const ts=await api('hub_templates');
+  for(const t of ts){RPS.saved[t.key]=toUser(t.text)}
+  RPS.addr=RPS.saved.info_address||'';$('rp-addr').value=RPS.addr;
+  $('rp-cards').dataset.ok='1';
+  $('rp-groups').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;RPS.g=b.dataset.g;RPS.k=RP.find(r=>r.g===RPS.g).k;$('rp-st').textContent='';rpRender()};
+  $('rp-cards').onchange=e=>{if(e.target.name==='rp'){RPS.k=e.target.value;$('rp-st').textContent='';rpRender()}};
+  $('rp-tones').onclick=e=>{const b=e.target.closest('[data-tone]');if(!b)return;RPS.draft[RPS.k]=rpItem().tones[b.dataset.tone];rpRender()};
+  $('rp-text').oninput=e=>{RPS.draft[RPS.k]=e.target.value;rpRender()};
+  $('rp-chips').onclick=e=>{const b=e.target.closest('[data-ins]');if(!b)return;const ta=$('rp-text'),ins=`[${b.dataset.ins}]`,p=ta.selectionStart??ta.value.length;
+    ta.value=ta.value.slice(0,p)+ins+ta.value.slice(ta.selectionEnd??p);RPS.draft[RPS.k]=ta.value;rpRender();ta.focus();ta.selectionStart=ta.selectionEnd=p+ins.length};
+  $('rp-undo').onclick=()=>{delete RPS.draft[RPS.k];$('rp-st').textContent='';rpRender()};
+  $('rp-save').onclick=async()=>{const k=RPS.k,v=toDb(RPS.draft[k]??RPS.saved[k]??'');const st=$('rp-st');
+    if(!/^[a-z_]+$/.test(k)||v.includes('$tpl$')||!v.trim()){st.textContent='Такой текст сохранить нельзя';st.className='st err';return}
+    $('rp-save').disabled=true;st.textContent='Сохраняю…';st.className='st';
+    try{if(!await api('hub_template_save',{p_key:k,p_text:v}))throw new Error('no');RPS.saved[k]=toUser(v);delete RPS.draft[k];st.textContent='Сохранено — бот уже отвечает так';st.className='st ok';rpRender()}catch(e){st.textContent='Не сохранилось';st.className='st err'}
+    $('rp-save').disabled=false};
+  $('rp-addr-save').onclick=async()=>{const v=$('rp-addr').value.trim(),st=$('rp-addr-st');if(!v||v.includes('$tpl$')){st.textContent='Введите адрес';st.className='st err';return}
+    try{if(!await api('hub_template_save',{p_key:'info_address',p_text:v}))throw new Error('no');RPS.addr=v;st.textContent='Сохранено';st.className='st ok';rpRender()}catch(e){st.textContent='Не сохранилось';st.className='st err'}};
+  rpRender();
+}
+
+// ================= РОУТИНГ =================
+const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,soon:()=>{}};
+function route(){
+  let p=(location.hash||'').slice(1);if(p==='to-write')p='return';if(!PAGES[p])p='today';
+  for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
+  for(const a of document.querySelectorAll('.nav a'))a.toggleAttribute('aria-current',false),a.getAttribute('href')==='#'+p&&a.setAttribute('aria-current','page');
+  if(D&&!done[p]){try{PAGES[p]();done[p]=1}catch(e){console.error(e)}}
+  if((location.hash||'')==='#to-write'){const t=$('to-write');if(t)t.scrollIntoView()}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+if(getCode())$('logout').hidden=false;$('logout').onclick=e=>{e.preventDefault();setCode('');location.reload()};
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;$('loading').remove();route()}).catch(()=>{$('loading').textContent='Не удалось загрузить данные салона. Обновите страницу.'});
+route();
+}
+</script>
+</body>
+</html>
