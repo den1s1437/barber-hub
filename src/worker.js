@@ -1,5 +1,5 @@
-// Закрывает весь сайт кодом доступа. Код проверяется в Supabase (функция hub_check),
-// поэтому в Cloudflare не нужно хранить никаких секретов.
+// Worker хаба: закрывает весь сайт кодом доступа и отдаёт статику из public/.
+// Код проверяется в Supabase (функция hub_check), поэтому в Cloudflare не нужно хранить никаких секретов.
 const SB = "https://ibfmopvsgyknlysypuaf.supabase.co";
 const KEY = "sb_publishable_EfvqwT9OcPbbNPuoeCSHjA_OkwEg9UM"; // публичный ключ, им можно только вызывать hub_* функции
 const COOKIE = "hub";
@@ -43,31 +43,32 @@ button{width:100%;min-height:46px;border:0;border-radius:99px;background:#2f6bff
 </form></body></html>`);
 }
 
-export async function onRequest(ctx) {
-  const req = ctx.request;
-  const url = new URL(req.url);
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
 
-  if (url.pathname === "/__logout") {
-    return new Response(null, { status: 302, headers: { location: "/", "set-cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
-  }
+    if (url.pathname === "/__logout") {
+      return new Response(null, { status: 302, headers: { location: "/", "set-cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
+    }
 
-  if (url.pathname === "/__login" && req.method === "POST") {
-    const form = await req.formData();
-    const code = String(form.get("code") || "").trim();
-    if (!(await valid(code))) return loginPage("Код не подошёл");
-    const js = JSON.stringify(code).replace(/</g, "\\u003c");
-    return html(`<!DOCTYPE html><meta charset="utf-8"><script>try{localStorage.setItem("hub_code",${js})}catch(e){}location.replace("/")</script>`, {
-      "set-cookie": `${COOKIE}=${encodeURIComponent(code)}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
-    });
-  }
+    if (url.pathname === "/__login" && req.method === "POST") {
+      const form = await req.formData();
+      const code = String(form.get("code") || "").trim();
+      if (!(await valid(code))) return loginPage("Код не подошёл");
+      const js = JSON.stringify(code).replace(/</g, "\\u003c");
+      return html(`<!DOCTYPE html><meta charset="utf-8"><script>try{localStorage.setItem("hub_code",${js})}catch(e){}location.replace("/")</script>`, {
+        "set-cookie": `${COOKIE}=${encodeURIComponent(code)}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
+      });
+    }
 
-  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)hub=([^;]+)/);
-  const code = m ? decodeURIComponent(m[1]) : "";
-  if (!(await valid(code))) return loginPage();
+    const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)hub=([^;]+)/);
+    const code = m ? decodeURIComponent(m[1]) : "";
+    if (!(await valid(code))) return loginPage();
 
-  const res = await ctx.next();
-  const out = new Response(res.body, res);
-  out.headers.set("cache-control", "private, no-store");
-  out.headers.set("x-robots-tag", "noindex");
-  return out;
-}
+    const res = await env.ASSETS.fetch(req);
+    const out = new Response(res.body, res);
+    out.headers.set("cache-control", "private, no-store");
+    out.headers.set("x-robots-tag", "noindex");
+    return out;
+  },
+};

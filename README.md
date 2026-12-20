@@ -6,5 +6,5 @@
 - `public/data.json` — синтетическая база в форме выгрузки Altegio.
 - Живые разделы («Входящие», сохранение и тест утренней сводки) обращаются к Supabase через RPC-функции `hub_*` и требуют код доступа.
 
-Хостинг — Cloudflare Pages из ветки `main`: build command пустой, output directory — `public`.
-`functions/_middleware.js` закрывает весь сайт кодом доступа: код проверяется в Supabase (`hub_check`), секретов в Cloudflare не нужно.
+Хостинг — Cloudflare Workers со статикой (`wrangler.jsonc`), сборка из ветки `main`.
+`src/worker.js` выполняется до отдачи любого файла и закрывает весь сайт кодом доступа: код проверяется в Supabase (`hub_check`), секретов в Cloudflare не нужно.
