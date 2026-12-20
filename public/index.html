@@ -957,7 +957,7 @@ function route(){
   if((location.hash||'')==='#to-write'){const t=$('to-write');if(t)t.scrollIntoView()}else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-if(getCode())$('logout').hidden=false;$('logout').onclick=e=>{e.preventDefault();setCode('');location.reload()};
+if(getCode())$('logout').hidden=false;$('logout').onclick=e=>{e.preventDefault();setCode('');location.href='/__logout'};
 fetch('data.json').then(r=>r.json()).then(j=>{D=j;$('loading').remove();route()}).catch(()=>{$('loading').textContent='Не удалось загрузить данные салона. Обновите страницу.'});
 route();
 }
