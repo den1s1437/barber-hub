@@ -259,6 +259,219 @@ td.adv{text-align:left;min-width:24ch}
 .rp-kb{display:grid;gap:4px;max-width:90%;width:90%}
 .rp-kb span{background:#22303f;border-radius:8px;text-align:center;padding:8px 6px;font-size:13px;font-weight:600;color:#6ab3f3}
 .lock{max-width:520px}.lock p{margin:0 0 10px}.lockwrap:empty{display:none}.lockwrap{margin-top:16px}
+
+#t-lead,#l-lead,#e-lead{display:none}
+details.how{margin:12px 0 0;font-size:13px;color:var(--soft)}
+details.how summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;width:max-content}
+details.how p{margin:4px 0 0;max-width:72ch}
+/* ===== меню с группами ===== */
+.nav summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-weight:600;font-size:14px;min-height:40px;cursor:pointer;color:var(--ink)}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:translateY(-2px) rotate(45deg);flex:none}
+.nav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.nav summary:hover{background:var(--pane2)}
+.nav details:has(a[aria-current=page])>summary{color:var(--blue)}
+.nav details a{padding-left:24px}
+.mnav{display:none}
+@media(max-width:900px){.app{grid-template-rows:auto 1fr}.side .nav{display:none}.mnav{display:flex;flex-direction:column;gap:6px}
+.mnav .r{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mnav .r button,.mnav .r a{flex:none;min-height:38px;padding:8px 14px;border-radius:99px;background:var(--pane2);border:0;font:inherit;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.mnav .r button[aria-expanded=true]{background:var(--ink);color:#fff}
+.mnav .r2 a{font-weight:500;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.mnav .r a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:none}
+.mnav .r a i{display:none}}
+
+/* ===== общие ===== */
+.col{display:flex;flex-direction:column;gap:18px}
+.rowcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tip{background:var(--blue-bg);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5}
+.tip.gray{background:var(--pane2);padding:12px 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tiles>div{background:var(--pane2);border-radius:12px;padding:14px}
+.tiles>div>b{display:block;font-size:22px;font-weight:700}
+.tiles.res4{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.res4 .t{display:flex;flex-direction:column;gap:2px}
+.res4 .t b{font-size:24px;color:var(--ink)}
+.res4 .t span{font-size:13px;color:var(--ink)}
+.res4 .t em{font-style:normal;font-size:13px;font-weight:600}
+.res4 .t.up{background:#e3f4ea}.res4 .t.up em{color:#0b6b35}
+.res4 .t.dn{background:#fde4e2}.res4 .t.dn em{color:#b3261e}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prow.two{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0}
+.prow>div,.pl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.prow b,.pl b{font-weight:600}
+.prow .s2,.pl .s2{font-size:13px;color:var(--soft)}
+.prow .mo{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl{padding:9px 0;border-top:1px solid var(--line)}
+
+/* ===== сегодня ===== */
+.goal{display:flex;flex-direction:column;gap:16px}
+.goal .gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.goal .gh h3{margin:0}
+.gr{display:grid;grid-template-columns:minmax(120px,22%) minmax(0,1fr) minmax(160px,24%);gap:16px;align-items:center}
+.gr .s{display:block;color:var(--soft);font-size:13px}
+.gt{position:relative;height:12px;border-radius:99px;background:var(--pane2)}
+.gf{height:100%;border-radius:99px;background:var(--blue)}
+.gt i{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
+.gv{text-align:right}
+.gv em{font-style:normal;font-weight:600;font-size:14px}
+.yday{border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 18px}
+.yday b{color:var(--ink)}
+.yday em{font-style:normal;font-weight:600}
+.act{display:flex;flex-direction:column;gap:6px}
+.act h3{margin:0 0 4px}
+.act .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.act p{margin:0;font-size:14px;color:var(--soft)}
+.act .go{align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+@media(max-width:600px){.gr{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.gt{grid-column:1/3;grid-row:2}}
+
+/* ===== гости ===== */
+.hero2{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;padding:28px;align-items:start}
+.hero2 .k{font-size:14px;font-weight:600;color:var(--soft)}
+.hero2 .huge{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.hero2 .cta{display:inline-flex;align-items:center;align-self:flex-start;min-height:48px;padding:0 22px;margin-top:8px;text-decoration:none;font-size:15px}
+.hero2 .sub{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.sbar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px}
+.dots{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft)}
+.dots span{display:inline-flex;align-items:center;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%}
+.dots b{color:var(--ink);font-weight:600}
+
+/* ===== возврат ===== */
+.rb{display:grid;grid-template-columns:120px minmax(0,1fr) 190px;gap:12px;align-items:center;font-size:14px}
+.rb b{font-weight:600}
+.rb .tr{height:12px;border-radius:99px;background:var(--pane2);overflow:hidden}
+.rb .tr>div{height:100%;display:flex}
+.rb .v{text-align:right;white-space:nowrap}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.steps4>div{background:var(--pane2);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.steps4>div.on{background:var(--blue-bg)}
+.steps4 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.steps4 .hd b{font-size:13px;color:var(--soft)}
+.steps4 .ti{font-size:16px}
+.steps4 .w{font-size:14px}
+.steps4 .h{font-size:13px;color:var(--soft)}
+.wr{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.wtab{min-width:640px}
+.wtab tbody tr{cursor:pointer}
+.wtab tbody tr[aria-selected=true]{background:var(--blue-bg)}
+.wtab th[scope=row]{text-align:left;font-weight:500;vertical-align:top;color:var(--ink);font-size:14px}
+.wtab th[scope=row] span{display:block;font-weight:600}
+.wtab th[scope=row] .s{color:var(--soft);font-size:12px;font-weight:400}
+.wtab .ph{display:block;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.wtab .bt{display:flex;gap:6px;margin-top:4px}
+.wtab td.c{text-align:left}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.pager>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pager .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prev{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:14px;align-self:flex-start}
+.prev .k{display:block;font-size:12px;font-weight:600;color:var(--soft)}
+.prev .nm{font-size:17px}
+.prev .bub2{background:var(--pane2);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.prev .chips{gap:6px}
+.prev .btn.pri{min-height:48px}
+@media(max-width:600px){.rb{grid-template-columns:96px minmax(0,1fr);}.rb .v{grid-column:1/3;text-align:left}.prev{max-width:none}}
+
+/* ===== пустые часы ===== */
+.jr{display:grid;gap:4px;min-width:900px}
+.jr .mh{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 10px;text-align:center}
+.jr .av{width:36px;height:36px;border-radius:50%;background:var(--blue-bg);color:#1e4fd6;display:grid;place-items:center;font-weight:700;font-size:14px}
+.jr .av.y{background:#fff3dc;color:#8a5600}
+.jr .mh b{font-size:14px}
+.jr .mh .g{font-size:12px;color:var(--soft);line-height:1.2}
+.jr .mh .f{font-size:12px;font-weight:600;color:var(--soft)}
+.jr .mh .f.y{color:#8a5600}
+.jr .hr{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:4px;text-align:right;padding-right:8px}
+.jr .c{min-height:40px;border-radius:8px;padding:4px 8px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.jr .c.rec{background:#dbe6ff;border-top:3px solid #2f6bff}
+.jr .c.rec b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr .c.rec span{font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr .c.busy{background:#e9efff;border-top:3px solid #b9cdff}
+.jr .c.free{background:#fff8ea;box-shadow:inset 0 0 0 1.5px var(--yel);padding:6px 8px}
+.jr .c.free b,.jr .c.free span{font-size:12px;color:#8a5600}
+.jr .c.free span{font-size:11px}
+.wins{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin}
+.wins .win{flex:0 0 min(340px,85%);scroll-snap-align:start}
+.win{background:var(--pane);border-radius:16px;padding:18px 20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
+.win .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.win .hd b{font-size:17px;font-weight:700}
+.win .tm{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.win .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.win .st>div{background:var(--pane2);border-radius:10px;padding:8px}
+.win .st b{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.win .st span{display:block;font-size:12px;color:var(--soft);line-height:1.25}
+.win .st .y{background:#fff3dc}.win .st .y b,.win .st .y span{color:#8a5600}
+.win .st .b{background:var(--blue-bg)}.win .st .b b,.win .st .b span{color:#1e4fd6}
+.win ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.win li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.win .av{width:36px;height:36px;border-radius:50%;background:var(--blue-bg);color:#1e4fd6;display:grid;place-items:center;font-weight:600;font-size:13px}
+.win li b{display:block;font-weight:600;font-size:14px}
+.win .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font-size:13px}
+.win .ft{margin:auto 0 0;font-size:13px;color:var(--soft)}
+.win .ft b{color:var(--ink)}
+.gl{display:flex;flex-direction:column}
+.gl .r{display:grid;grid-template-columns:minmax(110px,18%) minmax(0,1fr) 64px 170px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.gl .hdr{border-top:0;padding-top:0;font-size:12px;color:var(--soft);font-weight:500}
+.gl .lb{font-weight:600;line-height:1.3}
+.gl .s{display:block;color:var(--soft);font-size:12px;font-weight:400}
+.gl .gt{position:relative;height:12px;background:var(--pane2);border-radius:99px}
+.gl .gt .f{height:100%;border-radius:99px}
+.gl .gt::after{content:"";position:absolute;left:85%;top:-5px;bottom:-5px;width:2px;border-radius:2px;background:var(--ink)}
+.gl .pc{font-size:16px;font-weight:700;text-align:right;line-height:1.2}
+.gl .mn{font-weight:600}
+@media(max-width:700px){.gl .r{grid-template-columns:minmax(0,1fr) auto}.gl .gt,.gl .mn{grid-column:1/3}.gl .hdr{display:none}}
+
+/* ===== карточка гостя ===== */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.mgrid button{text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:var(--pane);border:1.5px solid var(--line);cursor:pointer;font:inherit;color:inherit}
+.mgrid button[aria-pressed=true]{background:var(--blue-bg);border-color:var(--blue)}
+.mgrid .t1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mgrid .t1 b{font-size:15px}
+.mgrid .t1 span,.mgrid .t3{font-size:12px;color:var(--soft)}
+.mgrid .t2{font-size:13px;color:var(--soft)}
+.mgrid .sb{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
+.mgrid .t3 b{color:#8a5600}
+.cl3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.cl3 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.cl3 .tx{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+
+/* ===== каналы ===== */
+.ctab{min-width:860px}
+.ctab th[scope=row]{text-align:left;font-weight:600;color:var(--ink);font-size:14px;vertical-align:middle}
+.ctab td{vertical-align:middle}
+.ctab td.l2{text-align:left}
+.ctab td.w{text-align:left;color:var(--soft);font-size:13px;white-space:normal}
+.roi{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.roi>div{width:80px;height:8px;border-radius:99px;background:var(--pane2);overflow:hidden}
+.roi>div>div{height:100%}
+.roi b{min-width:36px;text-align:right}
+.st-g{background:#e3f4ea!important;color:#0b6b35!important}
+.st-b{background:#e9f0ff!important;color:#1e4fd6!important}
+.st-y{background:#fff3dc!important;color:#8a5600!important}
+.st-r{background:#fde4e2!important;color:#b3261e!important}
+.st-n{background:#eef0f4!important;color:#5d6377!important}
+
+/* ===== расходы ===== */
+.mchart svg{width:100%;height:auto;display:block}
+
+/* ===== мастера ===== */
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.mcards .card{display:flex;flex-direction:column;gap:10px;padding:18px}
+.mcards .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mcards .hd b{font-size:17px}
+.mcards .hd span:not(.chip){display:block;font-size:12px;color:var(--soft)}
+.mcards .ld{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.mcards .ld b{color:var(--ink);font-size:15px}
+.mcards .tr{position:relative;height:8px;border-radius:99px;background:var(--pane2);margin-top:6px}
+.mcards .tr>div{height:100%;border-radius:99px}
+.mcards .tr i{position:absolute;left:85%;top:-3px;width:2px;height:14px;background:var(--ink)}
+.mcards .nb{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:var(--soft)}
+.mcards .nb b{display:block;color:var(--ink);font-size:15px}
+.mcards .nb b.r{color:#b3261e}
+.mchart{overflow-x:auto}
+.mchart svg{min-width:640px}
+@media(max-width:600px){.ctab,.wtab{min-width:0!important}.roi{justify-content:flex-start}.wtab th[scope=row],.ctab th[scope=row]{display:block;padding:3px 0}}
 </style>
 </head>
 <body>
@@ -271,19 +484,22 @@ td.adv{text-align:left;min-width:24ch}
 </div>
 <nav class="nav" aria-label="Разделы">
 <a href="#today">Сегодня</a>
-<p>Гости</p>
-<a href="#loss">Потери</a>
+<details><summary>Гости</summary>
+<a href="#loss">Обзор</a>
 <a href="#return">Возврат по ритму</a>
 <a href="#hours">Пустые часы</a>
 <a href="#card">Карточка гостя</a>
-<p>Деньги</p>
+</details>
+<details><summary>Деньги</summary>
 <a href="#channels">Каналы рекламы</a>
 <a href="#expenses">Расходы</a>
 <a href="#masters">Мастера</a>
-<p>Каналы связи</p>
+</details>
+<details><summary>Каналы связи</summary>
 <a href="#inbox">Входящие <i>тест</i></a>
 <a href="#summary">Утренняя сводка</a>
 <a href="#soon">Бот, соцсети, тесты <i>скоро</i></a>
+</details>
 </nav>
 <p class="note"><a href="#" id="logout" hidden>Выйти</a> Все гости, мастера и цифры выдуманы: это синтетическая база тестового салона. Настоящий Altegio подключим после токена.</p>
 </aside>
@@ -293,29 +509,44 @@ td.adv{text-align:left;min-width:24ch}
 
 <!-- ============ СЕГОДНЯ ============ -->
 <section class="page" id="p-today" hidden>
-<div class="top"><span id="t-date"></span><span>данные Altegio за вчера, тестовый салон</span></div>
+<div class="top"><span id="t-date"></span><span>данные за вчера</span></div>
 <h1 id="t-title">Сегодня</h1>
 <p class="lead" id="t-lead"></p>
-<div class="kpis" id="t-kpis"></div>
+<div class="card goal" id="t-goal"></div>
 <div class="grid2">
-<div class="card todo"><h3>Кому написать сегодня</h3><p class="muted" style="margin:-4px 0 6px">Под риском, с согласием на сообщения, сверху — у кого больше денег под угрозой.</p><ul id="t-todo"></ul><a class="more" href="#return">Весь список →</a></div>
-<div class="card free"><h3>Свободно сегодня</h3><p class="muted" style="margin:-4px 0 6px" id="t-load"></p><ul id="t-free"></ul><a class="more" href="#hours">Пустые часы и кого позвать →</a></div>
+<div class="card act" id="t-write"></div>
+<div class="card act" id="t-free"></div>
 </div>
 <div class="grid2">
-<div class="card"><h3>Деньги за 12 месяцев</h3><ul class="find" id="t-money"></ul><a class="more" href="#channels">Каналы и расходы →</a></div>
-<div class="card"><h3>Потери гостей</h3><ul class="find" id="t-loss"></ul><a class="more" href="#loss">Подробно →</a></div>
+<div class="card act" id="t-money"></div>
+<div class="card act" id="t-loss"></div>
 </div>
 </section>
 
-<!-- ============ ПОТЕРИ ============ -->
+<!-- ============ ГОСТИ ============ -->
 <section class="page" id="p-loss" hidden>
-<div class="top"><span>Гости</span></div>
-<h1>Потери</h1><p class="ins" id="l-title"></p>
-<p class="lead" id="l-lead"></p>
-<div class="flow" id="l-flow"></div>
-<div class="card" style="margin-top:16px"><h3>Ценность гостей в год по стадиям: что вернётся само и что уйдёт</h3><div class="stk" id="l-stk"></div>
-<div class="legend"><span><i style="background:#cfdcff"></i>вернутся сами</span><span><i style="background:var(--blue)"></i>уйдут — можно написать</span><span><i style="background:var(--red)"></i>уйдут — нет согласия</span></div></div>
-<section class="blk">
+<h1>Гости</h1>
+<div class="card hero2" id="l-now"></div>
+<div class="card col" style="margin-top:16px">
+<h3 style="margin:0">Как ходят гости и что сейчас</h3>
+<div class="tiles" id="l-tiles"></div>
+<div class="col" style="gap:10px"><span style="font-size:14px;font-weight:600" id="l-regs"></span><div class="sbar" id="l-sbar"></div><div class="dots" id="l-dots"></div></div>
+<div class="tip" id="l-tip"></div>
+</div>
+<div class="card rowcard" style="margin-top:16px">
+<div class="chips" id="l-masters"></div>
+<a class="more" href="#masters" style="margin:0">Подробно в «Мастерах» →</a></div>
+<div class="card col" style="margin-top:16px;gap:14px">
+<div class="rowcard"><div class="chips"><h3 style="margin:0">Результаты сообщений · за 30 дней</h3><span class="chip new">пример — так будет выглядеть</span></div><a class="btn" href="#return" style="display:inline-flex;align-items:center;text-decoration:none">Сообщения в «Возврате по ритму» →</a></div>
+<div class="tiles res4">
+<div class="t up"><b>120</b><span>Написали гостям</span><em>↑ +20 к прошлому месяцу</em></div>
+<div class="t up"><b>41</b><span>Вернулись после сообщения</span><em>↑ 34% — выше цели 30%</em></div>
+<div class="t dn"><b>520 000 ₸</b><span>Выручка с вернувшихся</span><em>↓ −8% к прошлому месяцу</em></div>
+<div class="t up"><b>+12 гостей</b><span>Сверх контрольной группы</span><em>↑ +156 000 ₸ — сообщения работают</em></div>
+</div>
+<p style="margin:0;font-size:14px;color:var(--soft)">Зелёный — идём лучше прошлого месяца или цели, красный — хуже. Цифры условные: блок заполнится после первых сообщений и A/B-теста.</p></div>
+<details class="how" style="margin-top:28px"><summary>Как считаем: паузы, ритм и модель возврата</summary><div style="font-size:15px;color:var(--ink)">
+<section class="blk" style="margin-top:16px">
 <h2>Паузы между визитами</h2><p class="lead" id="l-ivh" style="margin-top:0"></p>
 <div class="grid2" style="margin-top:0">
 <div class="card"><h3>Сколько дней между визитами, все паузы</h3><div class="hist" id="l-hist" role="img" aria-label="Распределение пауз между визитами по неделям"></div><div class="axis"><span>0 дн.</span><span>8 недель</span><span>18 недель и больше</span></div></div>
@@ -324,7 +555,7 @@ td.adv{text-align:left;min-width:24ch}
 </section>
 <section class="blk card calc">
 <h3>Черновая модель: сколько стоит и приносит возврат, в месяц</h3>
-<p class="muted" style="margin:0">Много допущений. В рабочей версии это считает движок по тесту против контрольной группы.</p>
+<p class="muted" style="margin:0">Черновик. Точные цифры дадут A/B-тесты.</p>
 <div class="ctl">
 <div><label for="c-up">Прирост возврата против контроля: <b id="c-upv"></b></label><input id="c-up" type="range" min="0" max="20" step="1" value="10"></div>
 <div><label for="c-offer">Предложение в сообщении</label><select id="c-offer"><option value="none">Без предложения, напоминание</option><option value="bonus" selected>Уход в подарок</option><option value="disc">Скидка 15% на визит</option></select></div>
@@ -333,87 +564,115 @@ td.adv{text-align:left;min-width:24ch}
 <div class="res" id="c-res"></div>
 <p class="muted" id="c-note" style="margin:14px 0 0"></p>
 </section>
+</div></details>
 </section>
 
 <!-- ============ ВОЗВРАТ ============ -->
 <section class="page" id="p-return" hidden>
-<div class="top"><span>Гости</span></div>
-<h1>Возврат по ритму</h1><p class="ins">Когда писать гостю, зависит от его привычного ритма</p>
-<p class="lead">Строка — гости с одинаковым привычным ритмом, столбец — стадия: сколько дней гость уже не приходил. В клетке — эти дни, какая доля таких гостей возвращается сама за 90 дней и сколько гостей там сейчас. Писать — в двух зелёных колонках: гость ещё возвращается, и сообщение может подтолкнуть.</p>
-<div class="card scroll"><div class="lad" id="r-lad" role="img" aria-label="Стадии гостя по группам ритма"></div><p class="muted" style="margin:10px 0 0">«Мало данных» — меньше 20 случаев в клетке.</p></div>
-<div class="card scroll" style="margin-top:16px"><h3>Новички после первого визита: писать на 25–35-й день</h3><p class="muted" style="margin:0" id="r-newlead"></p><div class="newrow" id="r-new"></div></div>
-<section class="blk">
-<h2>Где гости сейчас</h2>
-<div class="card scroll"><table class="stack"><thead><tr><th>Стадия</th><th>Гостей</th><th>С согласием на сообщения</th><th>Ценность в год</th></tr></thead><tbody id="r-stages"></tbody></table></div>
-</section>
+<h1>Возврат по ритму</h1>
+<div class="card col" style="margin-top:16px;gap:18px">
+<div class="rowcard" style="align-items:baseline"><h3 style="margin:0">Где гости сейчас и как будем возвращать</h3><span class="muted" id="r-sum"></span></div>
+<div class="col" style="gap:10px"><div id="r-bars" class="col" style="gap:10px"></div>
+<div class="legend" style="margin-top:2px"><span><i style="background:var(--blue)"></i>можно написать</span><span><i style="background:#b8c0d6"></i>нет согласия — не пишем</span></div></div>
+<div class="steps4" id="r-steps"></div>
+<div class="tip gray" id="r-est"></div>
+</div>
 <section class="blk" id="to-write">
 <h2>Кому написать</h2>
-<p class="muted">Сверху — у кого больше всего денег под угрозой. Текст собран из мастера и паузы гостя: скопируйте и отправьте из WhatsApp салона.</p>
 <div class="seg" id="r-seg" style="margin:12px 0 14px"></div>
-<div class="card scroll"><table class="acts stack"><thead><tr><th>Гость</th><th class="l">Мастер</th><th>Без визита</th><th>Сам вернётся</th><th>Под угрозой в год</th><th class="l">Что предложить</th><th></th></tr></thead><tbody id="r-acts"></tbody></table>
-<p style="margin:12px 0 0"><button type="button" class="btn sm" id="r-more">Показать ещё</button> <span class="muted" id="r-count"></span></p></div>
+<div class="wr">
+<div class="card scroll" style="flex:999 1 600px;min-width:0">
+<table class="stack wtab"><thead><tr><th scope="col" style="width:30%;text-align:left">Гость</th><th scope="col" style="width:14%">Без визита</th><th scope="col" style="width:12%">Сам вернётся</th><th scope="col" style="width:16%">Под угрозой в год</th><th scope="col" style="width:28%;text-align:left">Связь</th></tr></thead><tbody id="r-acts"></tbody></table>
+<div class="pager"><span class="muted" id="r-count"></span><div id="r-pages"></div></div>
+</div>
+<aside class="card prev" id="r-prev"></aside>
+</div>
 </section>
+<details class="how" style="margin-top:28px"><summary>Как считаем: стадии по ритму гостя</summary><div style="font-size:15px;color:var(--ink);margin-top:12px">
+<div class="card scroll"><div class="lad" id="r-lad" role="img" aria-label="Стадии гостя по группам ритма"></div><p class="muted" style="margin:10px 0 0">«Мало данных» — меньше 20 случаев в клетке.</p></div>
+<div class="card scroll" style="margin-top:16px"><h3>Новички после первого визита: писать на 25–35-й день</h3><p class="muted" style="margin:0" id="r-newlead"></p><div class="newrow" id="r-new"></div></div>
+</div></details>
 </section>
 
 <!-- ============ ПУСТЫЕ ЧАСЫ ============ -->
 <section class="page" id="p-hours" hidden>
-<div class="top"><span>Гости</span></div>
 <h1>Пустые часы</h1><p class="ins" id="h-title"></p>
-<p class="lead">Какая доля рабочих минут мастеров занята записями за 8 недель до среды, 9 декабря. Жёлтая рамка — меньше 60% занято: в эти часы зовём гостей по ритму и ставим акции на будни.</p>
-<div class="card scroll"><div class="heat" id="h-heat" role="img" aria-label="Загрузка по дням недели и часам"></div></div>
-<div class="grid2">
-<div class="card"><h3>Загрузка мастеров за 4 недели</h3><div class="bars" id="h-ml"></div></div>
-<div class="card scroll"><h3>Свободные окна в среду, 9 декабря, и кого позвать</h3><table class="stack"><thead><tr><th>Мастер</th><th>Окно</th><th class="l">Кого позвать</th><th>Под угрозой в год</th></tr></thead><tbody id="h-win"></tbody></table><a class="more" href="#return">Весь список «кому написать» →</a></div>
+<section class="blk" style="margin-top:20px">
+<div class="card scroll">
+<h3 style="margin:0 0 8px" id="h-jtitle">Журнал</h3>
+<div class="jr" id="h-jr" role="img"></div>
+<div class="legend"><span><i style="background:#dbe6ff"></i>запись</span><span><i style="background:#e9efff"></i>занято — детали придут из Altegio</span><span><i style="background:#fff8ea;box-shadow:inset 0 0 0 2px var(--yel)"></i>свободно — позвать гостя</span></div>
 </div>
+</section>
+<section class="blk">
+<div class="rowcard" style="align-items:baseline"><h2 style="margin:0">Свободные окна и кого позвать</h2><a class="more" href="#return" style="margin:0">Весь список «кому написать» →</a></div>
+<p class="muted rowcard" style="margin:6px 0 12px"><span id="h-wsum"></span><span>листайте вбок →</span></p>
+<div class="wins" id="h-wins"></div>
+</section>
+<section class="blk">
+<div class="card">
+<h2>Загрузка мастеров за 4 недели и цель 85%</h2>
+<p class="muted" style="margin:0 0 16px;font-size:14px" id="h-glead"></p>
+<div class="gl" id="h-gl"></div>
+</div>
+</section>
 </section>
 
 <!-- ============ КАРТОЧКА ГОСТЯ ============ -->
 <section class="page" id="p-card" hidden>
-<div class="top"><span>Гости</span></div>
 <h1>Карточка гостя</h1><p class="ins">Мастер знает гостя ещё до кресла</p>
-<p class="lead">За час до визита мастер получает в Telegram карточку: какой это визит, обычный ритм, что берёт и одну-две подсказки. Пример — записи в среду, 9 декабря.</p>
+<p class="lead">Приходит мастеру в Telegram за час до визита.</p>
+<section class="blk" style="margin-top:20px">
+<h2 style="margin-bottom:12px">Мастера и их клиенты</h2>
+<div class="mgrid" id="k-ms"></div>
+<div class="card col" style="margin-top:16px;gap:14px" id="k-cl"></div>
+</section>
+<h2 style="margin:32px 0 12px">Записи на среду и карточка перед визитом</h2>
 <div class="cardapp">
 <div class="card"><label for="k-master" class="muted">Мастер</label><select id="k-master" style="width:100%;margin-top:6px"></select><div class="appts" id="k-list"></div></div>
-<div class="card"><div class="tg"><div class="hd">Бот хаба → мастеру, за час до визита</div><div class="bub" id="k-view"></div><div class="kb" id="k-kb"><button type="button" aria-pressed="false">Прочитал</button><button type="button" aria-pressed="false">Предложил</button><button type="button" aria-pressed="false">Купил</button></div></div><p class="muted" style="margin:10px 0 0">По кнопкам считаем результат: открыл ли мастер карточку, предложил ли и купил ли гость.</p></div>
+<div class="card"><div class="tg"><div class="hd">Бот хаба → мастеру, за час до визита</div><div class="bub" id="k-view"></div><div class="kb" id="k-kb"><button type="button" aria-pressed="false">Прочитал</button><button type="button" aria-pressed="false">Предложил</button><button type="button" aria-pressed="false">Купил</button></div></div></div>
 </div>
 </section>
 
 <!-- ============ КАНАЛЫ ============ -->
 <section class="page" id="p-channels" hidden>
-<div class="top"><span>Деньги</span></div>
-<h1>Каналы рекламы</h1><p class="ins" id="ch-title"></p>
-<p class="lead" id="ch-lead"></p>
-<div class="grid2" style="margin-top:0">
-<div class="card"><h3>Цена нового гостя против его маржи за полгода</h3><div class="bars" id="ch-bars" style="gap:14px"></div><div class="legend"><span><i style="background:#b8c0d6"></i>цена нового гостя</span><span><i style="background:var(--blue)"></i>маржа гостя за 180 дней</span></div></div>
-<div class="card"><h3>Откуда новые гости</h3><div class="pie" id="ch-pie"></div><p class="muted" style="margin:10px 0 0">Справа — доля среди новых гостей, под названием — доля в расходах на рекламу.</p></div>
-</div>
-<div class="card" style="margin-top:16px"><h3>Выводы и что делаем</h3><ul class="find" id="ch-find"></ul></div>
-<div class="card scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Канал</th><th>Новых гостей</th><th>Расходы</th><th>Выручка с гостей</th><th>Расходы к выручке</th><th>Итог канала</th><th>Окупается</th><th class="l">Что делаем</th></tr></thead><tbody id="ch-rows"></tbody></table>
-<p class="muted" style="margin:12px 0 0" id="ch-note"></p></div>
+<h1>Каналы рекламы</h1>
+<div class="kpis kpis2" id="ch-kpis" style="margin-top:16px"></div>
+<div class="card scroll" style="margin-top:16px">
+<h3>Платные каналы · за 12 месяцев</h3>
+<table class="stack ctab"><thead><tr><th scope="col" style="width:18%;text-align:left">Канал</th><th scope="col" style="width:14%;text-align:left">Статус</th><th scope="col" style="width:12%">Расходы</th><th scope="col" style="width:10%">Новых гостей</th><th scope="col" style="width:11%">Цена гостя</th><th scope="col" style="width:15%">Окупаемость</th><th scope="col" style="width:20%;text-align:left">Что делаем</th></tr></thead><tbody id="ch-rows"></tbody></table>
+<p class="muted" style="margin:12px 0 0">Окупаемость — сколько маржи за полгода приносит каждый тенге рекламы. ×1 — в ноль.</p></div>
+<div class="card rowcard" style="margin-top:16px"><span style="font-size:15px" id="ch-free"></span><span class="chip risk">Отмечать источник при каждой записи</span></div>
+<details class="how"><summary>Как считаем</summary><p id="ch-note"></p></details>
 </section>
 
 <!-- ============ РАСХОДЫ ============ -->
 <section class="page" id="p-expenses" hidden>
-<div class="top"><span>Деньги</span></div>
 <h1>Расходы</h1><p class="ins" id="e-title"></p>
 <p class="lead" id="e-lead"></p>
-<div class="grid2" style="margin-top:0">
+<div class="grid2">
 <div class="card"><h3>Куда уходит выручка за 12 месяцев</h3><div class="pie" id="e-pie"></div></div>
-<div class="card scroll"><h3>Где можно найти деньги, в месяц</h3><table class="stack"><thead><tr><th>Рычаг</th><th>Маржа в месяц</th><th class="l">Как</th></tr></thead><tbody id="e-lev"></tbody></table><p class="muted" style="margin:10px 0 0">Доля пустого времени, которую реально заполнить (10%), и доля переносимого бюджета (20%) — наши допущения.</p></div>
+<div class="card scroll"><h3>Где можно найти деньги, в месяц</h3><table class="stack"><thead><tr><th>Рычаг</th><th>Маржа в месяц</th><th class="l">Как</th></tr></thead><tbody id="e-lev"></tbody></table><p class="muted" style="margin:10px 0 0">10% и 20% — наши допущения.</p></div>
 </div>
-<div class="card scroll" style="margin-top:16px"><h3>По месяцам</h3><table class="stack"><thead><tr><th>Месяц</th><th>Выручка</th><th>Расходы</th><th>ФОТ</th><th>Реклама</th><th>Остаётся</th></tr></thead><tbody id="e-months"></tbody></table></div>
+<div class="card col" style="margin-top:16px;gap:12px">
+<div class="rowcard"><h3 style="margin:0" id="e-mtitle">По месяцам</h3>
+<div class="seg"><button type="button" class="btn sm" aria-pressed="true">По месяцам</button><button type="button" class="btn sm" aria-pressed="false" disabled title="Появится, когда подтянем историю из Altegio">По годам</button></div></div>
+<div class="legend" style="margin:0"><span><i style="background:#2f6bff"></i>Выручка</span><span><i style="background:#12a150"></i>Остаётся салону</span><span><i style="background:#e8950c"></i>Расходы</span></div>
+<div id="e-chart" class="mchart"></div>
+<p style="margin:0" id="e-best"></p>
+<p class="muted" style="margin:0">Сравнение с прошлым годом и по годам появится, когда подтянем историю из Altegio.</p>
+</div>
 </section>
 
 <!-- ============ МАСТЕРА ============ -->
 <section class="page" id="p-masters" hidden>
-<div class="top"><span>Деньги</span></div>
 <h1>Мастера</h1><p class="ins" id="m-title"></p>
-<p class="lead" id="m-lead"></p>
-<div class="grid2" style="margin-top:0">
-<div class="card"><h3>Чья маржа: доля каждого мастера</h3><div class="pie" id="m-pie"></div></div>
-<div class="card"><h3>Выводы и что делаем</h3><ul class="find" id="m-find"></ul></div>
-</div>
-<div class="card scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Мастер</th><th>Смен</th><th>Выручка</th><th>Маржа</th><th>Маржа за смену</th><th>Загрузка</th><th>Пустое время в марже</th><th class="l">Что делаем</th></tr></thead><tbody id="m-rows"></tbody></table></div>
+<div class="card" style="margin-top:16px;background:var(--blue-bg);box-shadow:none;font-size:15px" id="m-main"></div>
+<div class="mcards" id="m-cards"></div>
+<details class="how" style="margin-top:24px"><summary>Все цифры по мастерам</summary><div style="margin-top:12px;color:var(--ink)">
+<div class="card scroll"><table class="stack"><thead><tr><th>Мастер</th><th>Смен</th><th>Выручка</th><th>Маржа</th><th>Маржа за смену</th><th>Загрузка</th><th>Пустое время в марже</th><th class="l">Что делаем</th></tr></thead><tbody id="m-rows"></tbody></table></div>
+</div></details>
+<details class="how" style="margin-top:12px"><summary>Как считаем</summary><p id="m-lead"></p></details>
 </section>
 
 <!-- ============ СВОДКА ============ -->
@@ -571,43 +830,91 @@ const barRow=(label,sub,v,max,txt,color)=>`<div class="bar"><div class="lb">${es
 let D=null;
 const done={};
 
+// ================= ОБЩЕЕ ДЛЯ НОВОГО ДИЗАЙНА =================
+const MONN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const cap=s=>String(s).charAt(0).toUpperCase()+String(s).slice(1);
+const low=s=>/^[А-ЯЁ][а-яё]/.test(s)?String(s).charAt(0).toLowerCase()+String(s).slice(1):String(s);
+const nGen=s=>/[йь]$/.test(s)?s.slice(0,-1)+'я':/а$/.test(s)?s.slice(0,-1)+'ы':s+'а';
+const nIns=s=>/[йь]$/.test(s)?s.slice(0,-1)+'ем':/а$/.test(s)?s.slice(0,-1)+'ой':s+'ом';
+const d1=v=>(+v).toLocaleString('ru-RU',{maximumFractionDigits:1});
+const mln2=v=>(+v/1e6).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' млн ₸';
+const big=v=>Math.abs(+v)>=1e6?mln2(v):tys(v);
+const r100=v=>Math.round(v/100)*100;
+const ini=s=>String(s).split(/\s+/).map(w=>w.charAt(0)).join('').replace(/\./g,'').slice(0,2).toUpperCase();
+const STG_COL={'В ритме':'#cfdcff','Просрочили':'#f4c062','Под риском':'#e8950c','Спят':'#e0413a','Ушли':'#9aa1b5'};
+const REG=['В ритме','Просрочили','Под риском','Спят','Ушли'];
+const RSTG=['Просрочили','Под риском','Спят'];
+const JDAY={acc:'среду',title:'среда, 9 декабря'};
+const GOAL={rev:13e6,visits:1000};
+const WA_ICON='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+const phoneOf=r=>r.phone||(()=>{const x=+r.id||0,p=v=>String(v%100).padStart(2,'0');return `+7 70${x%8} ••• ${p(x*7+13)} ${p(x*13+7)}`})();
+const actByName=name=>D.actions.find(a=>a.guest===name);
+const sendText=(r,app)=>{if(!r)return;copy(r.message);if(app==='wa'){try{window.open('https://wa.me/?text='+encodeURIComponent(r.message),'_blank','noopener')}catch(e){}}};
+let RET=null;
+const writeTo=id=>{window.__pick=id;if(location.hash==='#return'&&RET)RET.pick(id);else location.hash='return'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-write]');if(b){e.preventDefault();writeTo(+b.dataset.write)}});
+
 // ================= СЕГОДНЯ =================
 function rToday(){
-  const day=D.days[D.days.length-1], prev=day.revenue_prev_week;
+  const day=D.days[D.days.length-1], prev=day.revenue_prev_week, td=pd(day.today);
   $('t-date').textContent=dlong(day.today);
-  $('t-title').textContent='Сегодня, '+pd(day.today).getDate()+' '+MONG[pd(day.today).getMonth()];
+  $('t-title').textContent='Сегодня, '+td.getDate()+' '+MONG[td.getMonth()];
   const dd=(day.revenue-prev)/prev;
   const todo=D.actions.filter(a=>a.stage==='Под риском'&&+a.consent===1).slice(0,6);
-  $('t-lead').innerHTML=`Вчера выручка <b>${tg(day.revenue)}</b> — ${dd>=0?'на '+pct(dd)+' больше':'на '+pct(-dd)+' меньше'}, чем неделю назад. Сегодня <b>${n(day.today_records)} ${plural(day.today_records,'запись','записи','записей')}</b>, загрузка <b>${pct(day.today_load)}</b>. Написать стоит <b>${todo.length} ${plural(todo.length,'гостю','гостям','гостям')}</b> под риском.`;
-  const k=(v,l,d)=>`<div class="kpi"><b>${v}</b><span>${l}</span>${d||''}</div>`;
+  $('t-lead').innerHTML=`Вчера выручка <b>${tg(day.revenue)}</b> — ${dd>=0?'на '+pct(dd)+' больше':'на '+pct(-dd)+' меньше'}, чем неделю назад. Сегодня <b>${n(day.today_records)} ${plural(day.today_records,'запись','записи','записей')}</b>, загрузка <b>${pct(day.today_load)}</b>.`;
+  // цель месяца
+  const ym=day.today.slice(0,7), dim=new Date(td.getFullYear(),td.getMonth()+1,0).getDate(), passed=td.getDate()-1;
+  const inM=D.days.filter(x=>String(x.yesterday).startsWith(ym));
+  const est=f=>{const s=inM.reduce((a,x)=>a+ +x[f],0);return inM.length?s+s/inM.length*Math.max(0,passed-inM.length):0};
+  const plan=passed/dim, left=Math.max(1,dim-passed);
+  const sgn=v=>(v>=0?'+':'−');
+  const row=(lab,done,goal,fDone,fGoal,fDiff,fNeed,aria)=>{const p=done/goal,diff=done-goal*plan;
+    return `<div class="gr"><div><b>${lab}</b><span class="s">${fDone} из ${fGoal}</span></div><div class="gt" role="img" aria-label="${aria}: ${pct(p)} цели, по плану к сегодняшнему дню ${pct(plan)}"><div class="gf" style="width:${Math.min(100,p*100).toFixed(1)}%"></div><i style="left:${(plan*100).toFixed(1)}%"></i></div><div class="gv"><em class="${diff>=0?'up':'dn'}">${sgn(diff)}${fDiff(Math.abs(diff))} к плану</em><span class="s">нужно ${fNeed(Math.max(0,goal-done)/left)} в день</span></div></div>`};
+  const mR=est('revenue'),mV=est('visits');
+  const mS=v=>d1(v/1e6);
   const dl=(a,b)=>{if(!b)return'';const x=(a-b)/b;return ` <em class="${x>=0?'up':'dn'}">${x>=0?'+':'−'}${Math.abs(Math.round(x*100))}%</em>`};
-  $('t-kpis').innerHTML=k(tg(day.revenue),'выручка вчера'+dl(day.revenue,prev))+k(n(day.visits),'визитов вчера'+dl(day.visits,day.visits_prev_week))+k(tg(day.avg_check),'средний чек'+dl(day.avg_check,day.avg_check_prev_week))+k(n(day.today_records),'записей сегодня, загрузка '+pct(day.today_load));
-  $('t-todo').innerHTML=todo.map((a,i)=>`<li><div><b>${esc(a.guest)}</b><span class="s">${esc(a.master)} · без визита ${n(a.days_since)} дн., обычно раз в ${n(a.rhythm_days)} · под угрозой ${tg(a.money_at_risk)} в год</span></div><button type="button" class="btn sm" data-copy="${i}">Текст</button></li>`).join('');
-  $('t-todo').onclick=e=>{const b=e.target.closest('[data-copy]');if(b)copy(todo[+b.dataset.copy].message)};
-  $('t-load').textContent=`${day.today_masters} ${plural(day.today_masters,'мастер','мастера','мастеров')} на смене, свободные получасы:`;
-  $('t-free').innerHTML=day.today_free.map(f=>`<li><span>${esc(f.name)}</span><span class="num">${(f.free_slots/2).toLocaleString('ru-RU')} ч, первое окно ${esc(f.first)}</span></li>`).join('');
+  $('t-goal').innerHTML=`<div class="gh"><h3>${cap(MONN[td.getMonth()])}: движение к цели</h3><span class="muted">прошло ${passed} из ${dim} ${plural(dim,'дня','дней','дней')} · цели условные</span></div>`
+    +row('Выручка',mR,GOAL.rev,mS(mR),mS(GOAL.rev)+' млн ₸',v=>tys(r100(v*1)).replace(/ тыс\. ₸$/,' тыс. ₸'),v=>tys(v),'Выручка')
+    +row('Визиты',mV,GOAL.visits,n(mV),n(GOAL.visits),v=>n(v)+' '+plural(v,'визит','визита','визитов'),v=>n(Math.ceil(v)),'Визиты')
+    +`<p class="muted" style="margin:0">Полоса — сделано за месяц, чёрная черта — где надо быть к сегодняшнему дню.</p>`
+    +`<div class="yday"><span>Вчера: <b>${tg(day.revenue)}</b>${dl(day.revenue,prev)}</span><span><b>${n(day.visits)}</b> ${plural(day.visits,'визит','визита','визитов')}${dl(day.visits,day.visits_prev_week)}</span><span>чек <b>${tg(day.avg_check)}</b>${dl(day.avg_check,day.avg_check_prev_week)}</span><span>сегодня <b>${n(day.today_records)}</b> ${plural(day.today_records,'запись','записи','записей')}, загрузка <b>${pct(day.today_load)}</b></span></div>`;
+  // кому написать
+  const risk=todo.reduce((a,r)=>a+ +r.money_at_risk,0), nm=todo.slice(0,2).map(r=>r.guest);
+  $('t-write').innerHTML=`<h3>Кому написать</h3><span class="big">${n(todo.length)} ${plural(todo.length,'гость','гостя','гостей')}</span><p>Под угрозой ${tys(risk)} в год · ${esc(nm.join(', '))}${todo.length>2?' и ещё '+(todo.length-2):''}</p><p>Тексты и предложения уже готовы — осталось отправить.</p><a class="btn pri go" href="#return">Открыть список →</a>`;
+  // свободные окна
+  const fr=day.today_free, tot=fr.reduce((a,f)=>a+ +f.free_slots,0)/2, mx=Math.max(...fr.map(f=>+f.free_slots));
+  const top=fr.filter(f=>+f.free_slots===mx).map(f=>f.name), first=fr.map(f=>f.first).sort()[0];
+  const lowL=D.masters_load.slice().sort((a,b)=>a.load-b.load).slice(0,2);
+  $('t-free').innerHTML=`<h3>Свободные окна сегодня</h3><span class="big">${d1(tot)} ч</span><p>У ${fr.length} ${plural(fr.length,'мастера','мастеров','мастеров')}, первое окно в ${esc(first)} · больше всего у ${top.map(nGen).join(' и ')}${top.length>1?', по':','} ${d1(mx/2)} ч</p><p>Позовите на эти часы гостей, которым пора прийти.</p><p>Поработать с ${lowL.map(r=>nIns(r.master)).join(' и ')}: загрузка за 4 недели ${lowL.map(r=>pct(r.load)).join(' и ')} — ниже всех в салоне. Отдавать им новичков из онлайн-записи.</p><a class="btn go" href="#hours">Пустые часы →</a>`;
+  // деньги и потери
   const ms=D.money_summary[0], ch=paidChannels();
   const best=ch.slice().sort((a,b)=>b.roi_180-a.roi_180)[0], worst=ch.slice().sort((a,b)=>a.roi_180-b.roi_180)[0];
-  $('t-money').innerHTML=`<li>Салону остаётся <b>${pct(ms.profit_share)}</b> выручки, <b>${mln(ms.profit_month)}</b> в месяц.</li><li>Новый гость стоит в среднем <b>${tg(ms.cac_all)}</b>, реклама — <b>${pct(ms.ads_share)}</b> выручки.</li><li>Лучше всех окупается ${esc(best.channel)}, хуже всех — ${esc(worst.channel)}.</li>`;
-  const lost=D.lost[0], sleep=D.lost[1], mn=moneyNow();
-  $('t-loss').innerHTML=`<li>За год ушли <b>${n(lost.guests)}</b> постоянных гостей — <b>${mln(lost.spent_last_year)}</b> выручки.</li><li>Ещё <b>${n(mn.guests)}</b> просрочили, под риском или спят; без действий уйдёт <b>${mln(mn.leave)}</b> в год.</li><li>За <b>${mln(mn.leave_consent)}</b> из них можно бороться уже сегодня: у гостей есть согласие на сообщения.</li>`;
+  $('t-money').innerHTML=`<h3>Деньги</h3><span class="big">${pct(ms.profit_share)}</span><p>выручки остаётся салону — ${mln(ms.profit_month)} в месяц · лучше всех окупается ${esc(low(best.channel))}, хуже всех — ${esc(low(worst.channel))}</p><a class="more" href="#channels">Каналы и расходы →</a>`;
+  const mn=moneyNow();
+  $('t-loss').innerHTML=`<h3>Можно вернуть</h3><span class="big">${mln(mn.leave_consent)}</span><p>у гостей с согласием на сообщения · без действий уйдёт ${mln(mn.leave)} в год</p><a class="more" href="#loss">Гости подробно →</a>`;
 }
 
-// ================= ПОТЕРИ =================
-function moneyNow(){const s=f=>D.money_stages.reduce((a,r)=>a+ +r[f],0);return {guests:s('guests'),value:s('value_year'),leave:s('leave_value'),leave_consent:s('leave_value_consent'),per10:Math.round(s('value_consent')*0.1)}}
+// ================= ГОСТИ =================
+function moneyNow(){const s=f=>D.money_stages.reduce((a,r)=>a+ +r[f],0);return {guests:s('guests'),cons:s('consent_guests'),value:s('value_year'),leave:s('leave_value'),leave_consent:s('leave_value_consent'),per10:Math.round(s('value_consent')*0.1)}}
 function rLoss(){
-  const S=D.summary[0], ls=D.lost.filter(r=>!String(r.group).startsWith('Новички'));
-  const lg=ls.reduce((a,r)=>a+r.guests,0), lm=ls.reduce((a,r)=>a+r.spent_last_year,0), share=lm/(S.revenue_month*12);
-  $('l-title').textContent=`За год ушли или уснули ${n(lg)} постоянных гостей — ${mln(lm)}`;
-  $('l-lead').innerHTML=`Столько они потратили за свой последний год с салоном — это <b>${pct(share)}</b> годовой выручки. Ниже — сколько уйдёт, если ничего не делать, и за какую часть можно бороться уже сегодня.`;
-  const mn=moneyNow(), L=D.lost[0];
-  $('l-flow').innerHTML=`<div class="card"><span class="k">1. Уже потеряли за год</span><span class="big">${mln(L.spent_last_year)}</span><p>${n(L.guests)} постоянных гостей ушли насовсем: пауза больше 6 ритмов. Сами почти не возвращаются, бюджет на них не тратим.</p></div><div class="card"><span class="k">2. Уйдёт за год, если ничего не делать</span><span class="big">${mln(mn.leave)}</span><p>Сейчас ${n(mn.guests)} гостей просрочили, под риском или спят. Вместе они приносят ${mln(mn.value)} в год, часть вернётся сама.</p></div><div class="card"><span class="k">3. За эти деньги можно бороться</span><span class="big">${mln(mn.leave_consent)}</span><p>Уходит с гостями, которым можно написать сегодня: есть согласие. Каждые +10 п.п. возврата — около ${mln(mn.per10)} в год.</p></div>`;
-  const max=Math.max(...D.money_stages.map(r=>+r.value_year));
-  $('l-stk').innerHTML=D.money_stages.map(r=>{const v=+r.value_year,parts=[['#cfdcff',+r.keep_value,'#1e2a55'],[BLUE,+r.leave_value_consent,'#fff'],[RED,+r.leave_value-+r.leave_value_consent,'#fff']];
-    return `<div class="r"><div>${esc(r.stage)}<span>${n(r.guests)} гостей · ${mln(v)} в год</span></div><div class="t" style="width:${v/max*100}%">${parts.map(([c,x,tc])=>`<div style="background:${c};color:${tc};width:${x/v*100}%">${esc(mln(x))}</div>`).join('')}</div></div>`}).join('');
+  const S=D.summary[0], mn=moneyNow();
+  const top=D.actions.filter(a=>a.stage==='Под риском'&&+a.consent===1).sort((a,b)=>b.money_at_risk-a.money_at_risk).slice(0,5);
+  $('l-now').innerHTML=`<div class="col" style="gap:8px"><span class="k">Можно вернуть сейчас</span><span class="huge">${n(mn.cons)} ${plural(mn.cons,'гость','гостя','гостей')}</span><p style="margin:0;font-size:15px;color:var(--soft)">У них есть согласие на сообщения. Если ничего не делать, с ними уйдёт ${mln(mn.leave_consent)} в год.</p><a class="btn pri cta" href="#return">Весь список →</a></div>`
+    +`<div><span class="sub">Начать с них — под риском, больше всего денег</span>${top.map(r=>`<div class="prow"><div><b>${esc(r.guest)}</b><span class="s2">${esc(r.master==='администратор'?'без мастера':r.master)} · ${n(r.days_since)} дн. без визита, обычно раз в ${n(r.rhythm_days)}</span></div><span class="mo">${tg(r.money_at_risk)}</span><button type="button" class="btn sm" data-write="${r.id}">Написать</button></div>`).join('')}</div>`;
+  $('l-tiles').innerHTML=`<div><b>раз в ${n(S.rhythm_median)} ${plural(S.rhythm_median,'день','дня','дней')}</b><span class="muted">обычный ритм постоянного гостя</span></div><div><b>~${n(365/S.rhythm_median)} визитов</b><span class="muted">в год у постоянного гостя</span></div><div><b>${pct(S.second_visit)}</b><span class="muted">новичков приходят второй раз</span></div>`;
+  const st=REG.map(s=>D.stages.find(r=>r.stage===s)).filter(Boolean), tot=st.reduce((a,r)=>a+ +r.guests,0);
+  $('l-regs').textContent=`Постоянные гости сейчас · ${n(tot)}`;
+  $('l-sbar').innerHTML=st.map(r=>`<div style="width:${(r.guests/tot*100).toFixed(2)}%;background:${STG_COL[r.stage]}" title="${esc(r.stage)}: ${n(r.guests)}"></div>`).join('');
+  $('l-dots').innerHTML=st.map(r=>`<span><i style="background:${STG_COL[r.stage]}"></i>${esc(r.stage)} <b>${n(r.guests)}</b></span>`).join('');
+  const rk=D.money_stages.find(r=>r.stage==='Под риском');
+  $('l-tip').innerHTML=`<b>Совет:</b> начните с ${n(rk.consent_guests)} гостей «под риском» с согласием — сейчас ${pct(rk.p_return)} таких возвращаются сами, сообщение подтолкнёт остальных. «Спящим» — бонус к визиту. На ушедших бюджет не тратим.`;
+  const cnt=new Map();for(const a of D.actions)cnt.set(a.master,(cnt.get(a.master)||0)+1);
+  const ms=[...cnt].filter(([m])=>m!=='администратор').sort((a,b)=>b[1]-a[1]).slice(0,2), adm=cnt.get('администратор');
+  $('l-masters').innerHTML=`<span style="font-size:15px;font-weight:600;margin-right:4px">Больше всего гостей под угрозой:</span>`+ms.map(([m,k],i)=>`<span class="chip risk">${esc(m)} · ${n(k)}${i?'':' '+plural(k,'гость','гостя','гостей')}</span>`).join('')+(adm?`<span class="chip">Без мастера · ${n(adm)}</span>`:'');
+  // «как считаем»
   $('l-ivh').textContent=`Обычная пауза между визитами — ${n(S.iv_median)} дней, у постоянного гостя ритм в среднем ${n(S.rhythm_median)} дней`;
   const hm=Math.max(...D.intervals.map(r=>+r.n))||1;
-  $('l-hist').innerHTML=D.intervals.map(r=>`<div class="${+r.from_day>=21&&+r.from_day<49?'on':''}" style="height:${+r.n/hm*100}%" data-t="${esc(r.bin)} дн.: ${esc(n(r.n))} пауз"></div>`).join('');
+  $('l-hist').innerHTML=D.intervals.map(r=>`<div class="${+r.from_day>=21&&+r.from_day<49?'on':''}" style="height:${+r.n/hm*100}%" data-t="${esc(r.bin)} дн.: ${esc(n(r.n))} ${plural(r.n,'пауза','паузы','пауз')}"></div>`).join('');
   const rm=Math.max(...D.rhythm_groups.map(r=>+r.guests));
   $('l-rh').innerHTML=D.rhythm_groups.map(r=>barRow(r.group,'',+r.guests,rm,n(r.guests)+' гостей')).join('');
   const calc=()=>{const R=D.return_inputs[0],up=+$('c-up').value/100,offer=$('c-offer').value,ch=$('c-ch').value;
@@ -625,44 +932,113 @@ function rLoss(){
 // ================= ВОЗВРАТ =================
 const ZH=[['В ритме','ничего не делаем'],['Просрочили','напомнить'],['Под риском','написать с предложением'],['Спят','реактивация с бонусом'],['Ушли','не тратим бюджет']];
 function rReturn(){
+  const MS=RSTG.map(s=>D.money_stages.find(r=>r.stage===s)).filter(Boolean);
+  const tot=MS.reduce((a,r)=>a+ +r.guests,0), cons=MS.reduce((a,r)=>a+ +r.consent_guests,0), mx=Math.max(...MS.map(r=>+r.guests));
+  $('r-sum').textContent=`${n(tot)} ${plural(tot,'гость пропустил','гостя пропустили','гостей пропустили')} свой срок · ${n(cons)} можно написать`;
+  $('r-bars').innerHTML=MS.map(r=>`<div class="rb"><b>${esc(r.stage)}</b><div class="tr"><div style="width:${(r.guests/mx*100).toFixed(1)}%"><div style="width:${(r.consent_guests/r.guests*100).toFixed(1)}%;background:var(--blue)"></div><div style="flex:1;background:#b8c0d6"></div></div></div><span class="v">${n(r.guests)} · сами вернутся ${pct(r.p_return)}</span></div>`).join('');
+  const cg=s=>+(MS.find(r=>r.stage===s)||{}).consent_guests||0;
+  const nx=MONN[(pd(D.days[D.days.length-1].today).getMonth()+1)%12];
+  const steps=[['Сегодня',1,'Напомнить','Просрочили · '+n(cg('Просрочили'))+' '+plural(cg('Просрочили'),'гость','гостя','гостей'),'Без скидки — просто «давно не виделись»'],['Эта неделя',1,'Предложить','Под риском · '+n(cg('Под риском'))+' '+plural(cg('Под риском'),'гость','гостя','гостей'),'Уход в подарок к стрижке'],['След. неделя',0,'Вернуть бонусом','Спят · '+n(cg('Спят'))+' '+plural(cg('Спят'),'гость','гостя','гостей'),'Бонус к визиту, один раз'],[cap(nx),0,'Проверить','Через 30 дней','Сравнить с контрольной группой, итог — на странице «Гости»']];
+  $('r-steps').innerHTML=steps.map(([w,on,t,who,how],i)=>`<div class="${on?'on':''}"><div class="hd"><b>Шаг ${i+1}</b><span class="chip${on?' new':''}">${w}</span></div><b class="ti">${t}</b><span class="w">${who}</span><span class="h">${how}</span></div>`).join('');
+  const R=D.return_inputs[0], extra=Math.round(cons*0.1);
+  $('r-est').innerHTML=`Если сообщения дадут +10 п.п. к возврату — это <b>+${n(extra)} ${plural(extra,'гость','гостя','гостей')}</b> сверх обычного и около <b>${mln(extra*R.ret_value_180d)}</b> за полгода. Оценка, проверим тестом.`;
+  // кому написать
+  let stage='Под риском',page=0,sel=null;const PER=10;
+  const rowsOf=()=>D.actions.filter(r=>r.stage===stage&&+r.consent===1);
+  const noCons=MS.reduce((a,r)=>a+(r.guests-r.consent_guests),0);
+  const seg=()=>{$('r-seg').innerHTML=RSTG.map(s=>`<button type="button" class="btn sm" data-s="${s}" aria-pressed="${s===stage}">${s} · ${n(cg(s))}</button>`).join('')+`<span class="muted" style="margin-left:4px">Только гости с согласием. Без согласия — ${n(noCons)}, им не пишем.</span>`};
+  const prev=r=>{if(!r){$('r-prev').innerHTML='<p class="muted" style="margin:0">Выберите гостя в списке.</p>';return}
+    $('r-prev').innerHTML=`<div><span class="k">Что получит гость</span><b class="nm">${esc(r.guest)}</b><span class="muted" style="display:block">${esc(r.master==='администратор'?'без мастера':r.master)} · обычно раз в ${n(r.rhythm_days)} дн.</span></div><div class="bub2">${esc(r.message)}</div><div class="chips"><span class="chip ret">${esc(r.offer)}</span>${r.idea?`<span class="chip">${esc(r.idea)}</span>`:''}${+r.consent===1?'':'<span class="chip risk">нет согласия на сообщения</span>'}</div><button type="button" class="btn pri" data-wa="${r.id}">Открыть WhatsApp с этим текстом</button><span class="muted">Текст скопируется, его можно поправить до отправки. Сообщение уйдёт с номера салона.</span>`};
+  const pages=k=>{const out=[];for(let i=0;i<k;i++){if(i<3||i===k-1||Math.abs(i-page)<=1)out.push(i);else if(out[out.length-1]!=='…')out.push('…')}return out};
+  const draw=()=>{const rows=rowsOf(),k=Math.max(1,Math.ceil(rows.length/PER));page=Math.min(page,k-1);
+    const vis=rows.slice(page*PER,page*PER+PER);
+    if(!sel||!rows.some(r=>r.id===sel))sel=vis[0]?vis[0].id:null;
+    $('r-acts').innerHTML=vis.map(r=>`<tr data-id="${r.id}" aria-selected="${r.id===sel}"><th scope="row"><span>${esc(r.guest)}</span><span class="s">${esc(r.master==='администратор'?'без мастера':r.master)} · ${esc(r.last_service)}</span></th><td>${n(r.days_since)} дн.<span class="s">обычно ${n(r.rhythm_days)}</span></td><td>${pct(r.p_return)}</td><td>${tg(r.money_at_risk)}</td><td class="c"><span class="ph">${esc(phoneOf(r))}</span><span class="bt"><button type="button" class="btn sm${r.id===sel?' pri':''}" data-wa="${r.id}">WhatsApp</button><button type="button" class="btn sm" data-ig="${r.id}">Instagram</button></span></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Никого нет.</td></tr>';
+    $('r-count').textContent=rows.length?`${page*PER+1}–${page*PER+vis.length} из ${rows.length}`:'0 из 0';
+    $('r-pages').innerHTML=`<button type="button" class="btn sm" data-p="${page-1}" aria-label="Назад" ${page?'':'disabled'}>‹</button>`+pages(k).map(i=>i==='…'?'<span class="muted">…</span>':`<button type="button" class="btn sm" data-p="${i}" aria-pressed="${i===page}">${i+1}</button>`).join('')+`<button type="button" class="btn sm" data-p="${page+1}" aria-label="Дальше" ${page<k-1?'':'disabled'}>›</button>`;
+    prev(D.actions.find(r=>r.id===sel))};
+  seg();
+  $('r-seg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;stage=b.dataset.s;page=0;sel=null;seg();draw()};
+  $('r-pages').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;sel=null;draw()};
+  const byId=id=>D.actions.find(x=>String(x.id)===String(id));
+  $('r-acts').onclick=e=>{const w=e.target.closest('[data-wa]'),g=e.target.closest('[data-ig]');
+    if(w){sendText(byId(w.dataset.wa),'wa');return}if(g){sendText(byId(g.dataset.ig));return}
+    const tr=e.target.closest('tr[data-id]');if(tr){sel=+tr.dataset.id;draw()}};
+  $('r-prev').onclick=e=>{const w=e.target.closest('[data-wa]');if(w)sendText(byId(w.dataset.wa),'wa')};
+  RET={pick:id=>{const r=D.actions.find(x=>x.id===id);if(!r)return;window.__pick=null;
+    if(RSTG.includes(r.stage)){stage=r.stage;seg()}
+    const rows=rowsOf(),i=rows.findIndex(x=>x.id===id);if(i>=0){page=Math.floor(i/PER);sel=id;draw()}else{draw();prev(r)}
+    const t=$('to-write');if(t)t.scrollIntoView({block:'start'})}};
+  draw();
+  // как считаем
   const dr=(a,b)=>b==null?'больше '+a+' дн.':(+a===0?'до '+b+' дн.':a+'–'+b+' дн.');
   let h='<div class="g"></div>'+ZH.map(([z,a],i)=>`<div class="h z${i}"><b>${z}</b>${a}</div>`).join('');
-  const groups=[...new Set(D.rhythm_ladder.map(r=>r.group))];
-  for(const g of groups){const rows=D.rhythm_ladder.filter(r=>r.group===g).sort((a,b)=>a.z-b.z);
+  for(const g of [...new Set(D.rhythm_ladder.map(r=>r.group))]){const rows=D.rhythm_ladder.filter(r=>r.group===g).sort((a,b)=>a.z-b.z);
     h+=`<div class="g">${esc(g)}<span>ритм ~${n(rows[0].rhythm_days)} дн.</span></div>`+rows.map(r=>`<div class="x z${r.z}"><b>${esc(dr(r.from_days,r.to_days))}</b><span>${r.p_return_90d==null?'мало данных':'сами вернутся '+pct(r.p_return_90d)}</span><small>сейчас ${n(r.guests_now)}</small></div>`).join('')}
   $('r-lad').innerHTML=h;
   $('r-newlead').textContent=`Сколько новичков возвращается за 90 дней, если с первого визита прошло столько дней. Второй раз приходят ${pct(D.summary[0].second_visit)} новичков.`;
   $('r-new').innerHTML=D.new_curve.map((r,i)=>`<div class="x z${i<2?2:i<4?3:4}" style="padding:9px 10px;border-radius:6px;font-size:13px"><b style="display:block">${esc(r.days_since_first)}</b>вернутся ${pct(r.p_return_90d)}</div>`).join('');
-  $('r-stages').innerHTML=D.stages.map(r=>`<tr><td>${esc(r.stage)}</td><td>${n(r.guests)}</td><td>${n(r.consent)}</td><td>${+r.value_year?tg(r.value_year):'—'}</td></tr>`).join('');
-  let stage='Под риском',only=true,shown=25;
-  const cnt=s=>(D.money_stages.find(r=>r.stage===s)||{}).guests;
-  $('r-seg').innerHTML=['Просрочили','Под риском','Спят'].map(s=>`<button type="button" class="btn sm" data-s="${s}" aria-pressed="${s===stage}">${s} · ${n(cnt(s))}</button>`).join('')+`<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="r-cons" checked style="width:20px;height:20px;accent-color:var(--blue)"> только с согласием</label>`;
-  const draw=()=>{const rows=D.actions.filter(r=>r.stage===stage&&(!only||+r.consent===1));
-    $('r-acts').innerHTML=rows.slice(0,shown).map(r=>`<tr><td>${esc(r.guest)}<span class="s">был: ${esc(r.last_service)}</span></td><td class="l">${esc(r.master)}</td><td>${n(r.days_since)} дн.<span class="s">ритм ${n(r.rhythm_days)} дн.</span></td><td>${pct(r.p_return)}</td><td>${tg(r.money_at_risk)}</td><td class="l">${esc(r.offer)}${r.idea?`<span class="s">${esc(r.idea)}</span>`:''}</td><td>${+r.consent===1?`<button type="button" class="btn sm" data-id="${r.id}">Скопировать текст</button>`:'<span class="s">нет согласия</span>'}</td></tr>`).join('');
-    $('r-count').textContent=`Показано ${Math.min(shown,rows.length)} из ${rows.length}`;$('r-more').hidden=shown>=rows.length};
-  $('r-seg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;stage=b.dataset.s;shown=25;for(const x of $('r-seg').querySelectorAll('[data-s]'))x.setAttribute('aria-pressed',String(x===b));draw()};
-  $('r-cons').onchange=e=>{only=e.target.checked;shown=25;draw()};
-  $('r-more').onclick=()=>{shown+=25;draw()};
-  $('r-acts').onclick=e=>{const b=e.target.closest('[data-id]');if(b){const r=D.actions.find(x=>String(x.id)===b.dataset.id);if(r)copy(r.message)}};
-  draw();
+  if(window.__pick)RET.pick(window.__pick);
 }
 
 // ================= ПУСТЫЕ ЧАСЫ =================
 function rHours(){
-  const lowCnt=D.heatmap.filter(r=>r.load!=null&&+r.load<0.6).length;
-  $('h-title').textContent=`${lowCnt} ${plural(lowCnt,'час','часа','часов')} в неделю загружены меньше чем на 60%`;
-  const by=new Map(D.heatmap.map(r=>[r.wd+'_'+r.h,r]));const WD=['пн','вт','ср','чт','пт','сб','вс'];
-  const col=v=>v<0.6?'#fff3dc':v<0.75?'#dbe6ff':v<0.9?'#8aa9ff':'#2f6bff';
-  let h='<div class="hh"></div>'+Array.from({length:11},(_,i)=>`<div class="hh">${10+i}</div>`).join('');
-  for(let w=0;w<7;w++){h+=`<div class="wd">${WD[w]}</div>`;for(let i=0;i<11;i++){const r=by.get(w+'_'+i),v=r&&r.load!=null?+r.load:null;
-    h+=v==null?'<div class="c">—</div>':`<div class="c${v<0.6?' low':''}" style="background:${col(v)};color:${v>=0.9?'#fff':v<0.6?'#8a5600':'#10204d'}" title="${WD[w]} ${10+i}:00 — ${pct(v)}">${pct(v)}</div>`}}
-  $('h-heat').innerHTML=h;
-  $('h-ml').innerHTML=D.masters_load.map(r=>barRow(r.master,r.grade+' · '+tg(r.revenue_per_shift)+' за смену',+r.load,1,pct(r.load),+r.load<0.8?YEL:BLUE)).join('');
-  $('h-win').innerHTML=D.windows.map(r=>`<tr><td>${esc(r.master)}</td><td>${esc(r.start)}–${esc(r.end)}<span class="s">${(r.minutes/60).toLocaleString('ru-RU')} ч</span></td><td class="l">${esc(r.invite)}</td><td>${+r.invite_money?tg(r.invite_money):'—'}</td></tr>`).join('');
+  const ML=D.masters_load.slice().sort((a,b)=>a.load-b.load), W=D.windows;
+  const freeH=W.reduce((a,w)=>a+ +w.minutes,0)/60, below=ML.filter(r=>+r.load<0.85);
+  $('h-title').textContent=`${d1(freeH)} ${plural(freeH,'свободный час','свободных часа','свободных часов')} в ${JDAY.acc} и ${below.length} ${plural(below.length,'мастер','мастера','мастеров')} ниже цели 85%`;
+  $('h-jtitle').textContent='Журнал · '+JDAY.title;
+  const hm=s=>{const [h,m]=String(s).split(':').map(Number);return h*60+(m||0)};
+  const wOf=m=>W.filter(w=>w.master===m), cOf=m=>D.cards.filter(c=>c.master===m);
+  const HRS=Array.from({length:11},(_,i)=>10+i);
+  const jr=$('h-jr');jr.style.gridTemplateColumns=`52px repeat(${ML.length},minmax(0,1fr))`;
+  let h='<div></div>'+ML.map(r=>{const fm=wOf(r.master).reduce((a,w)=>a+ +w.minutes,0)/60;
+    return `<div class="mh"><span class="av${fm?' y':''}">${esc(r.master.charAt(0))}</span><b>${esc(r.master)}</b><span class="g">${esc(r.grade)} · ${pct(r.load)}</span><span class="f${fm?' y':''}">${fm?'свободно '+d1(fm)+' ч':'всё занято'}</span></div>`}).join('');
+  for(const H of HRS){h+=`<div class="hr">${H}:00</div>`;
+    for(const r of ML){const c=cOf(r.master).find(x=>Math.floor(hm(x.time)/60)===H);
+      const w=wOf(r.master).find(x=>hm(x.start)<=H*60&&H*60<hm(x.end));
+      if(c)h+=`<div class="c rec" title="${esc(c.time)} · ${esc(c.guest)} · ${esc(c.service)}"><b>${esc(c.guest)}</b><span>${esc(c.service)}</span></div>`;
+      else if(w)h+=hm(w.start)===H*60?'<div class="c free"><b>Свободно</b></div>':'<div class="c free"><span>свободно</span></div>';
+      else h+='<div class="c busy"></div>'}}
+  jr.innerHTML=h;
+  jr.setAttribute('aria-label',`Журнал записи на ${JDAY.acc}: `+(W.length?'свободно '+ML.filter(r=>wOf(r.master).length).map(r=>'у '+nGen(r.master)+' '+wOf(r.master).map(w=>w.minutes>60?w.start+'–'+w.end:w.start).join(' и ')).join(', '):'свободных окон нет')+', остальные заняты весь день');
+  // окна
+  const WS=W.slice().sort((a,b)=>b.invite_money-a.invite_money);
+  const guests=WS.reduce((a,w)=>a+ +w.invite_count,0), money=WS.reduce((a,w)=>a+ +w.invite_money,0);
+  $('h-wsum').innerHTML=`${WS.length} ${plural(WS.length,'окно','окна','окон')} · ${d1(freeH)} ч свободно · ${guests} ${plural(guests,'гостя','гостей','гостей')} позвать, у них под угрозой <b>${mln2(money)}</b> в год`;
+  const canW=m=>D.actions.filter(a=>a.master===m&&+a.consent===1&&a.stage==='Под риском').length;
+  $('h-wins').innerHTML=WS.map(w=>{const inv=String(w.invite||'').split(/,\s*/).filter(Boolean).map(s=>{const m=s.match(/^(.*?)\s*\((.*)\)$/);return m?{name:m[1],st:m[2]}:{name:s,st:''}});
+    return `<article class="win"><div class="hd"><b>${esc(w.master)}</b><span class="chip">${d1(w.minutes/60)} ч</span></div><div class="tm">${esc(w.start)}–${esc(w.end)}</div><div class="st"><div><b>${cOf(w.master).length}</b><span>записано сегодня</span></div><div class="y"><b>+${Math.round(w.minutes/60)}</b><span>можно добавить</span></div><div class="b"><b>${canW(w.master)}</b><span>можно написать</span></div></div><ul>${inv.map(g=>`<li><span class="av">${esc(ini(g.name))}</span><div><b>${esc(g.name)}</b></div><button type="button" class="btn" data-wan="${esc(g.name)}" aria-label="WhatsApp: ${esc(g.name)}">${WA_ICON}WhatsApp</button></li>`).join('')}</ul><p class="ft">Под угрозой в год: <b>${tg(w.invite_money)}</b></p></article>`}).join('')||'<p class="muted">Свободных окон нет.</p>';
+  $('h-wins').onclick=e=>{const b=e.target.closest('[data-wan]');if(b)sendText(actByName(b.dataset.wan),'wa')};
+  // загрузка и цель
+  const add=r=>r100((0.85-r.load)*r.revenue_per_shift);
+  const sum=below.reduce((a,r)=>a+add(r),0);
+  const hl=new Map();for(const x of D.heatmap)if(x.load!=null){const a=hl.get(x.h)||[0,0];a[0]+= +x.load;a[1]++;hl.set(x.h,a)}
+  const q=[...hl].map(([h,[s,k]])=>({h:10+h,v:s/k})).sort((a,b)=>a.v-b.v).slice(0,2).sort((a,b)=>a.h-b.h);
+  const part=H=>H<13?`утро в ${H}:00`:H>=18?`вечер в ${H}:00`:`день в ${H}:00`;
+  $('h-glead').innerHTML=`${below.length} из ${ML.length} ниже цели. Догрузить до 85% — около <b style="color:var(--ink)">+${tg(sum)} в день</b>, если все на смене. Пустее всего ${q.map(x=>part(x.h)).join(' и ')}.`;
+  $('h-gl').innerHTML=`<div class="r hdr"><span>Мастер</span><span>Загрузка · черта — цель 85%</span><span></span><span>Если догрузить</span></div>`+ML.map(r=>{const ok=+r.load>=0.85;
+    return `<div class="r"><div class="lb">${esc(r.master)}<span class="s">${esc(r.grade)}</span></div><div class="gt"><div class="f" style="width:${(r.load*100).toFixed(1)}%;background:${ok?'var(--blue)':'var(--yel)'}"></div></div><b class="pc">${pct(r.load)}${ok?'':`<span class="s">−${Math.round((0.85-r.load)*100)} п.п.</span>`}</b><span class="mn">${ok?'<span class="chip ret">в цели</span>':'+'+tg(add(r))+' за смену'}</span></div>`}).join('');
 }
 
 // ================= КАРТОЧКА =================
 function rCard(){
+  const MM=D.masters_money, shTot=MM.reduce((a,r)=>a+ +r.shifts,0);
+  const stg=s=>+(D.stages.find(r=>r.stage===s)||{}).guests||0;
+  const info=MM.map(r=>{const risk=D.actions.filter(a=>a.master===r.master),sh=r.shifts/shTot;
+    const stable=Math.round(stg('В ритме')*sh),gone=Math.round(stg('Ушли')*sh);return {...r,risk,stable,gone,total:risk.length+stable+gone}}).sort((a,b)=>b.risk.length-a.risk.length);
+  let cm=info[0]&&info[0].master;
+  const drawMs=()=>{$('k-ms').innerHTML=info.map(r=>`<button type="button" data-m="${esc(r.master)}" aria-pressed="${r.master===cm}"><span class="t1"><b>${esc(r.master)}</b><span>${esc(r.grade)}</span></span><span class="t2">${n(r.total)} ${plural(r.total,'клиент','клиента','клиентов')}</span><span class="sb"><i style="width:${(r.risk.length/r.total*100).toFixed(1)}%;background:#e8950c"></i><i style="width:${(r.stable/r.total*100).toFixed(1)}%;background:#12a150"></i><i style="width:${(r.gone/r.total*100).toFixed(1)}%;background:#b8c0d6"></i></span><span class="t3"><b>${r.risk.length}</b> под угрозой · ${n(r.stable)} стабильно · ${n(r.gone)} ушли</span></button>`).join('');
+    const r=info.find(x=>x.master===cm);if(!r)return;
+    const rk=r.risk.slice().sort((a,b)=>b.money_at_risk-a.money_at_risk), cons=rk.filter(a=>+a.consent===1).length;
+    const st=D.cards.filter(c=>c.master===cm&&c.stage==='В ритме').slice(0,4);
+    $('k-cl').innerHTML=`<div class="rowcard" style="align-items:baseline"><h3 style="margin:0">Клиенты ${esc(nGen(r.master))} · ${n(r.total)}</h3><span class="muted">${esc(r.grade)} · сначала те, кого можно потерять</span></div>
+<div class="cl3"><div><div class="hd"><b style="color:#8a5600">Под угрозой · ${rk.length}</b><span class="muted">${cons} можно написать</span></div>${rk.slice(0,4).map(a=>`<div class="prow two"><div><b>${esc(a.guest)} <span class="chip risk" style="margin-left:4px">${esc(a.stage)}</span></b><span class="s2">${n(a.days_since)} дн. без визита, обычно раз в ${n(a.rhythm_days)} · ${tg(a.money_at_risk)}</span></div><button type="button" class="btn sm" data-write="${a.id}">Написать</button></div>`).join('')}${rk.length?`<a class="more" href="#return">Все ${rk.length} в «Возврате по ритму» →</a>`:''}</div>
+<div><div class="hd"><b style="color:#0b6b35">Ходят стабильно · ${n(r.stable)}</b><span class="muted">в своём ритме</span></div>${st.map(c=>`<div class="pl"><b>${esc(c.guest)}</b><span class="s2">${n(c.visit_no)}-й визит · обычно раз в ${n(c.rhythm)} дн.</span></div>`).join('')}<span class="muted" style="display:block;margin-top:10px">${st.length?'и ещё '+n(Math.max(0,r.stable-st.length)):'Все '+n(r.stable)} — ничего не делаем, просто ждём</span></div>
+<div><div class="hd"><b style="color:var(--soft)">Отвалились · ${n(r.gone)}</b><span class="muted">за год</span></div><div class="tx">Пауза больше шести ритмов — сами почти не возвращаются. Бюджет на них не тратим, можно один раз позвать на акцию.</div></div></div>
+<p class="muted" style="margin:0">Под угрозой — по данным хаба. «Стабильно» и «отвалились» по мастерам пока оценка по сменам: точные цифры придут из Altegio.</p>`};
+  $('k-ms').onclick=e=>{const b=e.target.closest('[data-m]');if(b){cm=b.dataset.m;drawMs()}};
+  drawMs();
+  // записи на день и карточка
   const ms=[...new Set(D.cards.map(r=>r.master))];
   const cnt=m=>D.cards.filter(r=>r.master===m).length;
   let cur=ms.slice().sort((a,b)=>cnt(b)-cnt(a))[0],id=null;
@@ -684,30 +1060,20 @@ const CHS=['Реклама Instagram','Реклама «в WhatsApp»','2ГИС'
 const chCol=c=>c==='Без источника'?'#b8c0d6':PAL[CHS.indexOf(c)%PAL.length];
 const paidChannels=()=>D.channels.filter(r=>+r.cac>0&&r.roi_180!=null);
 const isFast=r=>r.payback_days!=null&&+r.payback_days===0;
-const payback=r=>!(+r.cac>0)?'без расходов':r.payback_days==null?'не за полгода':+r.payback_days===0?'с первого визита':'за '+r.payback_days+' дн.';
-const chAdvice=r=>r.channel==='Без источника'?'Отмечать источник при каждой записи':!(+r.cac>0)?'Бесплатный: вывеска, фото зала в 2ГИС и картах':+r.roi_180<1?'Остановить или платить только за результат':(isFast(r)||+r.roi_180>=3)?'Масштабировать: первые деньги сюда':+r.roi_180>=2?'Растить бюджет постепенно, следить за ценой гостя':'Оптимизировать: креативы, часть бюджета в дешёвый канал';
+const CH_DO={'Рекомендация друга':'Бонус другу за рекомендацию','2ГИС':'Приоритет и фото зала в 2ГИС'};
+const chStatus=r=>(isFast(r)||+r.roi_180>=3)?['Масштабировать','g','#0b6b35','Первые деньги сюда']:+r.roi_180>=2?['Растить','b','#1e4fd6','Растить бюджет постепенно']:+r.roi_180>=1?['Оптимизировать','y','#8a5600','Менять креативы, часть бюджета — в дешёвый канал']:['Остановить','r','#b3261e','Платить только за результат или остановить'];
+const xr=v=>'×'+(+v).toLocaleString('ru-RU',{minimumFractionDigits:+v<1?2:1,maximumFractionDigits:+v<1?2:1});
 function rChannels(){
   const ms=D.money_summary[0], paid=paidChannels().sort((a,b)=>b.roi_180-a.roi_180);
-  const best=paid[0],worst=paid[paid.length-1];
-  $('ch-title').textContent=`${best.channel} окупается в ${(+best.roi_180).toLocaleString('ru-RU',{maximumFractionDigits:1})} раза, ${worst.channel} — не окупаются за полгода`;
-  $('ch-lead').innerHTML=`Новый гость стоит в среднем <b>${tg(ms.cac_all)}</b>, реклама — <b>${tys(ms.ads_month)}</b> в месяц. Окупаемость считаем по марже, а не по выручке: с визита за <b>${tg(ms.check_visit)}</b> салону после мастера и материалов остаётся <b>${tg(ms.margin_visit)}</b>.`;
-  const max=Math.max(...paid.map(r=>Math.max(+r.cac,+r.margin_180)));
-  const rx=r=>(+r.roi_180).toLocaleString('ru-RU',{maximumFractionDigits:1});
-  $('ch-bars').innerHTML=paid.map(r=>`<div class="chb"><div class="chn">${esc(r.channel)}<span>окупается в ${rx(r)} раза</span></div>${barRow('цена гостя','',+r.cac,max,tg(r.cac),'#b8c0d6')}${barRow('маржа 180 дн.','',+r.margin_180,max,tg(r.margin_180),+r.roi_180<1.2?RED:BLUE)}</div>`).join('');
-  const g=D.channels.reduce((a,r)=>a+ +r.new_guests,0),s=D.channels.reduce((a,r)=>a+ +r.spend,0);
-  donut($('ch-pie'),D.channels.map(r=>({label:r.channel,value:+r.new_guests,color:chCol(r.channel),legend:pct(r.new_guests/g),sub:+r.spend?pct(r.spend/s)+' расходов':'без расходов'})),{big:n(g),small:'новых гостей',aria:'Доли каналов среди новых гостей'});
-  const out=[];
-  for(const r of paid.filter(x=>+x.roi_180<1))out.push(`${esc(r.channel)} не окупаются за полгода: гость стоит <b>${tg(r.cac)}</b>, а приносит <b>${tg(r.margin_180)}</b> маржи. Платить только за результат — промокод на первый визит — или остановить.`);
-  const fast=paid.filter(isFast);
-  if(fast.length)out.push(`${fast.map(x=>esc(x.channel)).join(' и ')} окупаются с первого визита, и гости из них чаще возвращаются: ${fast.map(x=>`<b>${pct(x.second_visit)}</b>`).join(' и ')} приходят второй раз. Сюда первые деньги: бонус другу за рекомендацию, приоритет и фото в 2ГИС.`);
-  const big=paid.slice().sort((a,b)=>b.spend-a.spend)[0];
-  const cheap=paid.filter(x=>x!==big&&+x.roi_180>=1&&!isFast(x)&&+x.cac<+big.cac).sort((a,b)=>a.cac-b.cac)[0];
-  if(big&&+big.payback_days>0)out.push(`${esc(big.channel)} — самый большой расход, <b>${tys(big.spend)}</b>, а окупается только за ${big.payback_days} дн.${cheap?` Менять креативы и переносить часть бюджета в канал ${esc(cheap.channel)}: там гость стоит <b>${tg(cheap.cac)}</b> вместо <b>${tg(big.cac)}</b>.`:''}`);
-  out.push(`У <b>${pct(ms.unknown_share)}</b> новичков источник не отмечен, и цена гостя в платных каналах из-за этого завышена. Первое действие — администратор отмечает источник при каждой записи.`);
-  $('ch-find').innerHTML=out.map(x=>`<li>${x}</li>`).join('');
-  $('ch-rows').innerHTML=D.channels.map(r=>{const cl=+r.net<0?'neg':(+r.spend>0&&+r.net<+r.spend*0.5?'warn':'pos');
-    return `<tr><td>${esc(r.channel)}</td><td>${n(r.new_guests)}</td><td>${+r.spend?tg(r.spend):'—'}</td><td>${tg(r.revenue_total)}</td><td>${r.drr==null?'—':pct(r.drr)}</td><td class="${cl}">${+r.net>0?'+':''}${tg(r.net)}</td><td>${payback(r)}</td><td class="adv">${chAdvice(r)}</td></tr>`}).join('');
-  $('ch-note').textContent=`Выручка с гостей — всё, что новички канала принесли с первого визита по 13 декабря. «Расходы к выручке» — сколько тенге рекламы на каждые 100 тенге этой выручки. «Итог канала» — маржа с этих гостей минус расходы на канал. У гостей последних месяцев история короче, поэтому итог у недавних кампаний пока занижен. У ${pct(ms.unknown_share)} новичков источник не отмечен.`;
+  const roi=paid.reduce((a,r)=>a+r.margin_180*r.new_guests,0)/(paid.reduce((a,r)=>a+ +r.spend,0)||1);
+  const k=(l,v,s)=>`<div class="kpi"><span>${l}</span><b>${v}</b><span>${s}</span></div>`;
+  $('ch-kpis').innerHTML=k('Реклама в месяц',tys(ms.ads_month),pct(ms.ads_share)+' выручки')+k('Новых гостей в месяц',n(ms.new_month),'из всех каналов')+k('Цена нового гостя',tg(ms.cac_all),'в среднем')+k('Окупаемость рекламы',xr(roi),'маржа за полгода к расходам');
+  const mx=Math.max(...paid.map(r=>+r.roi_180));
+  $('ch-rows').innerHTML=paid.map(r=>{const [s,c,col,todo]=chStatus(r);
+    return `<tr><th scope="row">${esc(r.channel)}</th><td class="l2"><span class="chip st-${c}">${s}</span></td><td>${tys(r.spend)}</td><td>${n(r.new_guests)}</td><td>${tg(r.cac)}</td><td><div class="roi"><div><div style="width:${Math.max(4,r.roi_180/mx*100).toFixed(0)}%;background:${col}"></div></div><b>${xr(r.roi_180)}</b></div></td><td class="w">${esc(CH_DO[r.channel]||todo)}</td></tr>`}).join('');
+  const g=D.channels.reduce((a,r)=>a+ +r.new_guests,0), st=D.channels.find(r=>r.channel==='С улицы'), un=D.channels.find(r=>r.channel==='Без источника');
+  $('ch-free').innerHTML=`<b>Бесплатно:</b> ${st?'с улицы — '+n(st.new_guests)+' '+plural(st.new_guests,'гость','гостя','гостей'):''}${un?' · без источника — '+n(un.new_guests)+' ('+pct(un.new_guests/g)+' новичков)':''}`;
+  $('ch-note').textContent=`Цена гостя — расходы на канал, делённые на новых гостей из него. Окупаемость — маржа, которую новый гость приносит за первые 180 дней, к цене гостя: ×1 — в ноль. Маржа с визита — ${tg(ms.margin_visit)} при среднем чеке ${tg(ms.check_visit)}. У гостей последних месяцев история короче, поэтому окупаемость недавних кампаний пока занижена. У ${pct(ms.unknown_share)} новичков источник не отмечен, из-за этого цена гостя в платных каналах завышена.`;
 }
 
 // ================= РАСХОДЫ =================
@@ -721,8 +1087,8 @@ function rExpenses(){
   const {rev,rows}=expTotal(),sh=a=>(rows.find(r=>r.article===a)||{}).share;
   $('e-title').textContent=`Из выручки ${pct(sh('ФОТ мастеров'))} уходит мастерам, салону остаётся ${pct(sh('Остаётся салону'))}`;
   $('e-lead').innerHTML=`Аренда — <b>${pct(sh('Аренда'))}</b>, реклама — <b>${pct(sh('Реклама'))}</b>. Аренду и ФОТ быстро не сдвинуть, поэтому главные деньги — в загрузке мастеров и в том, за какие каналы мы платим.`;
-  const big=rows.filter(r=>r.share>=0.02||r.article==='Остаётся салону'),small=rows.filter(r=>!(r.share>=0.02||r.article==='Остаётся салону'));
-  const pie=big.slice();if(small.length)pie.splice(pie.length-1,0,{article:'Прочие постоянные',amount:small.reduce((a,r)=>a+r.amount,0),share:small.reduce((a,r)=>a+r.share,0)});
+  const bigR=rows.filter(r=>r.share>=0.02||r.article==='Остаётся салону'),small=rows.filter(r=>!(r.share>=0.02||r.article==='Остаётся салону'));
+  const pie=bigR.slice();if(small.length)pie.splice(pie.length-1,0,{article:'Прочие постоянные',amount:small.reduce((a,r)=>a+r.amount,0),share:small.reduce((a,r)=>a+r.share,0)});
   donut($('e-pie'),pie.map((r,i)=>({label:r.article,value:Math.max(r.amount,0),color:r.article==='Остаётся салону'?TEAL:r.article==='Прочие постоянные'?'#b8c0d6':[BLUE,'#8aa9ff',YEL,RED,'#4d5b8a','#f2928c','#c9d3f5'][i%7],legend:pct(r.share),sub:mln(r.amount)})),{big:mln(rev).replace(' ₸',''),small:'выручка за год',aria:'Куда уходит выручка'});
   const ms=D.money_summary[0],inP=new Set(D.pnl_months.map(r=>r.month)),paid=paidChannels();
   const lev=[{l:'Заполнить 10% пустого времени мастеров',a:ms.empty_cost_3m/3*0.1,h:'Гости по ритму в окна из «Пустых часов», акции на будние дни'}];
@@ -731,24 +1097,48 @@ function rExpenses(){
   const bg=paid.slice().sort((a,b)=>b.spend-a.spend)[0],ch=paid.filter(r=>r!==bg&&!isFast(r)&&+r.cac<+bg.cac).sort((a,b)=>a.cac-b.cac)[0];
   if(bg&&ch){const B=D.channel_months.filter(r=>inP.has(r.month)&&r.channel===bg.channel).reduce((x,r)=>x+ +r.spend,0)/12*0.2;lev.push({l:`Перенести 20% бюджета с канала ${bg.channel} на ${ch.channel}`,a:(B/ch.cac-B/bg.cac)*ch.margin_180,h:'Та же сумма даёт больше гостей, если цена гостя не вырастет. Проверить на месяце теста'})}
   lev.push({l:'ФОТ мастеров',a:null,h:'Самая большая статья. Рычаг — шкала: процент растёт, когда мастер выполняет план'},{l:'Товары и уход',a:null,h:'Продаются мало. Подсказка мастеру в карточке гостя: кому что предложить'});
-  $('e-lev').innerHTML=lev.map(r=>`<tr><td>${esc(r.l)}</td><td class="num"><b>${r.a==null?'—':'+'+tys(r.a)}</b></td><td class="l">${esc(r.h)}</td></tr>`).join('');
-  $('e-months').innerHTML=D.pnl_months.map(r=>`<tr><td>${mon(r.month)}</td>${['revenue','expenses','fot','ads','profit'].map(f=>`<td>${mln(r[f])}</td>`).join('')}</tr>`).join('');
+  $('e-lev').innerHTML=lev.map(r=>`<tr><td data-l="Рычаг">${esc(r.l)}</td><td class="num" data-l="Маржа в месяц"><b>${r.a==null?'—':'+'+tys(r.a)}</b></td><td class="l" data-l="Как">${esc(r.h)}</td></tr>`).join('');
+  // график по месяцам
+  const P=D.pnl_months, mxv=Math.ceil(Math.max(...P.map(r=>+r.revenue))/5e6)*5e6||5e6;
+  const X0=56,X1=1050,Y0=266,Y1=16,gw=(X1-X0)/P.length,y=v=>Y0-(v/mxv)*(Y0-Y1),bw=gw*0.3;
+  let svg='';for(let v=0;v<=mxv;v+=5e6)svg+=`<line x1="${X0}" x2="${X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#e3e6ee" stroke-width="1"/><text x="48" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#5d6377">${v?d1(v/1e6)+' млн':'0'}</text>`;
+  const pts=[];
+  P.forEach((r,i)=>{const x=X0+gw*i,c=x+gw/2,[yy,mm]=String(r.month).split('-').map(Number),lab=MON[mm-1]+(i===0||mm===1?' ’'+String(yy).slice(2):'');
+    svg+=`<rect x="${(c-bw-2).toFixed(1)}" y="${y(r.revenue).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y0-y(r.revenue)).toFixed(1)}" rx="3" fill="#2f6bff"><title>${MON[mm-1]}: выручка ${mln(r.revenue)}</title></rect><rect x="${(c+2).toFixed(1)}" y="${y(Math.max(0,r.profit)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y0-y(Math.max(0,r.profit))).toFixed(1)}" rx="3" fill="#12a150"><title>${MON[mm-1]}: остаётся ${mln(r.profit)}</title></rect><text x="${c.toFixed(1)}" y="288" text-anchor="middle" font-size="12" fill="#5d6377">${lab}</text>`;
+    pts.push([c,y(r.expenses),MON[mm-1],r.expenses])});
+  svg+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#e8950c" stroke-width="2.5" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#fff" stroke="#e8950c" stroke-width="2"><title>${p[2]}: расходы ${mln(p[3])}</title></circle>`).join('');
+  $('e-chart').innerHTML=`<svg viewBox="0 0 1060 300" role="img" aria-label="Выручка, остаток салону и расходы по месяцам">${svg}</svg>`;
+  const mo=s=>{const [yy,mm]=String(s).split('-').map(Number);return {m:mm-1,y:yy}},f=mo(P[0].month),l=mo(P[P.length-1].month);
+  $('e-mtitle').textContent=`По месяцам · ${MONN[f.m]} ${f.y} — ${MONN[l.m]} ${l.y}`;
+  const b=P.slice().sort((a,c)=>c.revenue-a.revenue)[0],w=P.slice().sort((a,c)=>a.revenue-c.revenue)[0];
+  $('e-best').innerHTML=`Лучший месяц — <b>${MONN[mo(b.month).m]}</b>: выручка ${mln(b.revenue)}, салону осталось ${mln(b.profit)}. Слабее всех — <b>${MONN[mo(w.month).m]}</b>: ${mln(w.revenue)} и ${mln(w.profit)}.`;
 }
 
 // ================= МАСТЕРА =================
 function rMasters(){
-  const ms=D.masters_money,tm=ms.reduce((a,r)=>a+ +r.margin,0),tsh=ms.reduce((a,r)=>a+ +r.shifts,0),avg=ms.reduce((a,r)=>a+ +r.load,0)/ms.length;
-  const byE=ms.slice().sort((a,b)=>b.empty_cost-a.empty_cost),low=ms.slice().sort((a,b)=>a.load-b.load)[0];
-  const hi=ms.slice().sort((a,b)=>b.margin_shift-a.margin_shift)[0],lo=ms.slice().sort((a,b)=>a.margin_shift-b.margin_shift)[0];
+  const ms=D.masters_money, avg=ms.reduce((a,r)=>a+ +r.load,0)/ms.length;
+  const byE=ms.slice().sort((a,b)=>b.empty_cost-a.empty_cost), top=byE.slice(0,2).map(r=>r.master);
   const empty=D.money_summary[0].empty_cost_3m;
-  $('m-title').textContent=`Пустое время мастеров за 3 месяца — ${mln(empty)} маржи`;
-  $('m-lead').innerHTML=`Столько салон заработал бы, если бы заполнил всё свободное время по средней марже мастера за минуту. Маржа — выручка мастера минус его процент, материалы и себестоимость товаров. Последние 3 полных месяца.`;
-  donut($('m-pie'),ms.map((r,i)=>({label:r.master,value:+r.margin,color:PAL[i%PAL.length],legend:pct(r.margin/tm),sub:pct(r.shifts/tsh)+' смен'})),{big:mln(tm).replace(' ₸',''),small:'маржа за 3 мес.',aria:'Доля мастеров в марже'});
-  $('m-find').innerHTML=[`Дороже всего простаивают ${esc(byE[0].master)} и ${esc(byE[1].master)}: их пустое время — <b>${tys(byE[0].empty_cost)}</b> и <b>${tys(byE[1].empty_cost)}</b> маржи за 3 месяца. Их окна заполнять гостями по ритму первыми.`,`Самая низкая загрузка — ${esc(low.master)}, <b>${pct(low.load)}</b>. Отдавать ему новичков из онлайн-записи и гостей из «кому написать».`,`Маржа за смену: ${esc(hi.master)} — <b>${tg(hi.margin_shift)}</b>, ${esc(lo.master)} — <b>${tg(lo.margin_shift)}</b>. Часть разрыва — прайс по грейду, остальное закрывает чек: уход и товары через подсказки в карточке гостя.`].map(x=>`<li>${x}</li>`).join('');
-  const top=byE.slice(0,2).map(r=>r.master);
+  $('m-title').textContent=`Простой мастеров за 3 месяца — ${mln(empty)} маржи`;
+  $('m-main').innerHTML=`<b>Главное:</b> заполнить окна ${top.map(nGen).join(' и ')} — их простой самый дорогой, ${mln(byE[0].empty_cost+byE[1].empty_cost)} за 3 месяца. Чёрная черта на полосе — цель 85%.`;
+  const chip=r=>top.includes(r.master)?['Дорогой простой','r']:+r.load<avg?['Мало записей','y']:+r.load>=avg+0.03?['Почти полный','g']:['Норма','n'];
+  $('m-cards').innerHTML=byE.map(r=>{const [t,c]=chip(r),hot=top.includes(r.master);
+    return `<div class="card"><div class="hd"><div><b>${esc(r.master)}</b><span>${esc(r.grade)}</span></div><span class="chip st-${c}">${t}</span></div><div><div class="ld"><span>Загрузка</span><b>${pct(r.load)}</b></div><div class="tr"><div style="width:${Math.round(r.load*100)}%;background:${+r.load<0.75?'#e8950c':'#2f6bff'}"></div><i></i></div></div><div class="nb"><div>Маржа за смену<b>${tg(r.margin_shift)}</b></div><div>Простой<b class="${hot?'r':''}">${big(r.empty_cost)}</b></div></div></div>`}).join('');
   const adv=r=>+r.load<avg-0.03?'Загрузка ниже салона: отдавать ему новичков и гостей из «кому написать»':top.includes(r.master)?'Самое дорогое пустое время: его окна заполнять первыми':+r.load>avg+0.02?'Почти полный: поднять цену или отдать часть потока младшим':r.grade==='Junior'?'Растить чек: уход и товары через карточку гостя':'Держать: загрузка и маржа на уровне салона';
-  $('m-rows').innerHTML=ms.map(r=>`<tr><td>${esc(r.master)}<span class="s">${esc(r.grade)}</span></td><td>${n(r.shifts)}</td><td>${tys(r.revenue)}</td><td>${tys(r.margin)}</td><td>${tg(r.margin_shift)}</td><td>${pct(r.load)}</td><td>${tys(r.empty_cost)}</td><td class="adv">${esc(adv(r))}</td></tr>`).join('');
+  $('m-rows').innerHTML=ms.map(r=>`<tr><td data-l="Мастер">${esc(r.master)}<span class="s">${esc(r.grade)}</span></td><td data-l="Смен">${n(r.shifts)}</td><td data-l="Выручка">${tys(r.revenue)}</td><td data-l="Маржа">${tys(r.margin)}</td><td data-l="Маржа за смену">${tg(r.margin_shift)}</td><td data-l="Загрузка">${pct(r.load)}</td><td data-l="Пустое время в марже">${tys(r.empty_cost)}</td><td class="adv" data-l="Что делаем">${esc(adv(r))}</td></tr>`).join('');
+  $('m-lead').textContent='Простой — столько салон заработал бы, если бы заполнил всё свободное время по средней марже мастера за минуту. Маржа — выручка мастера минус его процент, материалы и себестоимость товаров. Последние 3 полных месяца. Метка «Мало записей» — загрузка ниже средней по салону, «Почти полный» — на 3 п.п. выше средней.';
 }
+
+// ================= МЕНЮ НА ТЕЛЕФОНЕ =================
+const MNAV=(()=>{const nav=document.querySelector('.side .nav'),m=document.createElement('div');m.className='mnav';nav.after(m);
+  const G=[];for(const el of nav.children){if(el.tagName==='A')G.push({name:el.textContent.trim(),links:[el]});else if(el.tagName==='DETAILS')G.push({name:el.querySelector('summary').textContent.trim(),links:[...el.querySelectorAll('a')]})}
+  let sel=null;
+  const draw=()=>{const cur=location.hash||'#today';
+    m.innerHTML='<nav class="r" aria-label="Разделы">'+G.map((g,i)=>g.links.length===1?`<a href="${g.links[0].getAttribute('href')}"${g.links[0].getAttribute('href')===cur?' aria-current="page"':''}>${esc(g.name)}</a>`:`<button type="button" data-g="${i}" aria-expanded="${i===sel}">${esc(g.name)}</button>`).join('')+'</nav>'
+      +(sel!=null&&G[sel].links.length>1?'<div class="r r2">'+G[sel].links.map(a=>`<a href="${a.getAttribute('href')}"${a.getAttribute('href')===cur?' aria-current="page"':''}>${a.innerHTML}</a>`).join('')+'</div>':'')};
+  m.onclick=e=>{const b=e.target.closest('[data-g]');if(b){sel=+b.dataset.g===sel?null:+b.dataset.g;draw()}};
+  return {sync:p=>{const i=G.findIndex(g=>g.links.some(a=>a.getAttribute('href')==='#'+p));sel=G[i]&&G[i].links.length>1?i:null;draw()}};
+})();
 
 // ================= СВОДКА =================
 let authed=false;
@@ -953,6 +1343,8 @@ function route(){
   let p=(location.hash||'').slice(1);if(p==='to-write')p='return';if(!PAGES[p])p='today';
   for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
   for(const a of document.querySelectorAll('.nav a'))a.toggleAttribute('aria-current',false),a.getAttribute('href')==='#'+p&&a.setAttribute('aria-current','page');
+  for(const d of document.querySelectorAll('.nav details'))d.open=!!d.querySelector('a[aria-current=page]');
+  MNAV.sync(p);
   if(D&&!done[p]){try{PAGES[p]();done[p]=1}catch(e){console.error(e)}}
   if((location.hash||'')==='#to-write'){const t=$('to-write');if(t)t.scrollIntoView()}else window.scrollTo(0,0);
 }
