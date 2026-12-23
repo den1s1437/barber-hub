@@ -150,8 +150,11 @@ async function captions(c: Any): Promise<{ list: string[]; by: string }> {
       if (list.length) return { list, by: "ИИ (" + AI.model + ")" };
     } catch (e) { console.error("captions", e); }
   }
-  const svc = c.caption || "Стрижка";
-  return { by: "шаблоны (ИИ не подключён)", list: [base, `${svc} от ${c.author || "мастера"}. Сделали — показываем. Записывайся, пока есть окна на неделе.`, `Как тебе такой результат? ${svc} — запись по ссылке в профиле.`] };
+  // без ИИ: 3 случайных шаблона из банка (правится в хабе, через строку ---)
+  const bank = String(await tpl("social_caption_bank", { service: c.caption || "Стрижка", author: c.author || "мастер" })).split(/\n\s*-{3,}\s*\n/).map((x) => x.trim()).filter((x) => x && x !== "social_caption_bank");
+  for (let i = bank.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bank[i], bank[j]] = [bank[j], bank[i]]; }
+  const list = bank.length ? bank.slice(0, 3) : [base];
+  return { by: `шаблоны: 3 случайных из ${bank.length || 1} (ИИ не подключён)`, list };
 }
 
 async function startRender(c: Any, chat?: string) {
