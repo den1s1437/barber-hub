@@ -235,12 +235,6 @@ td.adv{text-align:left;min-width:24ch}
 .phone .kb span{background:#182533;border-radius:8px;text-align:center;padding:8px;font-size:13px;font-weight:600;color:#6ab3f3}
 .phone .empty{color:#8fa3b8;text-align:center;padding:40px 10px}
 
-.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px}
-.soon .card{display:flex;flex-direction:column;gap:10px}
-.soon ol{margin:0;padding-inline-start:20px;font-size:14px}
-.soon li{margin-bottom:4px}
-.soon .when{color:var(--blue);font-weight:600;font-size:13px;margin:0}
-.soon .muted{margin:0}
 
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
 .st3{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
@@ -249,7 +243,6 @@ td.adv{text-align:left;min-width:24ch}
 .st3 dt{font-weight:600;font-size:12px;padding-top:2px}
 .st3 dd{margin:0}
 .st3 .d{color:var(--teal)}.st3 .n{color:var(--blue)}.st3 .w{color:var(--yel)}
-.soon .when{margin-top:auto}
 .alt{background:var(--pane);border-radius:16px;padding:16px 20px;box-shadow:var(--sh);margin-bottom:16px;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
 .alt b{font-weight:600}
 .ib-split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
@@ -540,7 +533,6 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <a href="#summary">Утренняя сводка</a>
 <a href="#social">Соцсети и отзывы <i>тест</i></a>
 <a href="#flow">Как работают ролики <i>демо</i></a>
-<a href="#soon">Что ещё строим</a>
 </details>
 </nav>
 <p class="note"><a href="#" id="logout" hidden>Выйти</a> Все гости, мастера и цифры выдуманы: это синтетическая база тестового салона. Настоящий Altegio подключим после токена.</p>
@@ -851,17 +843,6 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <p class="st" id="fl-vst"></p></section>
 <section class="blk"><h2>Чтобы заработало по-настоящему</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7"><li><b>Тестовые Instagram и Threads.</b> Заводим отдельный профессиональный Instagram (Threads создаётся из него). Аккаунты создаёте вы.</li><li><b>Приложение Meta.</b> Подключаем к нему тестовый Instagram и Threads, получаем ключи и кладём их в настройки функций — код не меняется.</li><li><b>Тестовый режим публикации.</b> Включаем, чтобы демо-ролики уходили в тестовые аккаунты. Для салона потом меняем ключи на боевые.</li><li><b>Монтаж (по желанию).</b> Аккаунт Creatomate и шаблон бренда: обрезка 9:16, титры, логотип. Без него публикуется исходник.</li><li><b>Ключ ИИ (по желанию).</b> Подписи пишет ИИ голосом салона, а не шаблоны. Около 1 ₸ за ролик.</li></ol></div></section>
 <p class="st" id="fl-st"></p>
-</div>
-</section>
-<section class="page" id="p-soon" hidden>
-<div class="top"><span>Каналы связи</span></div>
-<h1>Что ещё строим</h1>
-<p class="lead">В каждой карточке — как блок работает и на чём мы остановились. Обновлено 23 декабря.</p>
-<div class="alt"><span class="chip risk">Altegio</span><span><b>Ключи получили 18 декабря, но ещё не проверили.</b> Это ключи приложения для нового API v3, неизвестно, к какой точке они подключены и какие права у них есть. Отсюда до Altegio не достучаться: нужно, чтобы владелец ответил на вопросы или чтобы мы проверили ключи одной командой. Пока работаем на синтетике.</span></div>
-<div class="soon">
-<div class="card"><h2>Бот входящих</h2><p class="muted" style="margin:0">Боль 02: заявки в WhatsApp и директе теряются, пока администратор занят.</p><ol><li>Гость пишет в WhatsApp или директ.</li><li>Бот понимает: записаться, перенести, отменить, цена, вопрос.</li><li>Берёт окна из Altegio, предлагает 2–3, создаёт запись.</li><li>Непонятное и жалобы — администратору в Telegram.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. 23 декабря собран WhatsApp-канал: тот же бот, кнопки и списки WhatsApp, статусы «доставлено / прочитано», ответы администратора с телефона попадают в ленту. Весь сценарий записи прогнан на тестовом номере без отправки. На странице <a href="#inbox">«Входящие»</a> видно, кто ведёт каждый диалог и кто ждёт ответа дольше 15 минут.</dd><dt class="n">Дальше</dt><dd>Подключить номер в Meta и прогнать вживую. Ответ администратора прямо из хаба.</dd><dt class="w">Ждёт</dt><dd>Приложение и номер в Meta, живое расписание из Altegio.</dd></dl></div><p class="when">WhatsApp собран 23 декабря, ждёт номер Meta</p></div>
-<div class="card"><h2>Соцсети и ролики</h2><p class="muted" style="margin:0">Боль 01: Instagram ведётся урывками, роликов мало.</p><ol><li>Мастер снимает по чек-листу и шлёт видео боту.</li><li>Ролик собирается по шаблону бренда в Creatomate.</li><li>Владелец жмёт «Опубликовать» в Telegram.</li><li>Ролик выходит в Instagram и Threads по расписанию.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>23 декабря собран весь путь: видео от мастера в Telegram, проверка формата, одобрение владельцем, монтаж, публикация Reels в Instagram и видео в Threads по слотам. Директ Instagram идёт в того же бота записи, комментарии разбираются: спам скрывается, негатив — владельцу, на вопросы — ответ в директ. Просьбы об отзывах в 2ГИС и Google после визита. Всё видно на странице <a href="#social">«Соцсети и отзывы»</a>.</dd><dt class="n">Дальше</dt><dd>Шаблон бренда в Creatomate, прогон на тестовом Instagram.</dd><dt class="w">Ждёт</dt><dd>Приложение Meta с Instagram и Threads, аккаунт Creatomate, ссылки на 2ГИС и Google.</dd></dl></div><p class="when">Собрано 23 декабря, ждёт подключения аккаунтов</p></div>
-<div class="card"><h2>A/B-тесты</h2><p class="muted" style="margin:0">Боль 08: непонятно, работают ли сообщения и скидки.</p><ol><li>Гости делятся на тест и контроль.</li><li>Тесту — сообщение или оффер, контролю — ничего.</li><li>Через 14–30 дней сравниваем возврат и деньги.</li><li>В отчёте — эффект в тенге и стоит ли продолжать.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>В базе заведены гости, эксперименты и деление на тест и контроль.</dd><dt class="n">Дальше</dt><dd>Отчёт: возврат и деньги в тесте против контроля через 14–30 дней.</dd><dt class="w">Ждёт</dt><dd>Первые сообщения гостям через WhatsApp.</dd></dl></div><p class="when">Нужен до первых сообщений гостям</p></div>
 </div>
 </section>
 
@@ -1543,7 +1524,7 @@ ${acts?`<div class="acts">${acts}</div>`:''}${capsH}
 }
 
 // ================= РОУТИНГ =================
-const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,flow:rFlow,soon:()=>{}};
+const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,flow:rFlow};
 function route(){
   let p=(location.hash||'').slice(1);if(p==='to-write')p='return';if(!PAGES[p])p='today';
   for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
