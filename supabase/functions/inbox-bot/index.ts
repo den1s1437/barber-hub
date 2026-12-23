@@ -1,8 +1,9 @@
 // Бот входящих барбершопа (тест на синтетическом расписании).
-// Вход: обновление Telegram, пересланное из barber-summary, сообщение WhatsApp из wa-webhook или тестовый запрос {source:"test"}.
+// Вход: обновление Telegram (из barber-summary), сообщение WhatsApp (из wa-webhook) или Instagram (из ig-webhook), тестовый запрос {source:"test"}.
 // Всё, что про деньги и время (окна, цены, записи), считает база; модель только разбирает свободный текст.
 import { db, tg, modelEnabled, callModel } from "./env.ts";
 import { waPayloads, waSend } from "./wa.ts";
+import { igPayload, igSend } from "./ig.ts";
 
 type Btn = { text: string; data: string };
 type Out = { text: string; buttons?: Btn[][] };
@@ -150,11 +151,12 @@ type Ctx = { channel: string; chat: string; name: string; test: boolean; outs: {
 async function send(c: Ctx, o: Out, dir: "out" | "admin" = "out", to = c.chat) {
   const meta: Record<string, unknown> | null = o.buttons ? { buttons: o.buttons.flat().map((b) => b.text) } : null;
   const row = { chat_id: c.chat, channel: c.channel, dir, actor: dir === "out" ? "bot" : "system", text: o.text, meta } as Record<string, unknown>;
-  // WhatsApp: ответ гостю уходит через Cloud API, админам — в Telegram, как раньше
-  if (c.channel === "whatsapp" && dir === "out") {
-    c.outs.push({ to, text: o.text, buttons: o.buttons, wa: waPayloads(to, o.text, o.buttons) } as Ctx["outs"][number]);
+  // WhatsApp и Instagram: ответ гостю уходит через API Meta, админам — в Telegram, как раньше
+  if ((c.channel === "whatsapp" || c.channel === "instagram") && dir === "out") {
+    const wa = c.channel === "whatsapp";
+    c.outs.push({ to, text: o.text, buttons: o.buttons, wa: wa ? waPayloads(to, o.text, o.buttons) : igPayload(to, o.text, o.buttons) } as Ctx["outs"][number]);
     if (!c.test) {
-      const r = await waSend(to, o.text, o.buttons);
+      const r = wa ? await waSend(to, o.text, o.buttons) : await igSend(to, o.text, o.buttons);
       row.ext_id = r.id ?? null; row.status = r.id ? "sent" : "failed"; row.status_at = new Date().toISOString();
       if (r.error) row.meta = { ...(meta ?? {}), error: r.error };
     }
@@ -164,7 +166,7 @@ async function send(c: Ctx, o: Out, dir: "out" | "admin" = "out", to = c.chat) {
   c.outs.push({ to, text: o.text, buttons: o.buttons });
   await db.from("inbox_messages").insert(row);
   if (c.test) return;
-  if (c.channel === "telegram" || (c.channel === "whatsapp" && dir === "admin")) {
+  if (c.channel === "telegram" || dir === "admin") {
     await tg("sendMessage", { chat_id: to, text: o.text, reply_markup: o.buttons ? { inline_keyboard: o.buttons.map((row) => row.map((b) => ({ text: b.text, callback_data: b.data }))) } : undefined });
   }
 }
@@ -435,11 +437,12 @@ Deno.serve(async (req) => {
       await handle(c, { text: body.text, data: body.data });
       return Response.json({ ok: true, outs: c.outs });
     }
-    // WhatsApp: сообщение, пересланное из wa-webhook (подпись Meta проверена там). dry=true — ничего не отправлять, только показать ответ
-    if (body.source === "whatsapp") {
+    // WhatsApp и Instagram: сообщение, пересланное из wa-webhook / ig-webhook (подпись Meta проверена там). dry=true — ничего не отправлять, только показать ответ
+    if (body.source === "whatsapp" || body.source === "instagram") {
       const m = body.msg ?? {};
-      if (!m.from || !/^\d{6,16}$/.test(String(m.from))) return Response.json({ ok: false, error: "bad from" }, { status: 400 });
-      const c: Ctx = { channel: "whatsapp", chat: String(m.from), name: m.name ?? "", test: !!body.dry, outs: [] };
+      const re = body.source === "whatsapp" ? /^\d{6,16}$/ : /^\d{5,25}$/;
+      if (!m.from || !re.test(String(m.from))) return Response.json({ ok: false, error: "bad from" }, { status: 400 });
+      const c: Ctx = { channel: body.source, chat: String(m.from), name: m.name ?? "", test: !!body.dry, outs: [] };
       if (body.reset && body.dry) {
         await db.from("sal_bookings").update({ status: "cancelled" }).eq("chat_id", c.chat).eq("status", "booked");
         await db.from("inbox_dialogs").delete().eq("chat_id", c.chat);

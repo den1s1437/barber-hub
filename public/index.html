@@ -247,7 +247,12 @@ td.adv{text-align:left;min-width:24ch}
 .ib-now-h b{font-size:18px}.ib-now-h b.bad{color:#b42318}.ib-now-h b.okc{color:#0b6b35}.ib-now-h span{color:var(--soft);font-size:14px}
 .ib-now-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
 .ib-now-g div{display:flex;flex-direction:column;gap:2px;min-width:0}.ib-now-g span{font-size:12px;color:var(--soft)}.ib-now-g b{font-size:16px}
-#ib-board tr[data-c]{cursor:pointer}#ib-board tr.late td{background:#fff1f0}
+#ib-board tr[data-c]{cursor:pointer}
+.conn{display:flex;flex-wrap:wrap;gap:8px}.conn .chip.on{background:#e3f4ea;color:#0b6b35}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps4 li{background:var(--pane2);border-radius:12px;padding:12px 14px;font-size:14px;counter-increment:s}.steps4 li::before{content:counter(s);display:block;font-weight:700;color:var(--blue);margin-bottom:4px}
+.lnk-row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+@media (max-width:640px){.lnk-row{grid-template-columns:1fr}}#ib-board tr.late td{background:#fff1f0}
 .chatv .kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .chatv .kb span{font-size:12px;border:1px solid #c9d6ff;border-radius:99px;padding:2px 8px;color:var(--blue);background:#fff}
 .tpls{display:flex;flex-direction:column;gap:12px}
@@ -507,7 +512,8 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <details><summary>Каналы связи</summary>
 <a href="#inbox">Входящие <i>тест</i></a>
 <a href="#summary">Утренняя сводка</a>
-<a href="#soon">Бот, соцсети, тесты <i>скоро</i></a>
+<a href="#social">Соцсети и отзывы <i>тест</i></a>
+<a href="#soon">Что ещё строим</a>
 </details>
 </nav>
 <p class="note"><a href="#" id="logout" hidden>Выйти</a> Все гости, мастера и цифры выдуманы: это синтетическая база тестового салона. Настоящий Altegio подключим после токена.</p>
@@ -775,6 +781,33 @@ details.how p{margin:4px 0 0;max-width:72ch}
 </section>
 
 <!-- ============ СКОРО ============ -->
+<section class="page" id="p-social" hidden>
+<div class="top"><span>Каналы связи</span></div>
+<h1>Соцсети и отзывы</h1>
+<p class="ins">Мастер снимает — владелец одобряет одной кнопкой — ролик выходит в Instagram и Threads. Директ и комментарии — в общей ленте, после визита — просьба об отзыве</p>
+<p class="lead">Всё собрано и проверено без ключей: ролики доходят до одобрения в Telegram, публикация ждёт подключения аккаунтов, комментарии разбираются. Как только Instagram, Threads, монтаж и WhatsApp подключены, раздел начинает работать вживую.</p>
+<div id="so-off" class="card" hidden></div>
+<div id="so-on" hidden>
+<div class="card"><h3 style="margin-top:0">Подключения</h3><div class="conn" id="so-conn"></div><p class="muted" style="margin:10px 0 0;font-size:13px">Подключение — один раз: ключи кладём в настройки функций, код менять не нужно.</p></div>
+<section class="blk"><h2>Ролики</h2>
+<ol class="steps4"><li>Мастер снимает по чек-листу (команда /clip в боте хаба) и шлёт видео боту.</li><li>Бот проверяет формат и присылает владельцу в Telegram: «В монтаж» или «Отклонить».</li><li>Монтаж по шаблону бренда: субтитры, логотип, обложка. Владелец жмёт «Опубликовать».</li><li>Ролик выходит в Instagram (Reels) и Threads в ближайший слот: <b id="so-slots"></b>.</li></ol>
+<div class="kpis" id="so-kpis" style="margin-top:16px"></div>
+<div class="card scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>№</th><th>Мастер</th><th class="l">Подпись и замечания</th><th>Статус</th><th>Когда</th></tr></thead><tbody id="so-clips"></tbody></table></div>
+</section>
+<section class="blk"><h2>Комментарии в Instagram</h2><p class="muted">Спам бот скрывает, негатив сразу уходит владельцу в Telegram, на вопрос («сколько стоит», «как записаться») бот отвечает в директ и коротко под комментарием.</p>
+<div class="card scroll"><table class="stack"><thead><tr><th>Автор</th><th class="l">Комментарий</th><th>Что это</th><th>Что сделал бот</th></tr></thead><tbody id="so-comm"></tbody></table></div></section>
+<section class="blk"><h2>Отзывы в 2ГИС и Google</h2><p class="muted">Через 2–6 часов после визита гость получает просьбу оставить отзыв — со ссылками на 2ГИС и Google. Один гость — не чаще раза в 90 дней. Всем одинаково: без бонусов за отзыв и без отбора довольных, так требуют правила Google.</p>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Ссылки</h3>
+<div class="lnk-row"><label for="so-2gis">2ГИС</label><input id="so-2gis" class="rp-in" placeholder="https://2gis.kz/..."><button type="button" class="btn sm" data-k="info_2gis">Сохранить</button></div>
+<div class="lnk-row"><label for="so-google">Google</label><input id="so-google" class="rp-in" placeholder="https://g.page/r/.../review"><button type="button" class="btn sm" data-k="info_google">Сохранить</button></div>
+<div class="lnk-row"><label for="so-book">Онлайн-запись</label><input id="so-book" class="rp-in" placeholder="ссылка на запись в Altegio"><button type="button" class="btn sm" data-k="info_booking_url">Сохранить</button></div>
+<p class="st" id="so-lst"></p><p class="muted" style="font-size:13px;margin:0">Пока ссылок нет, просьбы об отзывах не отправляются. Ссылка на запись подставляется в подписи к роликам.</p></div>
+<div class="card scroll"><h3 style="margin-top:0">Последние просьбы <span class="s" id="so-rsum"></span></h3><table class="stack"><thead><tr><th>Гость</th><th>Канал</th><th>Статус</th><th>Когда</th></tr></thead><tbody id="so-rev"></tbody></table></div>
+</div></section>
+<p class="st" id="so-st"></p>
+</div>
+</section>
 <section class="page" id="p-soon" hidden>
 <div class="top"><span>Каналы связи</span></div>
 <h1>Что ещё строим</h1>
@@ -782,7 +815,7 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <div class="alt"><span class="chip risk">Altegio</span><span><b>Ключи получили 18 декабря, но ещё не проверили.</b> Это ключи приложения для нового API v3, неизвестно, к какой точке они подключены и какие права у них есть. Отсюда до Altegio не достучаться: нужно, чтобы владелец ответил на вопросы или чтобы мы проверили ключи одной командой. Пока работаем на синтетике.</span></div>
 <div class="soon">
 <div class="card"><h2>Бот входящих</h2><p class="muted" style="margin:0">Боль 02: заявки в WhatsApp и директе теряются, пока администратор занят.</p><ol><li>Гость пишет в WhatsApp или директ.</li><li>Бот понимает: записаться, перенести, отменить, цена, вопрос.</li><li>Берёт окна из Altegio, предлагает 2–3, создаёт запись.</li><li>Непонятное и жалобы — администратору в Telegram.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. 23 декабря собран WhatsApp-канал: тот же бот, кнопки и списки WhatsApp, статусы «доставлено / прочитано», ответы администратора с телефона попадают в ленту. Весь сценарий записи прогнан на тестовом номере без отправки. На странице <a href="#inbox">«Входящие»</a> видно, кто ведёт каждый диалог и кто ждёт ответа дольше 15 минут.</dd><dt class="n">Дальше</dt><dd>Подключить номер в Meta и прогнать вживую. Ответ администратора прямо из хаба.</dd><dt class="w">Ждёт</dt><dd>Приложение и номер в Meta, живое расписание из Altegio.</dd></dl></div><p class="when">WhatsApp собран 23 декабря, ждёт номер Meta</p></div>
-<div class="card"><h2>Соцсети и ролики</h2><p class="muted" style="margin:0">Боль 01: Instagram ведётся урывками, роликов мало.</p><ol><li>Мастер снимает по чек-листу и шлёт видео боту.</li><li>Ролик собирается по шаблону бренда в Creatomate.</li><li>Владелец жмёт «Опубликовать» в Telegram.</li><li>Ролик выходит в Instagram и Threads по расписанию.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Схема конвейера и расчёт стоимости: публикации через API Meta бесплатны, монтаж — Creatomate, около 3 тыс. ₸ в месяц на салон при 8 клиентах.</dd><dt class="n">Дальше</dt><dd>Приём видео от мастеров в Telegram, шаблон бренда, кнопка «Опубликовать» у владельца, публикация в Instagram и Threads по расписанию.</dd><dt class="w">Ждёт</dt><dd>Тестовый Instagram и аккаунт Creatomate.</dd></dl></div><p class="when">В работе с 23 декабря</p></div>
+<div class="card"><h2>Соцсети и ролики</h2><p class="muted" style="margin:0">Боль 01: Instagram ведётся урывками, роликов мало.</p><ol><li>Мастер снимает по чек-листу и шлёт видео боту.</li><li>Ролик собирается по шаблону бренда в Creatomate.</li><li>Владелец жмёт «Опубликовать» в Telegram.</li><li>Ролик выходит в Instagram и Threads по расписанию.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>23 декабря собран весь путь: видео от мастера в Telegram, проверка формата, одобрение владельцем, монтаж, публикация Reels в Instagram и видео в Threads по слотам. Директ Instagram идёт в того же бота записи, комментарии разбираются: спам скрывается, негатив — владельцу, на вопросы — ответ в директ. Просьбы об отзывах в 2ГИС и Google после визита. Всё видно на странице <a href="#social">«Соцсети и отзывы»</a>.</dd><dt class="n">Дальше</dt><dd>Шаблон бренда в Creatomate, прогон на тестовом Instagram.</dd><dt class="w">Ждёт</dt><dd>Приложение Meta с Instagram и Threads, аккаунт Creatomate, ссылки на 2ГИС и Google.</dd></dl></div><p class="when">Собрано 23 декабря, ждёт подключения аккаунтов</p></div>
 <div class="card"><h2>A/B-тесты</h2><p class="muted" style="margin:0">Боль 08: непонятно, работают ли сообщения и скидки.</p><ol><li>Гости делятся на тест и контроль.</li><li>Тесту — сообщение или оффер, контролю — ничего.</li><li>Через 14–30 дней сравниваем возврат и деньги.</li><li>В отчёте — эффект в тенге и стоит ли продолжать.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>В базе заведены гости, эксперименты и деление на тест и контроль.</dd><dt class="n">Дальше</dt><dd>Отчёт: возврат и деньги в тесте против контроля через 14–30 дней.</dd><dt class="w">Ждёт</dt><dd>Первые сообщения гостям через WhatsApp.</dd></dl></div><p class="when">Нужен до первых сообщений гостям</p></div>
 </div>
 </section>
@@ -1202,7 +1235,7 @@ function rSummary(){
 // ================= ВХОДЯЩИЕ =================
 const tfmt=ts=>{try{return new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Almaty',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}catch(e){return String(ts).slice(0,16)}};
 const lfmt=s=>{const d=pd(String(s).slice(0,10));return ['вс','пн','вт','ср','чт','пт','сб'][d.getDay()]+', '+d.getDate()+' '+MONG[d.getMonth()]+' в '+String(s).slice(11,16)};
-const CH={telegram:'Telegram',test:'тест',whatsapp:'WhatsApp'};
+const CH={telegram:'Telegram',test:'тест',whatsapp:'WhatsApp',instagram:'Instagram'};
 let ibChat=null;
 async function rInbox(){
   if(!getCode()){$('ib-off').hidden=false;lock($('ib-off'),()=>{$('ib-off').hidden=true;rInbox()},'Здесь переписка с гостями, поэтому раздел закрыт кодом.');return}
@@ -1361,8 +1394,39 @@ async function loadTpl(){
   rpRender();
 }
 
+// ---------- Соцсети и отзывы ----------
+async function rSocial(){
+  if(!getCode()){$('so-off').hidden=false;lock($('so-off'),()=>{$('so-off').hidden=true;rSocial()},'Здесь ролики мастеров и данные гостей, поэтому раздел закрыт кодом.');return}
+  $('so-on').hidden=false;
+  try{
+    const d=await api('hub_social');
+    const C=d.conn||{},CN={instagram:'Instagram',threads:'Threads',creatomate:'Монтаж (Creatomate)',whatsapp:'WhatsApp',telegram:'Telegram-бот'};
+    $('so-conn').innerHTML=Object.entries(CN).map(([k,l])=>`<span class="chip ${C['conn_'+k]==='1'?'on':''}">${l}: ${C['conn_'+k]==='1'?'подключён':'не подключён'}</span>`).join('');
+    $('so-slots').textContent=String(d.slots||'12:00, 19:00').replace(/,/g,', ');
+    const cn=d.counts||{},kp=(v,l)=>`<div class="kpi"><span>${l}</span><b>${n(v||0)}</b></div>`;
+    $('so-kpis').innerHTML=kp((cn.new||0),'ждут решения владельца')+kp((cn.rendering||0)+(cn.review||0),'в монтаже и на одобрении')+kp((cn.scheduled||0)+(cn.uploading||0),'в очереди на публикацию')+kp(cn.published,'опубликовано');
+    const SC={new:['ждёт владельца','new'],rendering:['монтаж',''],review:['на одобрении','new'],scheduled:['в очереди','new'],uploading:['публикуется',''],published:['опубликован','ret'],declined:['отклонён',''],rejected:['не принят','risk'],failed:['ошибка','risk']};
+    const cl=d.clips||[];
+    $('so-clips').innerHTML=cl.length?cl.map(c=>{const st=SC[c.status]||[c.status,''];const when=c.published_at?'вышел '+tfmt(c.published_at):c.scheduled_at?'на '+tfmt(c.scheduled_at):tfmt(c.created_at);
+      const notes=[...(c.issues||[]),c.note,c.error].filter(Boolean);
+      return `<tr><td>${+c.id}</td><td>${esc(c.author||'мастер')}<span class="s">${c.duration?c.duration+' сек':''}</span></td><td class="l">${esc(c.caption||'без подписи')}${notes.length?`<span class="s">${notes.map(esc).join(' · ')}</span>`:''}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td>${esc(when)}</td></tr>`}).join(''):'<tr><td colspan="5" class="muted">Роликов пока нет. Отправьте видео боту хаба в Telegram — оно появится здесь и придёт вам на одобрение.</td></tr>';
+    const KC={spam:['спам','risk'],negative:['негатив','risk'],question:['вопрос','new'],other:['другое','']},AC={hidden:'скрыл',hide_failed:'не смог скрыть',admin:'передал владельцу','dm+reply':'ответил в директ и под постом',dm:'ответил в директ',dm_failed:'не смог ответить',dry:'ничего: Instagram не подключён',none:'ничего'};
+    const cm=d.comments||[];
+    $('so-comm').innerHTML=cm.length?cm.map(x=>{const k=KC[x.kind]||[x.kind,''];return `<tr><td>@${esc(x.author||'')}</td><td class="l">«${esc(x.text)}»<span class="s">${esc(tfmt(x.created_at))}</span></td><td><span class="chip ${k[1]}">${k[0]}</span></td><td>${esc(AC[x.action]||x.action)}</td></tr>`}).join(''):'<tr><td colspan="4" class="muted">Комментариев пока нет</td></tr>';
+    const R=d.reviews||{},L=R.links||{};
+    $('so-2gis').value=L.info_2gis||'';$('so-google').value=L.info_google||'';$('so-book').value=L.info_booking_url||'';
+    $('so-rsum').textContent=`· за 30 дней отправлено ${n(R.sent30||0)}`+(+R.dry30?`, без отправки ${n(R.dry30)}`:'');
+    const RS={sent:['отправлено','ret'],dry:['не отправлено',''],failed:['ошибка','risk']},rv=R.last||[];
+    $('so-rev').innerHTML=rv.length?rv.map(r=>{const st=RS[r.status]||[r.status,''];return `<tr><td>${esc(r.guest_name||'Гость')}</td><td>${esc(CH[r.channel]||r.channel)}</td><td><span class="chip ${st[1]}">${st[0]}</span>${r.error?`<span class="s">${esc(r.error)}</span>`:''}</td><td>${esc(tfmt(r.sent_at))}</td></tr>`}).join(''):'<tr><td colspan="4" class="muted">Пока ничего</td></tr>';
+    for(const b of document.querySelectorAll('#p-social [data-k]'))b.onclick=async()=>{const inp=b.previousElementSibling,v=inp.value.trim(),st=$('so-lst');
+      if(v&&!/^https:\/\//.test(v)){st.textContent='Ссылка должна начинаться с https://';st.className='st err';return}
+      try{if(!await api('hub_template_save',{p_key:b.dataset.k,p_text:v}))throw new Error('no');st.textContent='Сохранено';st.className='st ok'}catch(e){st.textContent='Не сохранилось';st.className='st err'}};
+    $('so-st').textContent='';
+  }catch(e){if(e.code==='forbidden'){setCode('');$('so-on').hidden=true;return rSocial()}$('so-st').textContent='Не удалось загрузить: '+((e&&e.message)||'ошибка');$('so-st').className='st err'}
+}
+
 // ================= РОУТИНГ =================
-const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,soon:()=>{}};
+const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,soon:()=>{}};
 function route(){
   let p=(location.hash||'').slice(1);if(p==='to-write')p='return';if(!PAGES[p])p='today';
   for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
