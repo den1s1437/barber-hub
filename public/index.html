@@ -195,6 +195,32 @@ td.adv{text-align:left;min-width:24ch}
 .opts label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-bottom:6px}
 .opts select{width:100%}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+/* ---- как работают ролики ---- */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:fl}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow li{list-style:none;background:var(--pane);border-radius:16px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;position:relative;border:1.5px solid transparent}
+.flow li.on{border-color:var(--blue)}
+.flow li b{font-size:15px}.flow li .n{font-size:12px;font-weight:700;color:var(--soft)}
+.flow li p{margin:0;font-size:13px;color:var(--soft);line-height:1.45}
+.flow li .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:4px}
+.flow li .cnt{position:absolute;top:12px;right:12px;min-width:26px;height:26px;border-radius:99px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 7px}
+.demo-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.demo-v{grid-template-columns:minmax(0,1fr)}}
+.demo-v .card{padding:12px;display:flex;flex-direction:column;gap:8px}
+.demo-v video,.clipc video{width:100%;border-radius:10px;background:#000;display:block}
+.demo-v p{margin:0;font-size:13px}
+.clipc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;margin-top:14px}
+@media(max-width:800px){.clipc{grid-template-columns:minmax(0,1fr)}}
+.clipc video{max-height:420px;object-fit:contain}
+.pbar{display:flex;gap:4px;margin:6px 0 10px}.pbar span{flex:1;height:6px;border-radius:99px;background:var(--pane2)}.pbar span.d{background:var(--teal)}.pbar span.c{background:var(--blue)}.pbar span.x{background:var(--red)}
+.caps label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--pane2);margin-top:6px;cursor:pointer;font-size:14px;line-height:1.45;white-space:pre-line}
+.caps input{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.evlog{list-style:none;margin:8px 0 0;padding:0;font-size:13px;border-left:2px solid var(--line)}
+.evlog li{padding:4px 0 6px 12px;position:relative}.evlog li:before{content:"";position:absolute;left:-5px;top:9px;width:8px;height:8px;border-radius:99px;background:var(--soft)}
+.evlog time{color:var(--soft);font-variant-numeric:tabular-nums;margin-right:6px}.evlog i{font-style:normal;color:var(--soft)}
+.voice textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.45;resize:vertical;box-sizing:border-box}
 .st{font-size:13px;color:var(--soft);margin:0}.st.ok{color:var(--teal)}.st.err{color:var(--red)}
 .phone{position:sticky;top:16px;border:8px solid #1d2433;border-radius:34px;overflow:hidden;background:#0e1621}
 .phone .ph{background:#17212b;padding:12px 16px;display:flex;gap:10px;align-items:center;color:#e9eef3}
@@ -513,6 +539,7 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <a href="#inbox">Входящие <i>тест</i></a>
 <a href="#summary">Утренняя сводка</a>
 <a href="#social">Соцсети и отзывы <i>тест</i></a>
+<a href="#flow">Как работают ролики <i>демо</i></a>
 <a href="#soon">Что ещё строим</a>
 </details>
 </nav>
@@ -806,6 +833,24 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <div class="card scroll"><h3 style="margin-top:0">Последние просьбы <span class="s" id="so-rsum"></span></h3><table class="stack"><thead><tr><th>Гость</th><th>Канал</th><th>Статус</th><th>Когда</th></tr></thead><tbody id="so-rev"></tbody></table></div>
 </div></section>
 <p class="st" id="so-st"></p>
+</div>
+</section>
+<section class="page" id="p-flow" hidden>
+<div class="top"><span>Каналы связи</span></div>
+<h1>Как работают ролики</h1>
+<p class="lead">Весь путь ролика от телефона мастера до Instagram и Threads — восемь шагов. Ниже можно прогнать открытое видео из интернета через настоящий конвейер и самому нажимать кнопки владельца. Демо-ролик не уходит ни владельцу в Telegram, ни в аккаунты салона.</p>
+<div id="fl-off" class="card" hidden></div>
+<div id="fl-on" hidden>
+<ol class="flow" id="fl-steps"></ol>
+<section class="blk"><h2>Демо-прогон</h2><p class="muted">Вместо мастера — бесплатные ролики Mixkit (лицензия Mixkit Stock Video Free License, коммерческое использование разрешено). Нажмите «Прогнать» — видео пройдёт проверку формата и встанет на решение владельца. Дальше жмите кнопки в карточке ролика.</p>
+<div class="demo-v" id="fl-demo"></div><p class="st" id="fl-dst"></p></section>
+<section class="blk"><h2>Ролики в работе</h2><p class="muted">Обновляется само каждые 5 секунд, пока страница открыта. Полоса — на каком шаге ролик, ниже — журнал: кто и что сделал.</p><div id="fl-clips"></div></section>
+<section class="blk voice"><h2>Как ИИ пишет подписи голосом салона</h2><p class="muted">ИИ получает три вещи: правила голоса, примеры удачных подписей салона и данные ролика (услуга, мастер). Пишет 3 варианта: дерзкий, про результат, с вопросом. Владелец выбирает один. Чем лучше примеры — тем ближе к живому салону. Пока ключ ИИ не подключён, подписи берутся из шаблонов.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">Правила голоса</h3><textarea id="fl-voice" aria-label="Правила голоса"></textarea><button type="button" class="btn sm" style="margin-top:8px" data-tk="social_voice" data-src="fl-voice">Сохранить</button></div>
+<div class="card"><h3 style="margin-top:0">Примеры подписей <span class="s">через строку ---</span></h3><textarea id="fl-ex" aria-label="Примеры подписей"></textarea><button type="button" class="btn sm" style="margin-top:8px" data-tk="social_examples" data-src="fl-ex">Сохранить</button></div></div>
+<p class="st" id="fl-vst"></p></section>
+<section class="blk"><h2>Чтобы заработало по-настоящему</h2><div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7"><li><b>Тестовые Instagram и Threads.</b> Заводим отдельный профессиональный Instagram (Threads создаётся из него). Аккаунты создаёте вы.</li><li><b>Приложение Meta.</b> Подключаем к нему тестовый Instagram и Threads, получаем ключи и кладём их в настройки функций — код не меняется.</li><li><b>Тестовый режим публикации.</b> Включаем, чтобы демо-ролики уходили в тестовые аккаунты. Для салона потом меняем ключи на боевые.</li><li><b>Монтаж (по желанию).</b> Аккаунт Creatomate и шаблон бренда: обрезка 9:16, титры, логотип. Без него публикуется исходник.</li><li><b>Ключ ИИ (по желанию).</b> Подписи пишет ИИ голосом салона, а не шаблоны. Около 1 ₸ за ролик.</li></ol></div></section>
+<p class="st" id="fl-st"></p>
 </div>
 </section>
 <section class="page" id="p-soon" hidden>
@@ -1425,8 +1470,80 @@ async function rSocial(){
   }catch(e){if(e.code==='forbidden'){setCode('');$('so-on').hidden=true;return rSocial()}$('so-st').textContent='Не удалось загрузить: '+((e&&e.message)||'ошибка');$('so-st').className='st err'}
 }
 
+// ================= КАК РАБОТАЮТ РОЛИКИ =================
+const FL_DEMO=[
+ {id:43233,t:'Барбер показывает стрижку в зеркале'},
+ {id:43241,t:'Начало стрижки'},
+ {id:40127,t:'Окантовка машинкой'}];
+const FL_STEPS=[
+ ['Съёмка','Мастер снимает по чек-листу (/clip) и шлёт видео боту хаба.','мастер · телефон','0 ₸',()=>1],
+ ['Приём и проверка','Бот проверяет: вертикально ли, 5–90 сек, до 20 МБ. Замечания — мастеру сразу.','бот хаба','0 ₸',()=>1],
+ ['Решение владельца','Владелец видит ролик в Telegram: «В монтаж» или «Отклонить».','владелец · Telegram','0 ₸',()=>1],
+ ['Подписи','3 варианта подписи голосом салона, владелец выбирает.','ИИ или шаблоны','≈1 ₸ за ролик',c=>c.ai?2:0],
+ ['Монтаж','Шаблон бренда: 9:16, титры, логотип, обложка.','Creatomate','$54 в мес',c=>c.conn_creatomate==='1'?1:0],
+ ['Одобрение готового','Готовый ролик с подписью — владельцу: в слот, сейчас, переделать.','владелец · Telegram','0 ₸',()=>1],
+ ['Очередь и публикация','В слоты 12:00 и 19:00 — Reels в Instagram и видео в Threads.','API Meta','0 ₸',c=>(c.conn_instagram==='1'||c.conn_threads==='1')?1:0],
+ ['После публикации','Комментарии: спам скрыть, вопрос — ответ в директ. Директ — бот записи.','бот хаба','0 ₸',c=>c.conn_instagram==='1'?1:0]];
+const FL_AT={new:2,rendering:4,review:5,scheduled:6,uploading:6,published:7,declined:2,rejected:1,failed:-1};
+let flTimer=null;
+async function rFlow(){
+  if(!getCode()){$('fl-off').hidden=false;lock($('fl-off'),()=>{$('fl-off').hidden=true;rFlow()},'Здесь ролики и управление публикацией, поэтому раздел закрыт кодом.');return}
+  $('fl-on').hidden=false;
+  if(!$('fl-demo').dataset.ok){$('fl-demo').dataset.ok=1;
+    $('fl-demo').innerHTML=FL_DEMO.map(v=>`<div class="card"><video src="https://assets.mixkit.co/videos/${v.id}/${v.id}-360.mp4" muted playsinline preload="metadata" controls data-id="${v.id}"></video><p><b>${esc(v.t)}</b><br><span class="muted">Mixkit · <a href="https://mixkit.co/free-stock-video/" target="_blank" rel="noopener">источник</a></span></p><button type="button" class="btn sm pri" data-demo="${v.id}">Прогнать через конвейер</button></div>`).join('');
+    for(const b of document.querySelectorAll('[data-demo]'))b.onclick=async()=>{
+      const v=FL_DEMO.find(x=>x.id==b.dataset.demo),el=document.querySelector(`#fl-demo video[data-id="${v.id}"]`),st=$('fl-dst');
+      b.disabled=true;st.textContent='Отправляю…';st.className='st';
+      try{
+        if(!el.videoWidth)await new Promise((ok,no)=>{el.onloadedmetadata=ok;el.onerror=no;el.load()});
+        const sc=720/Math.min(el.videoWidth,el.videoHeight);
+        await api('hub_factory_demo',{p_url:`https://assets.mixkit.co/videos/${v.id}/${v.id}-720.mp4`,p_title:v.t,p_credit:'Mixkit, бесплатная лицензия',p_w:Math.round(el.videoWidth*sc),p_h:Math.round(el.videoHeight*sc),p_dur:Math.round(el.duration||0)});
+        st.textContent='Ролик принят — карточка появится ниже через пару секунд';st.className='st ok';setTimeout(flLoad,2500);
+      }catch(e){st.textContent=/too_many/.test(e.message||'')?'Слишком много демо за час, попробуйте позже':'Не получилось: '+((e&&e.message)||'ошибка');st.className='st err'}
+      b.disabled=false};
+    for(const b of document.querySelectorAll('#p-flow [data-tk]'))b.onclick=async()=>{const st=$('fl-vst');
+      try{if(!await api('hub_template_save',{p_key:b.dataset.tk,p_text:$(b.dataset.src).value}))throw 0;st.textContent='Сохранено. Новые подписи будут писаться по этим правилам';st.className='st ok'}catch(e){st.textContent='Не сохранилось';st.className='st err'}};
+  }
+  await flLoad(true);
+  clearInterval(flTimer);flTimer=setInterval(()=>{if(location.hash==='#flow'&&!document.hidden)flLoad()},5000);
+}
+async function flLoad(first){
+  try{
+    const d=await api('hub_factory'),C=d.conn||{},cl=d.clips||[];
+    C.ai=cl.some(c=>/^ИИ/.test(c.caption_by||''));
+    const cnt=Array(8).fill(0);for(const c of cl){const k=FL_AT[c.status];if(k>=0&&!['published','declined','rejected'].includes(c.status))cnt[k]++}
+    $('fl-steps').innerHTML=FL_STEPS.map((s,i)=>{const ok=s[4](C);return `<li class="${cnt[i]?'on':''}">${cnt[i]?`<span class="cnt" title="роликов на этом шаге">${cnt[i]}</span>`:''}<span class="n">Шаг ${i+1}</span><b>${s[0]}</b><p>${s[1]}</p><div class="row"><span class="chip">${s[2]}</span><span class="chip">${s[3]}</span><span class="chip ${ok?'ret':'risk'}">${ok===2?'ИИ подключён':ok?'работает':i===3?'шаблоны':'ждёт подключения'}</span></div></li>`}).join('');
+    if(first){$('fl-voice').value=d.voice||'';$('fl-ex').value=d.examples||''}
+    const open=new Set([...document.querySelectorAll('#fl-clips details[open]')].map(x=>x.dataset.id));
+    const playing=[...document.querySelectorAll('#fl-clips video')].some(v=>!v.paused);
+    if(playing&&!first)return;
+    const SC={new:['ждёт владельца','new'],rendering:['монтаж',''],review:['на одобрении','new'],scheduled:['в очереди','new'],uploading:['публикуется',''],published:['опубликован','ret'],declined:['отклонён',''],rejected:['не принят','risk'],failed:['ошибка','risk']};
+    $('fl-clips').innerHTML=cl.length?cl.map(c=>{
+      const at=FL_AT[c.status]??0,st=SC[c.status]||[c.status,''],caps=c.captions||[],src=c.render_url||c.source_url;
+      const bar=FL_STEPS.map((_,i)=>`<span class="${c.status==='failed'?(i===0?'x':''):c.status==='declined'||c.status==='rejected'?(i<=at?'x':''):i<at?'d':i===at?(c.status==='published'?'d':'c'):''}"></span>`).join('');
+      const B=(a,l,p)=>`<button type="button" class="btn sm ${p?'pri':''}" data-act="${a}" data-id="${c.id}">${l}</button>`;
+      const acts=c.status==='new'?B('go','В монтаж',1)+B('no','Отклонить'):c.status==='review'?B('pub','В ближайший слот',1)+B('now','Опубликовать сейчас')+B('redo','Переделать')+B('no','Отклонить'):'';
+      const capsH=caps.length?`<div class="caps" role="radiogroup" aria-label="Варианты подписи">${caps.map((t,i)=>`<label><input type="radio" name="cap${c.id}" ${t===c.post_caption?'checked':''} ${c.status==='review'?'':'disabled'} data-cap="${i}" data-id="${c.id}"><span>${esc(t)}</span></label>`).join('')}<p class="muted" style="font-size:12px;margin:6px 0 0">Написал: ${esc(c.caption_by||'')}</p></div>`:'';
+      const ev=(c.events||[]).slice().reverse();
+      return `<div class="card" style="margin-top:12px"><div class="clipc">${src?`<video src="${esc(src)}" controls muted playsinline preload="metadata"></video>`:'<div class="muted">видео ещё не загружено</div>'}
+<div><div class="chips"><b>№${+c.id}</b><span class="chip ${st[1]}">${st[0]}</span>${c.source==='demo'?'<span class="chip">демо</span>':''}<span class="muted" style="font-size:13px">${esc(c.author||'')} · ${c.duration||'?'} сек · ${c.width}×${c.height}</span></div>
+<div class="pbar" aria-label="Шаг ${at+1} из 8">${bar}</div>
+<p style="margin:0 0 4px"><b>${esc(c.caption||'без описания')}</b>${c.source_credit?`<span class="muted"> · ${esc(c.source_credit)}</span>`:''}</p>
+${(c.issues||[]).length?`<p class="st err" style="margin:4px 0">Замечания: ${(c.issues||[]).map(esc).join('; ')}</p>`:''}${c.note?`<p class="muted" style="margin:4px 0;font-size:13px">${esc(c.note)}</p>`:''}${c.error?`<p class="st err">${esc(c.error)}</p>`:''}
+${acts?`<div class="acts">${acts}</div>`:''}${capsH}
+<details data-id="${c.id}" ${open.has(String(c.id))||first&&c===cl[0]?'open':''} style="margin-top:10px"><summary>Журнал (${ev.length})</summary><ul class="evlog">${ev.map(e=>`<li><time>${esc(tfmt(e.at))}</time><i>${esc(e.actor)}:</i> ${esc(e.text)}</li>`).join('')}</ul></details>
+</div></div></div>`}).join(''):'<p class="muted">Роликов пока нет — прогоните демо выше.</p>';
+    for(const b of document.querySelectorAll('#fl-clips [data-act]'))b.onclick=async()=>{
+      for(const x of document.querySelectorAll(`#fl-clips [data-id="${b.dataset.id}"][data-act]`))x.disabled=true;
+      try{await api('hub_factory_act',{p_id:+b.dataset.id,p_act:b.dataset.act});$('fl-st').textContent='Нажато: '+b.textContent+'. Обновляю…';$('fl-st').className='st ok';setTimeout(flLoad,2500)}
+      catch(e){$('fl-st').textContent='Не получилось: '+((e&&e.message)||'');$('fl-st').className='st err'}};
+    for(const r of document.querySelectorAll('#fl-clips [data-cap]'))r.onchange=async()=>{try{await api('hub_factory_act',{p_id:+r.dataset.id,p_act:'cap',p_arg:+r.dataset.cap});setTimeout(flLoad,2000)}catch(e){}};
+    if(first)$('fl-st').textContent='';
+  }catch(e){if(e.code==='forbidden'){setCode('');$('fl-on').hidden=true;return rFlow()}$('fl-st').textContent='Не удалось загрузить: '+((e&&e.message)||'ошибка');$('fl-st').className='st err'}
+}
+
 // ================= РОУТИНГ =================
-const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,soon:()=>{}};
+const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,flow:rFlow,soon:()=>{}};
 function route(){
   let p=(location.hash||'').slice(1);if(p==='to-write')p='return';if(!PAGES[p])p='today';
   for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
