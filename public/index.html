@@ -239,6 +239,15 @@ td.adv{text-align:left;min-width:24ch}
 .chatv .out{align-self:flex-end;background:var(--blue-bg);border-bottom-right-radius:4px}
 .chatv .admin{align-self:center;background:#fff3dc;color:#5c3b00;font-size:13px;max-width:92%}
 .chatv .tm{display:block;font-size:11px;color:var(--soft);margin-top:4px}
+.chatv .staff{align-self:flex-end;background:#e3f4ea;border-bottom-right-radius:4px}
+.chatv .who{display:block;font-size:11px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.chatv .fail{color:#b42318;font-weight:600}
+.ib-now{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.ib-now-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.ib-now-h b{font-size:18px}.ib-now-h b.bad{color:#b42318}.ib-now-h b.okc{color:#0b6b35}.ib-now-h span{color:var(--soft);font-size:14px}
+.ib-now-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.ib-now-g div{display:flex;flex-direction:column;gap:2px;min-width:0}.ib-now-g span{font-size:12px;color:var(--soft)}.ib-now-g b{font-size:16px}
+#ib-board tr[data-c]{cursor:pointer}#ib-board tr.late td{background:#fff1f0}
 .chatv .kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .chatv .kb span{font-size:12px;border:1px solid #c9d6ff;border-radius:99px;padding:2px 8px;color:var(--blue);background:#fff}
 .tpls{display:flex;flex-direction:column;gap:12px}
@@ -721,14 +730,17 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <div class="top"><span>Каналы связи</span></div>
 <h1>Входящие</h1>
 <p class="ins">Бот отвечает гостям, записывает, переносит и отменяет, а сложное передаёт администратору</p>
-<p class="lead">Сейчас бот работает в Telegram-боте хаба вместо WhatsApp салона: напишите ему как гость, например «можно к Арману завтра после шести, стрижка с бородой». Расписание тестовое, записи от бота попадают в него по-настоящему. Понимание текста — по правилам; модель подключается одной настройкой.</p>
+<p class="lead">Бот отвечает в Telegram-боте хаба, а WhatsApp-канал собран и ждёт номер от Meta: гости будут писать салону в обычный WhatsApp, администратор продолжит отвечать с телефона, а здесь видно каждый диалог — кто ведёт, сколько ждёт гость и дошло ли сообщение. Пока напишите боту хаба в Telegram как гость, например «можно к Арману завтра после шести, стрижка с бородой». Расписание тестовое.</p>
 <div id="ib-off" class="card" hidden></div>
 <div id="ib-on" hidden>
+<div class="card ib-now" id="ib-now"></div>
 <div class="kpis" id="ib-kpis"></div>
 <div class="grid2">
 <div class="card scroll"><h3>Нужен ответ администратора</h3><table class="stack"><thead><tr><th>Гость</th><th class="l">Причина и сообщение</th><th>Когда</th><th></th></tr></thead><tbody id="ib-hand"></tbody></table></div>
 <div class="card scroll"><h3>Записи от бота</h3><table class="stack"><thead><tr><th>Гость</th><th class="l">Услуга и мастер</th><th>Время</th><th>Статус</th></tr></thead><tbody id="ib-book"></tbody></table></div>
 </div>
+<section class="blk"><h2>Кто сейчас ведёт диалог</h2><p class="muted">Все каналы в одном списке. Красным — гость ждёт ответа дольше 15 минут. Нажмите на строку, чтобы открыть переписку.</p>
+<div class="card scroll"><table class="stack"><thead><tr><th>Гость</th><th>Канал</th><th>Статус</th><th>Ждёт</th><th class="l">Последнее от гостя</th></tr></thead><tbody id="ib-board"></tbody></table></div></section>
 <section class="blk"><h2>Диалоги</h2>
 <div class="ib-split"><div class="card"><div class="ib-list" id="ib-list"></div></div><div class="card"><div class="chatv" id="ib-chat" aria-live="polite"></div></div></div>
 </section>
@@ -766,12 +778,12 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <section class="page" id="p-soon" hidden>
 <div class="top"><span>Каналы связи</span></div>
 <h1>Что ещё строим</h1>
-<p class="lead">Эти три блока разобраны, но ещё не собраны. В каждой карточке — как блок будет работать и на чём мы остановились. Обновлено 18 декабря.</p>
+<p class="lead">В каждой карточке — как блок работает и на чём мы остановились. Обновлено 23 декабря.</p>
 <div class="alt"><span class="chip risk">Altegio</span><span><b>Ключи получили 18 декабря, но ещё не проверили.</b> Это ключи приложения для нового API v3, неизвестно, к какой точке они подключены и какие права у них есть. Отсюда до Altegio не достучаться: нужно, чтобы владелец ответил на вопросы или чтобы мы проверили ключи одной командой. Пока работаем на синтетике.</span></div>
 <div class="soon">
-<div class="card"><h2>Бот входящих</h2><p class="muted" style="margin:0">Боль 02: заявки в WhatsApp и директе теряются, пока администратор занят.</p><ol><li>Гость пишет в WhatsApp или директ.</li><li>Бот понимает: записаться, перенести, отменить, цена, вопрос.</li><li>Берёт окна из Altegio, предлагает 2–3, создаёт запись.</li><li>Непонятное и жалобы — администратору в Telegram.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба на тестовом расписании: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. Диалоги, записи и тексты ответов — на странице <a href="#inbox">«Входящие»</a>.</dd><dt class="n">Дальше</dt><dd>Погонять на живых фразах и поправить правила. По желанию подключить модель для свободного текста.</dd><dt class="w">Ждёт</dt><dd>Проверку Meta для WhatsApp и живое расписание из Altegio.</dd></dl></div><p class="when">Собран, в тесте с 18 декабря</p></div>
-<div class="card"><h2>Соцсети и ролики</h2><p class="muted" style="margin:0">Боль 01: Instagram ведётся урывками, роликов мало.</p><ol><li>Мастер снимает по чек-листу и шлёт видео боту.</li><li>Ролик собирается по шаблону бренда в Creatomate.</li><li>Владелец жмёт «Опубликовать» в Telegram.</li><li>Ролик выходит в Instagram и Threads по расписанию.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба на тестовом расписании: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. Диалоги, записи и тексты ответов — на странице <a href="#inbox">«Входящие»</a>.</dd><dt class="n">Дальше</dt><dd>Погонять на живых фразах и поправить правила. По желанию подключить модель для свободного текста.</dd><dt class="w">Ждёт</dt><dd>Проверку Meta для WhatsApp и живое расписание из Altegio.</dd></dl></div><p class="when">6–7 рабочих дней на сборку</p></div>
-<div class="card"><h2>A/B-тесты</h2><p class="muted" style="margin:0">Боль 08: непонятно, работают ли сообщения и скидки.</p><ol><li>Гости делятся на тест и контроль.</li><li>Тесту — сообщение или оффер, контролю — ничего.</li><li>Через 14–30 дней сравниваем возврат и деньги.</li><li>В отчёте — эффект в тенге и стоит ли продолжать.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба на тестовом расписании: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. Диалоги, записи и тексты ответов — на странице <a href="#inbox">«Входящие»</a>.</dd><dt class="n">Дальше</dt><dd>Погонять на живых фразах и поправить правила. По желанию подключить модель для свободного текста.</dd><dt class="w">Ждёт</dt><dd>Проверку Meta для WhatsApp и живое расписание из Altegio.</dd></dl></div><p class="when">Нужен до первых сообщений гостям</p></div>
+<div class="card"><h2>Бот входящих</h2><p class="muted" style="margin:0">Боль 02: заявки в WhatsApp и директе теряются, пока администратор занят.</p><ol><li>Гость пишет в WhatsApp или директ.</li><li>Бот понимает: записаться, перенести, отменить, цена, вопрос.</li><li>Берёт окна из Altegio, предлагает 2–3, создаёт запись.</li><li>Непонятное и жалобы — администратору в Telegram.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Бот работает в Telegram-боте хаба: записывает, переносит, отменяет, отвечает про цены и адрес, сложное передаёт администратору. 23 декабря собран WhatsApp-канал: тот же бот, кнопки и списки WhatsApp, статусы «доставлено / прочитано», ответы администратора с телефона попадают в ленту. Весь сценарий записи прогнан на тестовом номере без отправки. На странице <a href="#inbox">«Входящие»</a> видно, кто ведёт каждый диалог и кто ждёт ответа дольше 15 минут.</dd><dt class="n">Дальше</dt><dd>Подключить номер в Meta и прогнать вживую. Ответ администратора прямо из хаба.</dd><dt class="w">Ждёт</dt><dd>Приложение и номер в Meta, живое расписание из Altegio.</dd></dl></div><p class="when">WhatsApp собран 23 декабря, ждёт номер Meta</p></div>
+<div class="card"><h2>Соцсети и ролики</h2><p class="muted" style="margin:0">Боль 01: Instagram ведётся урывками, роликов мало.</p><ol><li>Мастер снимает по чек-листу и шлёт видео боту.</li><li>Ролик собирается по шаблону бренда в Creatomate.</li><li>Владелец жмёт «Опубликовать» в Telegram.</li><li>Ролик выходит в Instagram и Threads по расписанию.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>Схема конвейера и расчёт стоимости: публикации через API Meta бесплатны, монтаж — Creatomate, около 3 тыс. ₸ в месяц на салон при 8 клиентах.</dd><dt class="n">Дальше</dt><dd>Приём видео от мастеров в Telegram, шаблон бренда, кнопка «Опубликовать» у владельца, публикация в Instagram и Threads по расписанию.</dd><dt class="w">Ждёт</dt><dd>Тестовый Instagram и аккаунт Creatomate.</dd></dl></div><p class="when">В работе с 23 декабря</p></div>
+<div class="card"><h2>A/B-тесты</h2><p class="muted" style="margin:0">Боль 08: непонятно, работают ли сообщения и скидки.</p><ol><li>Гости делятся на тест и контроль.</li><li>Тесту — сообщение или оффер, контролю — ничего.</li><li>Через 14–30 дней сравниваем возврат и деньги.</li><li>В отчёте — эффект в тенге и стоит ли продолжать.</li></ol><div class="st3"><h3>Где остановились</h3><dl><dt class="d">Сделано</dt><dd>В базе заведены гости, эксперименты и деление на тест и контроль.</dd><dt class="n">Дальше</dt><dd>Отчёт: возврат и деньги в тесте против контроля через 14–30 дней.</dd><dt class="w">Ждёт</dt><dd>Первые сообщения гостям через WhatsApp.</dd></dl></div><p class="when">Нужен до первых сообщений гостям</p></div>
 </div>
 </section>
 
@@ -1207,6 +1219,16 @@ async function loadInbox(){
     $('ib-hand').innerHTML=hs.length?hs.map(h=>`<tr><td>${esc(h.guest_name||'Гость')}<span class="s">${esc(h.chat_id)}</span></td><td class="l"><span class="chip ${h.reason==='жалоба'?'risk':''}">${esc(h.reason)}</span><span class="s">«${esc(h.text)}»</span></td><td>${esc(tfmt(h.created_at))}</td><td>${h.status==='open'?`<button type="button" class="btn sm" data-h="${+h.id}">Решено</button>`:'<span class="s">решено</span>'}</td></tr>`).join(''):'<tr><td colspan="4" class="muted">Пока ничего</td></tr>';
     const SS={booked:'<span class="chip ret">записан</span>',moved:'<span class="chip">перенесена</span>',cancelled:'<span class="chip">отменена</span>'};
     $('ib-book').innerHTML=bs.length?bs.map(b=>`<tr><td>${esc(b.guest_name||'Гость')}<span class="s">${esc(CH[b.channel]||b.channel||'')}</span></td><td class="l">${esc(b.service)}<span class="s">${esc(b.master)} · ${tg(b.price)}</span></td><td>${esc(lfmt(b.starts_at))}</td><td>${SS[b.status]||esc(b.status)}</td></tr>`).join(''):'<tr><td colspan="4" class="muted">Пока ничего</td></tr>';
+    const s=all.sla||{},bd=all.board||[];
+    const mm=v=>v==null?'—':v<60?v+' мин':Math.floor(v/60)+' ч '+(v%60)+' мин';
+    const STC={admin:['ждёт администратора','risk'],waiting:['без ответа','risk'],bot:['бот ведёт','new'],closed:['закрыт','']};
+    const chs=Object.entries(s.by_channel||{}).map(([k,v])=>(CH[k]||k)+' '+v).join(' · ')||'—';
+    $('ib-now').innerHTML=`<div class="ib-now-h"><b class="${+s.late15?'bad':'okc'}">${+s.late15?n(s.late15)+' — ждут ответа дольше 15 минут':'Никто не ждёт ответа дольше 15 минут'}</b><span>сейчас ждут ответа: ${n(s.waiting||0)}</span></div><div class="ib-now-g">`+[
+      ['Обращений сегодня',n(s.today_chats||0)],['Записал бот сегодня',n(s.today_booked||0)],['Передано администратору',n(s.today_handoffs||0)],
+      ['Бот отвечает за',s.bot_sec==null?'—':n(s.bot_sec)+' сек'],['Администратор отвечает за',s.admin_min==null?'нет данных':mm(s.admin_min)],['Диалоги за 7 дней',chs]
+    ].map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')+'</div>';
+    $('ib-board').innerHTML=bd.length?bd.map(b=>{const st=STC[b.state]||[b.state,''],w=b.state==='admin'||b.state==='waiting';return `<tr data-c="${esc(b.chat_id)}" class="${w&&b.wait_min>=15?'late':''}"><td>${esc(b.guest||'Гость')}</td><td>${esc(CH[b.channel]||b.channel)}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td>${w?mm(b.wait_min):'—'}</td><td class="l"><span class="s">${esc(b.last_in||'')}</span></td></tr>`}).join(''):'<tr><td colspan="5" class="muted">Пока ничего</td></tr>';
+    $('ib-board').onclick=e=>{const r=e.target.closest('[data-c]');if(!r)return;ibChat=r.dataset.c;for(const x of $('ib-list').children)x.setAttribute('aria-pressed',String(x.dataset.c===ibChat));loadChat();$('ib-chat').scrollIntoView({behavior:'smooth',block:'center'})};
     if(!ibChat&&ds.length)ibChat=ds[0].chat_id;
     $('ib-list').innerHTML=ds.length?ds.map(d=>`<button type="button" data-c="${esc(d.chat_id)}" aria-pressed="${d.chat_id===ibChat}"><b>${esc(d.guest||'Гость')}</b><span class="tm">${esc(tfmt(d.last_at))}</span><span class="s">${esc(CH[d.channel]||d.channel)} · ${esc(d.last_in||'')}</span></button>`).join(''):'<p class="muted">Напишите боту хаба в Telegram — диалог появится здесь.</p>';
     $('ib-list').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;ibChat=b.dataset.c;for(const x of $('ib-list').children)x.setAttribute('aria-pressed',String(x===b));loadChat()};
@@ -1219,8 +1241,10 @@ async function loadInbox(){
 async function loadChat(){
   if(!ibChat||!/^[\w-]+$/.test(ibChat)){$('ib-chat').innerHTML='';return}
   const ms=await api('hub_chat',{p_chat:ibChat});
+  const MS={sent:'отправлено',delivered:'доставлено',read:'прочитано',failed:'не доставлено'};
   $('ib-chat').innerHTML=ms.map(m=>{const b=Array.isArray(m.b)?m.b:[];const t=String(m.text).startsWith('[кнопка]')?'Нажал кнопку':m.text;
-    return `<div class="m ${m.dir}">${esc(t)}${b.length?`<span class="kb">${b.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`:''}<span class="tm">${esc(tfmt(m.created_at))}</span></div>`}).join('');
+    const who=m.dir==='staff'?'Администратор':m.dir==='out'?'Бот':'';const stt=m.status?` · <span class="${m.status==='failed'?'fail':''}">${MS[m.status]||esc(m.status)}</span>`:'';
+    return `<div class="m ${m.dir}">${who?`<span class="who">${who}</span>`:''}${esc(t)}${b.length?`<span class="kb">${b.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`:''}<span class="tm">${esc(tfmt(m.created_at))}${stt}</span></div>`}).join('');
   $('ib-chat').scrollTop=$('ib-chat').scrollHeight;
 }
 // ---------- Ответы бота: редактор по сценариям ----------
