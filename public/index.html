@@ -505,6 +505,18 @@ details.how p{margin:4px 0 0;max-width:72ch}
 .mchart{overflow-x:auto}
 .mchart svg{min-width:640px}
 @media(max-width:600px){.ctab,.wtab{min-width:0!important}.roi{justify-content:flex-start}.wtab th[scope=row],.ctab th[scope=row]{display:block;padding:3px 0}}
+.cy-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.cy-k .card b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.cy-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.cy-g h3{margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cy-g p{margin:4px 0 8px}.cy-g .muted{margin:8px 0 0;font-size:12px}
+.cy-c{position:relative;min-height:150px}.cy-c svg{display:block;width:100%}
+.cy-c text{font:500 11px Inter,sans-serif;fill:var(--soft)}.cy-c text.v{fill:var(--ink);font-weight:600}
+.cy-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;white-space:nowrap}
+.cy-t{border-collapse:collapse;width:100%;font-size:14px}.cy-t th,.cy-t td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cy-t th{color:var(--soft);font-weight:500;font-size:13px}.cy-t th:first-child,.cy-t td:first-child{text-align:left;position:sticky;left:0;background:var(--pane)}.cy-t tr:last-child td{border-bottom:0}
+#p-city:not([hidden])~.foot{display:none}
+.cy-h{grid-template-columns:36px repeat(12,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -517,6 +529,7 @@ details.how p{margin:4px 0 0;max-width:72ch}
 </div>
 <nav class="nav" aria-label="Разделы">
 <a href="#today">Сегодня</a>
+<a href="#city">City Barber</a>
 <details><summary>Гости</summary>
 <a href="#loss">Обзор</a>
 <a href="#return">Возврат по ритму</a>
@@ -535,7 +548,7 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <a href="#flow">Как работают ролики <i>демо</i></a>
 </details>
 </nav>
-<p class="note"><a href="#" id="logout" hidden>Выйти</a> Все гости, мастера и цифры выдуманы: это синтетическая база тестового салона. Настоящий Altegio подключим после токена.</p>
+<p class="note"><a href="#" id="logout" hidden>Выйти</a> Настоящие данные Altegio — только в разделе «City Barber». В остальных разделах гости, мастера и цифры выдуманы: это тестовый салон.</p>
 </aside>
 
 <main class="main" id="main">
@@ -554,6 +567,24 @@ details.how p{margin:4px 0 0;max-width:72ch}
 <div class="grid2">
 <div class="card act" id="t-money"></div>
 <div class="card act" id="t-loss"></div>
+</div>
+</section>
+
+<!-- ============ CITY BARBER: НАСТОЯЩИЕ ДАННЫЕ ============ -->
+<section class="page" id="p-city" hidden>
+<div class="top"><span id="cy-per">настоящие данные Altegio</span><span id="cy-upd"></span></div>
+<h1>City Barber: итоги года</h1>
+<div id="cy-lock"></div>
+<p class="st" id="cy-st"></p>
+<div id="cy-on" hidden>
+<p class="lead" id="cy-lead"></p>
+<div class="cy-k" id="cy-kpi"></div>
+<p class="muted" style="margin:10px 0 0">Декабрь неполный. Данных за прошлый год пока нет, поэтому сезон от роста не отделить. Графики с линиями начинаются не с нуля, чтобы были видны изменения.</p>
+<div id="cy-sec"></div>
+<section class="blk"><h2>Мастера</h2><p class="muted">Второй визит — доля новых гостей, которые вернулись за 60 дней. Считаем по мастеру первого визита, если новых было не меньше 30. Сравнивайте с оглядкой: у мастеров разная цена, опыт и время работы в салоне.</p><div class="card scroll"><table class="cy-t"><thead><tr><th>Мастер</th><th>Работал в 2026</th><th>Визиты</th><th>Выручка</th><th>Средний визит</th><th>Новых гостей</th><th>Второй визит</th></tr></thead><tbody id="cy-ms"></tbody></table></div></section>
+<section class="blk"><h2>Когда приходят гости</h2><p class="muted">Среднее число визитов, которые начались в этот час. Это поток, а не загрузка: сколько мастеров было на смене, здесь не учтено.</p><div class="card scroll"><div class="heat cy-h" id="cy-heat"></div></div></section>
+<section class="blk"><h2>Доходы и расходы по кварталам</h2><div class="card scroll"><table class="cy-t"><thead><tr><th>Квартал</th><th>Доходы</th><th>Расходы</th><th>Разница</th><th>Доля зарплаты</th><th>Реклама на нового гостя</th></tr></thead><tbody id="cy-q"></tbody></table></div><p class="muted">Доходы: услуги, товары и субаренда. Расходы: все статьи, кроме дивидендов и выплат по кредиту. Комиссий банков нет, поэтому настоящая разница меньше. Это движение денег, а не бухгалтерская прибыль.</p></section>
+<section class="blk"><h2>Расходы по статьям</h2><p class="muted">В тысячах тенге, по дате оплаты.</p><div class="card scroll"><table class="cy-t"><thead id="cy-eh"></thead><tbody id="cy-e"></tbody></table></div></section>
 </div>
 </section>
 
@@ -1524,8 +1555,69 @@ ${acts?`<div class="acts">${acts}</div>`:''}${capsH}
   }catch(e){if(e.code==='forbidden'){setCode('');$('fl-on').hidden=true;return rFlow()}$('fl-st').textContent='Не удалось загрузить: '+((e&&e.message)||'ошибка');$('fl-st').className='st err'}
 }
 
+// ================= CITY BARBER: НАСТОЯЩИЕ ДАННЫЕ =================
+// Цифры приходят из базы по коду доступа. В репозитории их нет и быть не должно: он публичный.
+const CY=[['Деньги',[
+['revenue','Выручка за услуги','Сколько заработали услугами?','m','bar','Сумма состоявшихся визитов, без товаров.'],
+['check','Средний визит','Гость платит больше или меньше?','t','line','Выручка, делённая на число визитов.'],
+['haircut','Цена обычной стрижки','Рост чека идёт от цены или от продаж?','t','line','Средняя сумма визита, где была только «Стрижка».'],
+['goods_visit','Товары на один визит','Продают ли косметику на кассе?','t','line','Продажи товаров, делённые на число визитов.'],
+['payroll_share','Доля зарплаты','Сколько выручки уходит команде?','p','line','Выплаты «Зарплаты» к выручке с товарами. По месяцам скачет: платят позже работы.']]],
+['Гости',[
+['per_day','Визитов в день','Растёт ли поток?','d','bar','Визиты, делённые на число рабочих дней.'],
+['new_guests','Новые гости','Сколько людей пришло впервые?','n','bar','Кто раньше никогда не был в салоне. Месяц — по дате записи.'],
+['return60','Гости возвращаются','Приходят ли снова за 60 дней?','p','line','Доля гостей месяца, которые пришли ещё раз. Для последних месяцев 60 дней ещё не прошло.'],
+['second60','Второй визит новых','Остаются ли новые?','p','line','Доля новых гостей, которые вернулись за 60 дней. Оценка: новых определяем по номеру карточки.'],
+['fresh_share','Выручка от гостей 2026 года','Что дают новые гости?','p','line','Доля выручки от тех, кто впервые пришёл в этом году. К концу года растёт сама.']]],
+['Работа салона',[
+['occupancy','Загрузка кресел','Сколько времени смены занято?','p','line','Оценка: четыре мастера, которые работали весь год, визит считаем за 65 минут.'],
+['rev_hour','Выручка за час смены','Сколько приносит час мастера?','t','line','Те же четыре мастера: выручка, делённая на часы смен.'],
+['no_show','Неявки','Сколько записей срывается?','p','line','Неявки к сумме визитов и неявок.'],
+['beard_share','Визиты с бородой','Берут ли что-то кроме стрижки?','p','line','Доля визитов, где была услуга для бороды.']]]];
+const CYF={m:v=>d1(v/1e6),t:v=>n(v),p:v=>pct(v),d:v=>d1(v),n:v=>n(v)},CYU={m:' млн ₸',t:' ₸',p:'',d:'',n:''};
+const cySum=a=>a.reduce((x,y)=>x+ +y,0);
+function cyChart(el,vals,f,bar,name){
+  const W=Math.max(220,el.clientWidth),H=150,L=20,T=22,B=22,k=vals.length,st=(W-2*L)/(k-1),X=i=>L+i*st;
+  const ix=vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0),ok=ix.map(i=>+vals[i]),mx=Math.max(...ok),mn=Math.min(...ok),lo=bar?0:mn-((mx-mn)*.32||1),Y=v=>H-B-(v-lo)/((mx-lo)||1)*(H-B-T);
+  const F=CYF[f],bw=Math.min(18,st*.62);
+  let g=bar?ix.map(i=>`<rect data-i="${i}" x="${X(i)-bw/2}" y="${Y(vals[i])}" width="${bw}" height="${H-B-Y(vals[i])}" rx="3" fill="${BLUE}"/>`).join('')
+    :`<path d="M${ix.map(i=>X(i)+' '+Y(vals[i])).join('L')}" fill="none" stroke="${BLUE}" stroke-width="2"/>`+ix.map(i=>`<circle data-i="${i}" cx="${X(i)}" cy="${Y(vals[i])}" r="3" fill="${BLUE}"/>`).join('');
+  g+=vals.map((v,i)=>st<26&&i%2?'':`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${MON[i]}</text>`).join('');
+  const put=[];
+  for(const i of [ix[ok.indexOf(mx)],ix[ix.length-1],ix[0],ix[ok.indexOf(mn)]]){const t=F(vals[i]),w=t.length*6.6,c=Math.min(W-w/2,Math.max(w/2,X(i)));if(put.some(p=>Math.abs(p.c-c)<(p.w+w)/2+5))continue;put.push({c,w});
+    const a=vals[i-1],b=vals[i+1],dn=!bar&&(a==null||a>vals[i])&&(b==null||b>vals[i]);g+=`<text class="v" x="${c}" y="${Y(vals[i])+(dn?17:-8)}" text-anchor="middle">${t}</text>`}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(name)}: ${esc(ix.map(i=>MON[i]+' '+F(vals[i])).join(', '))}"><line x1="${L-10}" x2="${W-L+10}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>${g}</svg><div class="cy-tip" hidden></div>`;
+  const tip=el.querySelector('.cy-tip'),show=e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const i=ix.reduce((a,b)=>Math.abs(X(b)-px)<Math.abs(X(a)-px)?b:a);tip.hidden=false;tip.textContent=MON[i]+': '+F(vals[i])+CYU[f];tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,X(i)*r.width/W-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,Y(vals[i])-34)+'px'};
+  el.onpointermove=el.onpointerdown=show;el.onpointerleave=()=>{tip.hidden=true};
+}
+let CYD=null;
+function cyCharts(){if(!CYD)return;for(const el of document.querySelectorAll('#cy-sec [data-m]'))if(el.clientWidth)cyChart(el,CYD.m[el.dataset.m],el.dataset.f,el.dataset.b==='1',el.dataset.n)}
+let cyT=0;addEventListener('resize',()=>{clearTimeout(cyT);cyT=setTimeout(cyCharts,150)});
+async function rCity(){
+  const locked=()=>{$('cy-on').hidden=true;$('cy-st').textContent='';lock($('cy-lock'),rCity,'Здесь настоящие цифры салона: выручка, расходы и мастера.')};
+  if(!getCode())return locked();
+  $('cy-st').textContent='Загружаю…';$('cy-st').className='st';
+  try{
+    const s=await api('hub_salon');if(!s)throw new Error('данных пока нет');
+    CYD=s;$('cy-st').textContent='';$('cy-on').hidden=false;
+    $('cy-per').textContent=s.period;const u=new Date(s.updated_at);$('cy-upd').textContent='обновлено '+u.getDate()+' '+MONG[u.getMonth()];
+    const m=s.m,q4=k=>cySum(m[k].slice(9,12))/cySum(m[k].slice(0,3))-1,sg=v=>(v<0?'−':'+')+d1(Math.abs(v)*100)+'%',rv=q4('revenue'),vs=q4('visits');
+    $('cy-lead').innerHTML=`В IV квартале против I выручка изменилась на <b>${sg(rv)}</b>, число визитов на <b>${sg(vs)}</b>, средний визит на <b>${sg((1+rv)/(1+vs)-1)}</b>.`;
+    $('cy-kpi').innerHTML=[[mln(cySum(m.revenue)),'выручка за услуги'],[tg(cySum(m.revenue)/cySum(m.visits)),'средний визит'],[n(cySum(m.new_guests)),'новых гостей'],[pct(cySum(m.vet_visits)*1.0796/cySum(m.shift_hours)),'загрузка четырёх постоянных мастеров']].map(([b,t])=>`<div class="card"><b>${b}</b><span class="muted">${t}</span></div>`).join('');
+    $('cy-sec').innerHTML=CY.map(([t,c])=>`<section class="blk"><h2>${t}</h2><div class="cy-g">${c.map(([k,a,b,f,g,h])=>`<div class="card"><h3>${a}</h3><p>${b}</p><div class="cy-c" data-m="${k}" data-f="${f}" data-b="${g==='bar'?1:0}" data-n="${a}"></div><p class="muted">${h}</p></div>`).join('')}</div></section>`).join('');
+    cyCharts();
+    $('cy-ms').innerHTML=s.ms.map(([a,g,f,l,w,v,r,nw,sc])=>`<tr><td><b>${esc(a)}</b> <span class="muted">${esc(g)}</span>${w?'':' <span class="chip">сейчас без визитов</span>'}</td><td>${f===l?MON[f-1]:MON[f-1]+'–'+MON[l-1]}</td><td>${n(v)}</td><td>${tg(r)}</td><td>${tg(r/v)}</td><td>${n(nw)}</td><td>${sc==null?'мало данных':pct(sc)}</td></tr>`).join('');
+    const hx=Math.max(...s.heat.flat());
+    $('cy-heat').innerHTML='<span></span>'+s.heat[0].map((_,i)=>`<span class="hh">${10+i}</span>`).join('')+s.heat.map((r,d)=>`<span class="wd">${['пн','вт','ср','чт','пт','сб','вс'][d]}</span>`+r.map(v=>`<span class="c" style="background:rgba(47,107,255,${(.06+.74*v/hx).toFixed(2)});color:${v/hx>.78?'#fff':'var(--ink)'}">${v?d1(v):''}</span>`).join('')).join('');
+    $('cy-q').innerHTML=['I','II','III','IV'].map((t,i)=>`<tr><td>${t} квартал</td><td>${tg(s.q.income[i])}</td><td>${tg(s.q.expenses[i])}</td><td><b>${tg(s.q.result[i])}</b></td><td>${d1(s.q.payroll_share[i]*100)}%</td><td>${tg(s.q.ad_per_new[i])}</td></tr>`).join('');
+    $('cy-eh').innerHTML='<tr><th>Статья</th>'+MON.map(x=>`<th>${x}</th>`).join('')+'<th>За год</th></tr>';
+    const ks=v=>v?n(v/1000):'—';
+    $('cy-e').innerHTML=s.e.map(([t,...v])=>`<tr><td>${esc(t)}</td>${v.map(x=>`<td>${ks(x)}</td>`).join('')}<td><b>${ks(cySum(v))}</b></td></tr>`).join('');
+  }catch(e){if(e.code==='forbidden'){setCode('');return locked()}$('cy-st').textContent='Не удалось загрузить: '+((e&&e.message)||'ошибка');$('cy-st').className='st err'}
+}
+
 // ================= РОУТИНГ =================
-const PAGES={today:rToday,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,flow:rFlow};
+const PAGES={today:rToday,city:rCity,loss:rLoss,return:rReturn,hours:rHours,card:rCard,channels:rChannels,expenses:rExpenses,masters:rMasters,summary:rSummary,inbox:rInbox,social:rSocial,flow:rFlow};
 function route(){
   let p=(location.hash||'').slice(1);if(p==='to-write')p='return';if(!PAGES[p])p='today';
   for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='p-'+p;
